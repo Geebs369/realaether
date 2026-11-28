@@ -129,4 +129,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-28T08:30:38Z,1795854638,4.5,mb,33.9,4.798,94.156,"154 km WSW of Banda Aceh, Indonesia",us6000ue2z,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue2z
 2026-11-28T09:16:40Z,1795857400,4.6,mb,10.0,-18.523,-172.734,"132 km E of Neiafu, Tonga",us6000ue32,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue32
 2026-11-28T11:07:21Z,1795864041,4.7,mb,161.1,1.315,127.953,"46 km S of Tobelo, Indonesia",us6000ue3f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3f
-2026-11-28T13:15:06Z,1795871706,6.7,mww,188.4,53.719,158.079,"62 km NNW of Yelizovo, Russia",us6000ue3p,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p
+2026-11-28T13:15:07Z,1795871707,6.7,mww,191.0,53.705,157.993,"62 km NNW of Yelizovo, Russia",us6000ue3p,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p
+2026-11-28T17:10:04Z,1795885804,5.5,mww,10.0,-35.889,178.38,"189 km N of Hicks Bay, New Zealand",us6000ue4w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue4w
+2026-11-28T17:30:29Z,1795887029,4.7,mlr,12.2,33.859,-118.463,"6 km WSW of Manhattan Beach, CA",ci41581136,https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136
