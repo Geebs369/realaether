@@ -134,6 +134,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-28T17:30:29Z,1795887029,5.0,mw,12.8,33.857,-118.46,"5 km SW of Manhattan Beach, CA",ci41581136,https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136
 2026-11-28T17:38:14Z,1795887494,5.2,mww,10.0,-36.072,178.38,"169 km N of Hicks Bay, New Zealand",us6000ue52,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue52
 2026-11-28T19:25:35Z,1795893935,4.5,mb,10.0,26.237,143.687,"Bonin Islands, Japan region",us6000ue69,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue69
-2026-11-28T19:41:21Z,1795894881,4.5,mw,12.2,33.861,-118.467,"6 km WSW of Manhattan Beach, CA",ci41581512,https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512
+2026-11-28T19:41:21Z,1795894881,4.5,mw,12.8,33.852,-118.47,"7 km WSW of Manhattan Beach, CA",ci41581512,https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512
 2026-11-28T20:13:33Z,1795896813,5.1,mww,10.0,59.632,-129.142,"53 km SSW of Watson Lake, Canada",us6000ue6n,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue6n
 2026-11-28T20:20:34Z,1795897234,4.5,mb,90.6,-3.677,128.273,"10 km ENE of Ambon, Indonesia",us6000ue6v,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue6v
+2026-11-28T21:03:26Z,1795899806,5.2,mb,33.5,2.865,126.963,"171 km NW of Tobelo, Indonesia",us6000ue72,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue72
