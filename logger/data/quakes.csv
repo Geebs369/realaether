@@ -135,3 +135,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-28T17:38:14Z,1795887494,5.2,mww,10.0,-36.072,178.38,"169 km N of Hicks Bay, New Zealand",us6000ue52,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue52
 2026-11-28T19:25:35Z,1795893935,4.5,mb,10.0,26.237,143.687,"Bonin Islands, Japan region",us6000ue69,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue69
 2026-11-28T19:41:21Z,1795894881,4.5,mw,12.2,33.861,-118.467,"6 km WSW of Manhattan Beach, CA",ci41581512,https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512
+2026-11-28T20:13:33Z,1795896813,5.1,mww,10.0,59.632,-129.142,"53 km SSW of Watson Lake, Canada",us6000ue6n,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue6n
