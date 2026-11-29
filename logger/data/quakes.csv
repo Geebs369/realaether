@@ -151,3 +151,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-29T08:38:17Z,1795941497,4.6,mb,74.9,-6.317,147.353,"59 km NE of Lae, Papua New Guinea",us6000ueaf,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueaf
 2026-11-29T15:19:02Z,1795965542,4.5,mb,168.1,0.123,123.89,"70 km WSW of Modisi, Indonesia",us6000uebr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uebr
 2026-11-29T17:04:37Z,1795971877,4.5,mb,188.5,53.699,158.034,"61 km NNW of Yelizovo, Russia",us6000uec7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uec7
+2026-11-29T19:32:42Z,1795980762,4.6,mb,10.0,7.591,-80.394,"5 km SSW of Bayano, Panama",us6000ueci,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci
