@@ -146,3 +146,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-29T02:27:59Z,1795919279,5.1,mb,10.0,-35.959,178.41,"182 km N of Hicks Bay, New Zealand",us6000ue8s,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8s
 2026-11-29T04:14:10Z,1795925650,5.1,mww,10.0,-16.768,167.181,"78 km SSW of Lakatoro, Vanuatu",us6000ue96,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue96
 2026-11-29T04:17:11Z,1795925831,5.0,mww,38.3,26.338,127.343,"36 km WNW of Naha, Japan",us6000ue97,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue97
+2026-11-29T04:54:24Z,1795928064,4.9,mb,35.0,2.813,126.774,"182 km NW of Tobelo, Indonesia",us6000ue9f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue9f
