@@ -143,3 +143,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-28T23:31:36Z,1795908696,4.8,mb,10.0,-13.88,169.447,"204 km E of Sola, Vanuatu",us6000ue7w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue7w
 2026-11-29T01:04:20Z,1795914260,4.5,mb,35.0,2.81,126.989,"164 km NW of Tobelo, Indonesia",us6000ue8e,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8e
 2026-11-29T01:30:50Z,1795915850,5.4,mb,35.0,2.734,126.851,"170 km NW of Tobelo, Indonesia",us6000ue8i,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8i
+2026-11-29T02:27:59Z,1795919279,5.1,mb,10.0,-35.959,178.41,"182 km N of Hicks Bay, New Zealand",us6000ue8s,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue8s
