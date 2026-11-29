@@ -153,3 +153,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-29T17:04:37Z,1795971877,4.5,mb,188.5,53.699,158.034,"61 km NNW of Yelizovo, Russia",us6000uec7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uec7
 2026-11-29T19:32:42Z,1795980762,4.6,mb,10.0,7.591,-80.394,"5 km SSW of Bayano, Panama",us6000ueci,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci
 2026-11-29T20:29:07Z,1795984147,5.2,mww,10.0,-12.842,166.345,"173 km NW of Sola, Vanuatu",us6000uecw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uecw
+2026-11-29T21:48:19Z,1795988899,4.9,mb,10.0,-7.702,-13.484,"105 km ENE of Georgetown, Saint Helena",us6000ued7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ued7
