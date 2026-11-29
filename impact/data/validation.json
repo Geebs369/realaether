@@ -1,6 +1,6 @@
 {
-  "generated_et": "2026-11-28T07:23:06-05:00",
-  "generated_et_label": "2026-11-28 07:23:06 EST",
+  "generated_et": "2026-11-29T07:22:06-05:00",
+  "generated_et_label": "2026-11-29 07:22:06 EST",
   "method": {
     "elements": "JPL SBDB Query API osculating heliocentric elements, full precision",
     "integrator": "REBOUND IAS15, first-order GR via REBOUNDx when available",
@@ -6252,44 +6252,6 @@
       "status": "ok"
     },
     {
-      "cd_tdb": "2026-Dec-03 11:08",
-      "cneos": {
-        "dist_au": 0.0134888539016526,
-        "dist_km": 2017903.821870616,
-        "jd_tdb": 2461377.964082139,
-        "orbit_id": "1",
-        "v_rel_kms": 6.33437475340908
-      },
-      "condition_code": 8,
-      "data_arc_days": 1.0,
-      "datetime_et": "2026-12-03 06:07",
-      "des": "2026 WK1",
-      "error": null,
-      "fullname": "(2026 WK1)",
-      "iso_et": "2026-12-03T06:07:07-05:00",
-      "predicted": {
-        "dist_au": 0.013488853947892558,
-        "epoch_jd": 2461364.5,
-        "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
-        "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2461377.964082139,
-        "v_rel_kms": 6.334374751131626
-      },
-      "reasons": [
-        "closest_200"
-      ],
-      "residual": {
-        "ddist_au": 4.623995804309278e-11,
-        "ddist_km": 0.006917399264504018,
-        "dt_days": 0.0,
-        "dt_minutes": 0.0,
-        "dt_seconds": 0.0,
-        "dv_kms": -2.2774546692971853e-09
-      },
-      "sbdb_orbit_id": "JPL 1",
-      "status": "ok"
-    },
-    {
       "cd_tdb": "2029-Feb-04 04:53",
       "cneos": {
         "dist_au": 0.0134938050721576,
@@ -6325,6 +6287,44 @@
         "dv_kms": -2.0689669844031755e-06
       },
       "sbdb_orbit_id": "JPL 4",
+      "status": "ok"
+    },
+    {
+      "cd_tdb": "2026-Dec-03 12:44",
+      "cneos": {
+        "dist_au": 0.0135487612198468,
+        "dist_km": 2026865.8291118157,
+        "jd_tdb": 2461378.03044481,
+        "orbit_id": "2",
+        "v_rel_kms": 6.29369016135656
+      },
+      "condition_code": 6,
+      "data_arc_days": 9.0,
+      "datetime_et": "2026-12-03 07:43",
+      "des": "2026 WK1",
+      "error": null,
+      "fullname": "(2026 WK1)",
+      "iso_et": "2026-12-03T07:42:41-05:00",
+      "predicted": {
+        "dist_au": 0.0135487617183389,
+        "epoch_jd": 2461200.5,
+        "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
+        "grid_seconds": 51.83999240398407,
+        "jd_tdb": 2461378.03044481,
+        "v_rel_kms": 6.293690252763147
+      },
+      "reasons": [
+        "closest_200"
+      ],
+      "residual": {
+        "ddist_au": 4.984921000289466e-10,
+        "ddist_km": 0.07457335672510182,
+        "dt_days": 0.0,
+        "dt_minutes": 0.0,
+        "dt_seconds": 0.0,
+        "dv_kms": 9.140658718820305e-08
+      },
+      "sbdb_orbit_id": "JPL 2",
       "status": "ok"
     },
     {
@@ -13289,39 +13289,39 @@
     {
       "cd_tdb": "2030-Nov-11 12:48",
       "cneos": {
-        "dist_au": 0.0375163451313154,
-        "dist_km": 5612365.348091096,
-        "jd_tdb": 2462817.033126962,
-        "orbit_id": "325",
-        "v_rel_kms": 9.60681505396981
+        "dist_au": 0.0375163448673173,
+        "dist_km": 5612365.308597541,
+        "jd_tdb": 2462817.033127013,
+        "orbit_id": "326",
+        "v_rel_kms": 9.60681516579366
       },
       "condition_code": 0,
-      "data_arc_days": 9754.0,
+      "data_arc_days": 9757.0,
       "datetime_et": "2030-11-11 07:47",
       "des": "138175",
       "error": null,
       "fullname": "138175 (2000 EE104)",
       "iso_et": "2030-11-11T07:46:32-05:00",
       "predicted": {
-        "dist_au": 0.03751631936108989,
+        "dist_au": 0.0375163191131136,
         "epoch_jd": 2461200.5,
         "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2462817.033126962,
-        "v_rel_kms": 9.606830528301424
+        "jd_tdb": 2462817.033127013,
+        "v_rel_kms": 9.606830632526458
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": -2.5770225509091915e-08,
-        "ddist_km": -3.855170863618974,
+        "ddist_au": -2.5754203700212308e-08,
+        "ddist_km": -3.852774035125822,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 1.547433161519507e-05
+        "dv_kms": 1.5466732797619898e-05
       },
-      "sbdb_orbit_id": "JPL 325",
+      "sbdb_orbit_id": "JPL 326",
       "status": "ok"
     },
     {
@@ -14239,39 +14239,39 @@
     {
       "cd_tdb": "2031-Nov-12 12:05",
       "cneos": {
-        "dist_au": 0.0406020690240529,
-        "dist_km": 6073983.072012741,
-        "jd_tdb": 2463183.003708989,
-        "orbit_id": "325",
-        "v_rel_kms": 10.1237851511346
+        "dist_au": 0.040602071052129,
+        "dist_km": 6073983.375408607,
+        "jd_tdb": 2463183.003708848,
+        "orbit_id": "326",
+        "v_rel_kms": 10.1237853181654
       },
       "condition_code": 0,
-      "data_arc_days": 9754.0,
+      "data_arc_days": 9757.0,
       "datetime_et": "2031-11-12 07:04",
       "des": "138175",
       "error": null,
       "fullname": "138175 (2000 EE104)",
       "iso_et": "2031-11-12T07:04:11-05:00",
       "predicted": {
-        "dist_au": 0.04060234018310732,
+        "dist_au": 0.04060234204108166,
         "epoch_jd": 2461200.5,
         "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2463183.003708989,
-        "v_rel_kms": 10.123802772834441
+        "jd_tdb": 2463183.003708848,
+        "v_rel_kms": 10.123802926350072
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": 2.7115905441854604e-07,
-        "ddist_km": 40.56481716203991,
+        "ddist_au": 2.7098895265947887e-07,
+        "ddist_km": 40.539370301081135,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 1.7621699841541272e-05
+        "dv_kms": 1.7608184672113225e-05
       },
-      "sbdb_orbit_id": "JPL 325",
+      "sbdb_orbit_id": "JPL 326",
       "status": "ok"
     },
     {
@@ -14619,39 +14619,39 @@
     {
       "cd_tdb": "2029-Nov-10 15:19",
       "cneos": {
-        "dist_au": 0.0416175936354165,
-        "dist_km": 6225903.39151618,
-        "jd_tdb": 2462451.13825128,
-        "orbit_id": "325",
-        "v_rel_kms": 9.14982045970571
+        "dist_au": 0.0416175923131556,
+        "dist_km": 6225903.193708765,
+        "jd_tdb": 2462451.138251245,
+        "orbit_id": "326",
+        "v_rel_kms": 9.14982054796453
       },
       "condition_code": 0,
-      "data_arc_days": 9754.0,
+      "data_arc_days": 9757.0,
       "datetime_et": "2029-11-10 10:18",
       "des": "138175",
       "error": null,
       "fullname": "138175 (2000 EE104)",
       "iso_et": "2029-11-10T10:17:55-05:00",
       "predicted": {
-        "dist_au": 0.04161749132853523,
+        "dist_au": 0.041617490069346584,
         "epoch_jd": 2461200.5,
         "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2462451.13825128,
-        "v_rel_kms": 9.149826165170298
+        "jd_tdb": 2462451.138251245,
+        "v_rel_kms": 9.149826249237012
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": -1.0230688126527943e-07,
-        "ddist_km": -15.304891595243523,
+        "ddist_au": -1.0224380901646679e-07,
+        "ddist_km": -15.295456121120893,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 5.705464587890674e-06
+        "dv_kms": 5.701272481672959e-06
       },
-      "sbdb_orbit_id": "JPL 325",
+      "sbdb_orbit_id": "JPL 326",
       "status": "ok"
     },
     {
@@ -15417,39 +15417,39 @@
     {
       "cd_tdb": "2034-Oct-31 23:59",
       "cneos": {
-        "dist_au": 0.0431996615948274,
-        "dist_km": 6462577.389546745,
-        "jd_tdb": 2464267.499027763,
-        "orbit_id": "112",
-        "v_rel_kms": 8.82762729424168
+        "dist_au": 0.0431996617508517,
+        "dist_km": 6462577.412887648,
+        "jd_tdb": 2464267.499027561,
+        "orbit_id": "113",
+        "v_rel_kms": 8.82762728386493
       },
       "condition_code": 0,
-      "data_arc_days": 8778.0,
+      "data_arc_days": 8782.0,
       "datetime_et": "2034-10-31 19:57",
       "des": "524522",
       "error": null,
       "fullname": "524522 Zoozve (2002 VE68)",
       "iso_et": "2034-10-31T19:57:26-04:00",
       "predicted": {
-        "dist_au": 0.043200075543069004,
+        "dist_au": 0.043200075610312465,
         "epoch_jd": 2461200.5,
         "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2464267.499027763,
-        "v_rel_kms": 8.8276410904035
+        "jd_tdb": 2464267.499027561,
+        "v_rel_kms": 8.827641076046376
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": 4.139482416010143e-07,
-        "ddist_km": 61.92577552352089,
+        "ddist_au": 4.1385946076416547e-07,
+        "ddist_km": 61.91249409936935,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 1.379616182006771e-05
+        "dv_kms": 1.3792181446703466e-05
       },
-      "sbdb_orbit_id": "JPL 112",
+      "sbdb_orbit_id": "JPL 113",
       "status": "ok"
     },
     {
@@ -17849,39 +17849,39 @@
     {
       "cd_tdb": "2029-Nov-26 03:33",
       "cneos": {
-        "dist_au": 0.0495658687202447,
-        "dist_km": 7414948.419944341,
-        "jd_tdb": 2462466.647740494,
-        "orbit_id": "228",
-        "v_rel_kms": 8.49872261304822
+        "dist_au": 0.0495658687355595,
+        "dist_km": 7414948.422235402,
+        "jd_tdb": 2462466.647740318,
+        "orbit_id": "229",
+        "v_rel_kms": 8.49872261154503
       },
       "condition_code": 0,
-      "data_arc_days": 10229.0,
+      "data_arc_days": 10230.0,
       "datetime_et": "2029-11-25 22:32",
       "des": "33342",
       "error": null,
       "fullname": "33342 (1998 WT24)",
       "iso_et": "2029-11-25T22:31:35-05:00",
       "predicted": {
-        "dist_au": 0.0495658934856449,
+        "dist_au": 0.04956589350285945,
         "epoch_jd": 2461200.5,
         "gr": "enabled reboundx force 'gr' with c=173.144632674 AU/day",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2462466.647740494,
-        "v_rel_kms": 8.498721946443116
+        "jd_tdb": 2462466.647740318,
+        "v_rel_kms": 8.498721945029729
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": 2.47654001958586e-08,
-        "ddist_km": 3.7048511363338092,
+        "ddist_au": 2.4767299947048294e-08,
+        "ddist_km": 3.705135335066647,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": -6.666051035608689e-07
+        "dv_kms": -6.665153016172098e-07
       },
-      "sbdb_orbit_id": "JPL 228",
+      "sbdb_orbit_id": "JPL 229",
       "status": "ok"
     },
     {
@@ -18082,7 +18082,7 @@
     "close_au": 0.01,
     "include_condition_code_0": true,
     "n_closest": 200,
-    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43403 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
+    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43411 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
   },
   "summary": {
     "abs_ddist_au_max": 1.2071944193866105e-05,
