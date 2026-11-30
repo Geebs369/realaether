@@ -173,4 +173,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-30T05:21:50Z,1796016110,5.5,mb,31.0,50.798,175.409,"274 km SSE of Attu Station, Alaska",attpauwe,https://earthquake.usgs.gov/earthquakes/eventpage/attpauwe
 2026-11-30T05:21:59Z,1796016119,5.3,mb,10.0,51.634,176.8,"281 km ESE of Attu Station, Alaska",us6000uefc,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefc
 2026-11-30T05:22:04Z,1796016124,4.8,ml,5.9,51.752,177.467,"Rat Islands, Aleutian Islands, Alaska",aka2026xrmanq,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrmanq
+2026-11-30T06:21:43Z,1796019703,4.5,ml,12.1,52.125,176.864,"262 km ESE of Attu Station, Alaska",aka2026xroajm,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xroajm
 2026-11-30T06:25:01Z,1796019901,4.8,ml,4.2,51.951,177.218,"291 km ESE of Attu Station, Alaska",aka2026xrodbj,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrodbj
+2026-11-30T06:25:01Z,1796019901,4.9,mb,10.0,52.202,177.23,"283 km ESE of Attu Station, Alaska",us6000uefv,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefv
+2026-11-30T06:52:54Z,1796021574,5.4,mb,10.0,52.178,177.278,"287 km ESE of Attu Station, Alaska",us6000ueg6,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6
