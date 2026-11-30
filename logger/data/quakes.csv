@@ -154,7 +154,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-29T19:32:42Z,1795980762,4.6,mb,10.0,7.591,-80.394,"5 km SSW of Bayano, Panama",us6000ueci,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci
 2026-11-29T20:29:07Z,1795984147,5.2,mww,10.0,-12.842,166.345,"173 km NW of Sola, Vanuatu",us6000uecw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uecw
 2026-11-29T21:48:19Z,1795988899,5.0,mb,10.0,-7.622,-13.513,"104 km ENE of Georgetown, Saint Helena",us6000ued7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ued7
-2026-11-30T02:48:26Z,1796006906,5.1,mb,10.0,35.532,76.522,"71 km NNW of Thang, India",us6000uee1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee1
+2026-11-30T02:48:30Z,1796006910,5.1,mww,37.9,35.598,76.535,"78 km NNW of Thang, India",us6000uee1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee1
 2026-11-30T03:07:41Z,1796008061,7.4,mww,10.0,51.769,177.149,"295 km ESE of Attu Station, Alaska",us6000uee5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5
 2026-11-30T03:12:49Z,1796008369,6.0,ml,5.0,51.83,177.049,"286 km ESE of Attu Station, Alaska",aka2026xrhsko,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrhsko
 2026-11-30T03:12:50Z,1796008370,6.0,mb,10.0,51.924,177.126,"287 km ESE of Attu Station, Alaska",us6000uee7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7
@@ -164,4 +164,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-30T03:28:27Z,1796009307,4.8,ml,6.4,51.661,176.893,"285 km ESE of Attu Station, Alaska",aka2026xrigaf,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrigaf
 2026-11-30T03:35:07Z,1796009707,5.6,mb,10.0,51.767,177.008,"287 km ESE of Attu Station, Alaska",us6000ueee,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueee
 2026-11-30T03:47:17Z,1796010437,4.8,ml,5.0,51.856,177.237,"297 km ESE of Attu Station, Alaska",aka2026xriwbs,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xriwbs
+2026-11-30T03:47:17Z,1796010437,4.8,mb,10.8,52.144,177.352,"293 km ESE of Attu Station, Alaska",us6000ueem,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueem
 2026-11-30T03:51:59Z,1796010719,4.6,ml,28.4,57.427,-154.488,"15 km S of Karluk, Alaska",aka2026xrjakc,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjakc
+2026-11-30T04:28:25Z,1796012905,4.5,ml,9.4,51.746,176.903,"281 km ESE of Attu Station, Alaska",aka2026xrkfzu,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrkfzu
+2026-11-30T04:36:02Z,1796013362,4.7,mb,15.1,51.94,177.218,"292 km ESE of Attu Station, Alaska",us6000ueey,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueey
