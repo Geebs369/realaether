@@ -60,7 +60,7 @@
     const M = S.targets['M7+ declustered'].molchan, M6 = S.targets['M6+ declustered'].molchan;
     new Chart($('molchan'), { type: 'scatter', data: { datasets: [
       { label: 'No skill (chance)', type: 'line', data: [{ x: 0, y: 1 }, { x: 1, y: 0 }], borderColor: '#8d8aa0', borderDash: [5, 5], pointRadius: 0 },
-      { label: 'M7+ (watch 6 h to 7 days)', data: M.map(m => ({ x: m.alarm_time_fraction, y: m.miss_rate, w: m.window_h })), backgroundColor: '#f3d36b', borderColor: '#000', pointRadius: M.map(m => m.window_h === 48 ? 8 : 5), showLine: true, borderWidth: 1 },
+      { label: 'M7+', data: M.map(m => ({ x: m.alarm_time_fraction, y: m.miss_rate, w: m.window_h })), backgroundColor: '#f3d36b', borderColor: '#000', pointRadius: M.map(m => m.window_h === 48 ? 8 : 5), showLine: true, borderWidth: 1 },
       { label: 'M6+', data: M6.map(m => ({ x: m.alarm_time_fraction, y: m.miss_rate, w: m.window_h })), backgroundColor: '#5ad1ff', borderColor: '#000', pointRadius: M6.map(m => m.window_h === 48 ? 7 : 4), showLine: true, borderWidth: 1 },
     ] }, options: { responsive: true, maintainAspectRatio: false, animation: false,
       scales: { x: { min: 0, max: 1, title: { display: true, text: 'share of time on watch', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } },
