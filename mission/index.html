@@ -114,6 +114,11 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
   .eqlog td{padding:10px 14px;border-bottom:1px solid #ffffff0d;vertical-align:top}.eqlog td:first-child{white-space:nowrap;color:var(--gold2)}.eqlog b{color:var(--gold2)}
   ul.sw{padding-left:20px;font-size:14px}ul.sw li{margin:6px 0}ul.sw b{color:var(--gold2)}
   @media (max-width:640px){.jump .latest{margin-left:0;width:100%}.eqlog td,.eqlog th{padding:8px 10px}}
+
+/* top nav: short pills that never break mid-label; wraps cleanly on phones (cleanup 2026-11-29) */
+header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
+@media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
 </style>
 </head>
 <body class="ra-bg">
@@ -122,24 +127,25 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
       <small>RealAether · Forged in the Aether · self-funded citizen science</small>
     </h1>
     <nav>
-      <a href="../">← AetherWeather</a>
-      <a href="../crrd/">Cosmic Ray Detector</a>
-      <a href="../impact/">NEO Tracker</a>
+      <a href="../">← Weather</a>
+      <a href="../crrd/">Cosmic Rays</a>
+      <a href="../impact/">NEO</a>
       <a href="../timeline/">Timeline</a>
-      <a href="../logger/">Wind × Volcano &amp; Quake Log</a>
-      <a href="../precession/">Precession Clock</a>
-      <a class="here" href="./">Mission &amp; Updates</a>
+      <a href="../logger/">Quake Log</a>
+      <a href="../precession/">Precession</a>
+      <a class="here" href="./">Mission</a>
       <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
     </nav>
   </header>
 
   <main>
-    <p class="lead" id="mission"><b>RealAether is self-funded citizen science run on home hardware.</b>
+    <p class="lead" id="mission"><b>About this project: RealAether is a self-funded citizen-science notebook run on home hardware.</b>
       It's built by Geebs &amp; 3TH3R3AL1 on Raspberry Pi computers in South Carolina. We watch the sky, the Sun and the Earth,
-      and we ask questions that are usually dismissed or never tested. Then we test them in public with open data, rules
-      we set before we look at the results, and honest reporting, including when the answer is "nothing there."</p>
+      take popular space-weather and ancient-sky ideas, and test them in public: rules and thresholds are fixed before we look (pre-registered),
+      results are compared with shuffled, chance-level baselines, and p-values are corrected when we run many tests.
+      We publish what we find, including nulls. For example: does solar wind trigger earthquakes? <a href="../logger/">Our 20-year test says no.</a></p>
     <div class="jump"><a href="#mission">Mission</a> · <a href="#updates">Updates</a> · <a href="#equipment">Equipment &amp; software</a> · <a href="#next">What's next</a> · <a href="#help">How to help</a>
-      <span class="latest">Latest update: <b><span id="upd-latest">Nov 27, 2026</span></b></span></div>
+      <span class="latest">Latest update: <b><span id="upd-latest">Nov 29, 2026</span></b></span></div>
 
 
     <h2>What we're exploring</h2>
@@ -153,12 +159,11 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
       </div>
       <div class="card">
         <span class="status">Live</span>
-        <h3>Cosmic Ray Randomness Detector</h3>
+        <h3>Cosmic Ray Detector</h3>
         <p>A Raspberry Pi camera (Sony IMX708) sealed completely light-tight takes one-second dark exposures around the clock.
-          Charged particles, mostly cosmic-ray muons, leave dots and streaks, and the sensor noise is harvested as random bits.
-          A Hailo-10H AI accelerator fingerprints every hit image and flags the unusual ones. It isn't trained on our data,
-          and a flag only means "looks different," not "something special." Space weather and logged world events are
-          charted alongside, in the spirit of the Global Consciousness Project.</p>
+          Charged particles, mostly cosmic-ray muons, leave dots and streaks. Hit rates are charted against the Oulu neutron monitor and
+          geomagnetic activity. A Hailo-10H AI accelerator fingerprints every hit image and flags the unusual ones. It isn't trained on our data,
+          and a flag only means "looks different," not "something special."</p>
         <p class="go"><a href="../crrd/">Open the detector →</a> · <a href="../crrd/methods.html">Methods</a></p>
       </div>
       <div class="card">
@@ -198,6 +203,9 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
     <p class="note">A dated log of what changed, newest first. Real events only; nothing is listed before it happens.</p>
     <!-- UPDATES:START -->
     <ol class="timeline">
+      <li class="day"><time datetime="2026-11-29">Nov 29, 2026</time><ul>
+        <li><span class="chip chip-site">Site</span> <b>Site cleanup: results first, fringe framing removed</b><span>We tightened the site so it reads as what it is: a citizen-science notebook that tests popular ideas and publishes nulls. The cosmic-ray detector is now simply the Cosmic Ray Detector: the randomness statistics, the world-events markers and the random-byte panel are gone, and the page focuses on particle hits, the neutron monitor and space weather. On the Impact page, the Sphinx, Orion and other monument–sky claims are now one box, &quot;Popular claims we checked,&quot; that leads with the verdicts. The quake log now credits the source of the idea it tests, cites Love &amp; Thomas (2013), and adds an M7+ test for the largest quakes: 274 mainshocks from 2006 to 2026, no excess after solar wind spikes, storms or storm-end lulls (48-hour window after spikes: 137 vs 129 expected, p = 0.29). Navigation is shorter and wraps cleanly on phones.</span></li>
+      </ul></li>
       <li class="day"><time datetime="2026-11-27">Nov 27, 2026</time><ul>
         <li><span class="chip chip-project">Project</span> <b>Later-commemoration note added to Part 3</b><span>A short note on the Impact page now asks whether later monuments could commemorate a much older event. The general idea is left open: oral traditions can preserve deep-time memories, and Egyptians already looked back to a First Time (Zep Tepi). The specific claim that the Sphinx or the Giza pyramids encode Ice Age star positions on purpose still has no supporting evidence.</span></li>
         <li><span class="chip chip-site">Site</span> <b>Search listings tidied up</b><span>Sky Companion now has a canonical URL and a RealAether title, the detector page&#x27;s hit crops have alt text, and the publish step tells Bing&#x27;s IndexNow when a page actually changes, without pinging on the 15-minute data snapshots.</span></li>
@@ -297,22 +305,20 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
         <span class="status">Published · 27 Nov 2026</span>
         <h3>Taurid tests (Phases 2–4)</h3>
         <p>First results are on the <a href="../impact/#tests">Impact page</a>. The Moon shows a real Taurid signal today.
-          Earth fireballs and craters, Mars, monument-to-radiant alignments, the Vulture Stone date stamp, and the Younger Dryas
-          boundary came out null or inconclusive. A possible rhythm between Encke’s Earth-orbit crossings and some monument dates
-          is listed there as a hypothesis for a pre-registered follow-up, not a finding.</p>
+          Earth fireballs and craters, Mars and the Younger Dryas boundary came out null or inconclusive, and so did the popular
+          monument claims we checked.</p>
       </div>
       <div class="card">
-        <span class="status plan">Planned</span>
+        <span class="status">Published · 27 Nov 2026</span>
         <h3>Other streams, texts and the Sun</h3>
-        <p>Test further meteor streams the same way, against Earth, the Moon and Mars, and against monuments and major ancient
-          religious texts, including metaphors of fire from the sky. We will also look at past and future solar-activity cycles
-          and the chance that coronal mass ejections have harmed Earth before. We will report whatever the data say.</p>
+        <p>Further meteor streams, ancient texts and solar extremes, tested the same way, are in <a href="../impact/#part2">Part 2 on the Impact page</a>.
+          The stream and text tests came back null or inconclusive.</p>
       </div>
       <div class="card">
         <span class="status plan">Planned</span>
-        <h3>Pre-registered Encke-crossing test</h3>
-        <p>Fix a list of monuments and dates in advance, then test whether they cluster near the epochs when comet Encke’s
-          orbit crossed Earth’s, which recur about every 2,930 years in the 16,000-year backtrack.</p>
+        <h3>Detector camera-rotation test</h3>
+        <p>Rotate the detector camera and check whether the track-angle pattern turns with it. If it does, it comes from the sensor's own
+          pixel grid, which is our working explanation.</p>
       </div>
     </div>
 

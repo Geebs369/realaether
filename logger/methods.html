@@ -26,11 +26,11 @@
     <nav>
       <a href="./">← Back to the log</a>
       <a href="../">AetherWeather</a>
-      <a href="../crrd/">Cosmic Ray Detector</a>
-      <a href="../impact/">NEO Tracker</a>
+      <a href="../crrd/">Cosmic Rays</a>
+      <a href="../impact/">NEO</a>
       <a class="here" href="methods.html" aria-current="page">Method</a>
-      <a href="../precession/">Precession Clock</a>
-      <a href="../mission/">Mission &amp; Updates</a>
+      <a href="../precession/">Precession</a>
+      <a href="../mission/">Mission</a>
       <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
     </nav>
   </header>
@@ -104,8 +104,10 @@
         The p-value is the share of random shifts that give at least the observed count. The main test, chosen before running anything, is declustered M4.5+ quakes after solar wind spikes.
         The other 11 rows (raw counts, M6+, seismic energy, storms, southward IMF) are side tests; with 12 tests, a single p below 0.05 is expected by luck about half the time,
         so the bar for "worth a closer look" is p &lt; 0.0042 (Bonferroni). Seismic energy uses log₁₀E = 1.5M + 4.8 (joules) and is dominated by a few giant quakes.</p>
-      <p class="note"><b>Context:</b> large studies have looked for links between earthquakes and solar or geomagnetic activity and found no robust, repeatable effect;
-        the few positive reports have not held up under independent tests with declustered catalogs. Our test is a public check, not new physics.</p>
+      <p class="note"><b>Where the idea comes from:</b> the claim that solar wind (especially high-speed streams from coronal holes) triggers large earthquakes is popularized by space-weather commentator Stephen Burns, among others; here we test it.</p>
+      <p class="note"><b>Context:</b> large studies have looked for links between earthquakes and solar or geomagnetic activity and found no robust, repeatable effect.
+        For example, a USGS-led study of the global catalog found no statistically significant solar-terrestrial triggering of earthquakes (<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50211" rel="noopener">Love &amp; Thomas 2013, <i>Geophysical Research Letters</i></a>).
+        The few positive reports have not held up under independent tests with declustered catalogs. Our test is a public check, not new physics.</p>
       <p class="note"><b>Not used:</b> the Hailo AI hat. It runs an image model for the Cosmic Ray Detector's hit pictures; there is nothing for it to look at here. This is plain statistics.</p>
       <p class="note">Results file: <a href="data/quake_baseline.json">quake_baseline.json</a>. Code: <code>quake_baseline.py</code> (Python + NumPy), rebuilt by hand when the archives grow.</p>
     </section>
@@ -116,11 +118,33 @@
       <p class="note"><b>Volcanoes:</b> the logger’s volcano list is the live USGS HANS alert-level changes, only a handful of recent notices. That is far too sparse for a 20-year superposed-epoch test, and no historical eruption catalogue was on hand, so volcanoes were not included in the historical test. The live log still flags a raised U.S. volcano alert after a lull, going forward.</p>
       <p class="note">Results file: <a href="data/quake_downticks.json">quake_downticks.json</a>. Code: <code>quake_downticks.py</code> (Python + NumPy), run on the same ACE, Kp and USGS archives as the spike test.</p>
     </section>
+    <section class="card span12" id="m7">
+      <h2>20-year test: the largest quakes (M7+)</h2>
+      <p class="note">The claim is often stated for the largest earthquakes only, so we added a subset test on 29 November 2026, with the rules written down before running it.
+        Same archives as above (NOAA SWPC ACE hourly, GFZ Kp, USGS ComCat), January 2006 to November 2026. Quakes: <b>274 declustered M7+ mainshocks</b> (Gardner–Knopoff, as above; 315 before declustering).
+        Triggers: 1,805 solar wind spikes (same rule as the log), 517 storm onsets (first Kp ≥ 5) and 412 storm-end lulls (first Kp ≤ 2 after Kp ≥ 5). Windows: 0–48 hours and days 2–7.
+        Null: the same circular shift of all trigger times, 10,000 times; one-sided p. Six primary tests, so the bar is p &lt; 0.0083 (0.05 ÷ 6).</p>
+      <div class="table-wrap"><table><thead><tr><th>Trigger</th><th>Window</th><th>Triggers</th><th>M7+ counted</th><th>Expected by chance</th><th>Ratio</th><th>p (one-sided)</th></tr></thead><tbody>
+        <tr><td>Solar wind spike</td><td>0–48 h</td><td>1,805</td><td>137</td><td>129.3</td><td>1.06</td><td>0.29</td></tr>
+        <tr><td>Solar wind spike</td><td>days 2–7</td><td>1,805</td><td>422</td><td>450.5</td><td>0.94</td><td>0.87</td></tr>
+        <tr><td>Storm onset (Kp ≥ 5)</td><td>0–48 h</td><td>517</td><td>35</td><td>37.0</td><td>0.95</td><td>0.63</td></tr>
+        <tr><td>Storm onset (Kp ≥ 5)</td><td>days 2–7</td><td>517</td><td>117</td><td>129.2</td><td>0.91</td><td>0.84</td></tr>
+        <tr><td>Storm-end lull</td><td>0–48 h</td><td>412</td><td>27</td><td>29.6</td><td>0.91</td><td>0.70</td></tr>
+        <tr><td>Storm-end lull</td><td>days 2–7</td><td>412</td><td>94</td><td>102.8</td><td>0.91</td><td>0.83</td></tr>
+      </tbody></table></div>
+      <p class="note"><b>Result: null.</b> No M7+ excess after spikes, storms or storm-end lulls in either window; none of the six reaches even p &lt; 0.05 before correction.
+        Counted from the quake side: 33.6% of M7+ mainshocks had a spike in the 48 hours before, against 31.7% expected by chance (p = 0.27), so “almost every time” does not hold.
+        Sensitivity checks (raw M7+ without declustering, and declustered M6.5+) were also null (all p ≥ 0.34). With 274 events the test rules out a strong effect, not a very small one.
+        Spikes are our proxy for coronal-hole high-speed streams; ACE coverage is about 81%, which lowers power but cannot create a signal.
+        Results file: <a href="data/quake_m7.json">quake_m7.json</a>.</p>
+      <p class="note"><b>Two more checks, also null (29 November 2026):</b> (1) whether quakes in the 48 hours after spikes or storms sit more often on the day side of Earth, or at particular local solar times or Sun angles (49.6% day side after spikes vs 49.2% otherwise, p = 0.51; after storms 49.2% vs 49.4%, p = 0.84); and (2) whether quake counts rise and fall with the 27-day solar rotation or its 13.6-day half (p = 0.12 raw, 0.47 after correction), or line up with recurring fast solar wind streams (280 streams, p = 0.91).
+        Same 47,583 declustered M4.5+ quakes. These are worldwide tests of timing only, so they rule out effects of meaningful size, not a very faint regional ripple.</p>
+    </section>
     <section class="card span12">
       <h2>Schedule and data</h2>
       <p class="note">The logger runs every 30 minutes at the lowest priority on a Raspberry Pi 5 and publishes static files only.
         Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> ·
-        <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/summary.json">summary.json</a></p>
+        <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/summary.json">summary.json</a></p>
       <p class="note"><a href="./">← Back to the log</a></p>
     </section>
   </main>

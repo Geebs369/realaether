@@ -24,13 +24,13 @@
       <small>RealAether · Forged in the Aether · NOAA SWPC solar wind next to USGS volcano alerts and earthquakes</small>
     </h1>
     <nav>
-      <a href="../">← AetherWeather</a>
-      <a href="../crrd/">Cosmic Ray Detector</a>
-      <a href="../impact/">NEO Tracker</a>
+      <a href="../">← Weather</a>
+      <a href="../crrd/">Cosmic Rays</a>
+      <a href="../impact/">NEO</a>
       <a href="../timeline/">Timeline</a>
       <a href="methods.html">Method</a>
-      <a href="../precession/">Precession Clock</a>
-      <a href="../mission/">Mission &amp; Updates</a>
+      <a href="../precession/">Precession</a>
+      <a href="../mission/">Mission</a>
       <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
     </nav>
   </header>
@@ -81,7 +81,8 @@
 
     <section class="card span12" id="quakes">
       <h2>Earthquakes × solar wind</h2>
-      <p class="proof-note"><b>Do solar wind spikes come before more earthquakes?</b> Mainstream seismology has found no robust link between space weather and earthquakes.
+      <p class="proof-note"><b>Do solar wind spikes come before more earthquakes? Our 20-year test says no.</b> This idea is popularized by space-weather commentator Stephen Burns, among others; here we test it.
+        Mainstream seismology has found no robust link between space weather and earthquakes (for example <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50211" rel="noopener">Love &amp; Thomas 2013, <i>Geophysical Research Letters</i></a>).
         We test it anyway, in the open, with rules fixed before looking. Big quakes are followed by many aftershocks, so we count quakes two ways:
         <b>raw</b> (every M4.5+ quake) and <b>declustered</b> (aftershocks and foreshocks removed with the standard Gardner–Knopoff windows).
         The main test was chosen before running it: declustered M4.5+ quakes in the 48 hours after each solar wind spike.</p>
@@ -103,6 +104,12 @@
       <p class="note">Same superposed-epoch view as above, now lined up on downticks and storm-end lulls (spikes are included so you can compare). A real effect would show as a bump above the band just after day 0, or in days 2–7.</p>
       <div class="table-wrap"><table id="dt-table"><thead><tr><th>Trigger</th><th>Window</th><th>Triggers</th><th>Declustered M4.5+ after</th><th>Random-time average</th><th>Ratio</th><th>p (one-sided)</th></tr></thead><tbody></tbody></table></div>
       <p class="note" id="dt-foot"></p>
+      <h2 style="margin-top:16px" id="m7">20-year test: the largest quakes (M7+)</h2>
+      <p class="proof-note"><b>Do the biggest earthquakes follow solar-wind spikes? No.</b> The claim is often stated for the largest quakes only, so we repeated the test on the 274 declustered M7+ mainshocks from 2006 to November 2026.
+        In the 48 hours after 1,805 spikes we counted 137 M7+ mainshocks against 129 expected by chance (ratio 1.06, p = 0.29); in days 2–7, 422 against 451 (ratio 0.94, p = 0.87).
+        Storm onsets (ratio 0.95 and 0.91) and storm-end lulls (0.91 and 0.91) show no excess either; none of the six tests reaches even p &lt; 0.05 before correction.
+        About a third of M7+ mainshocks (33.6%) had a spike in the 48 hours before, but 31.7% would by chance alone (p = 0.27). With only 274 events this rules out a strong effect, not a tiny one.
+        <a href="methods.html#m7">Method</a> · <a href="data/quake_m7.json">quake_m7.json</a></p>
       <h2 style="margin-top:16px">Live record (since this logger started)</h2>
       <div class="stats" id="ql-stats"></div>
       <p class="note" id="ql-note"></p>
@@ -115,7 +122,7 @@
     <section class="card span12" id="method">
       <h2>Method</h2>
       <p class="note">Spike rule, match window and chance calculation are fixed in advance. <a href="methods.html">See full method →</a></p>
-      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/summary.json">summary.json</a></p>
+      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/summary.json">summary.json</a></p>
       <p class="note" id="gen"></p>
     </section>
   </main>

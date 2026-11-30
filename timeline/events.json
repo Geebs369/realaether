@@ -4,7 +4,7 @@
   "timezone_note": "Civil dates are in the usual historical (Gregorian/Julian as commonly cited) calendar. Instrumental Dst times are UT from NASA OMNI2 / Kyoto WDC, as used in our Part 2 study.",
   "credit": "Architect: 3TH3R3AL1 · Builder: Geebs — RealAether",
   "license": "Code MIT · Data & charts CC BY 4.0, credit RealAether (Geebs369)",
-  "methods": "Craters of the last ~100,000 years, plus a few famous older structures, are taken from the Earth Impact Database as compiled on Wikipedia’s List of impact structures on Earth (the PASSC / passc.net database site was down when this page was built). Historical airbursts and falls are entered only when they are widely documented; Ch’ing-yang is marked unverified. Solar-particle (Miyake) events and geomagnetic storms follow our 27 November 2026 cataclysm study, which used NASA OMNI2 Dst, Kyoto WDC, SILSO sunspot numbers, and NOAA SWPC. Lunar flashes and Encke node crossings come from our Taurid and monument–sky studies. Evidence labels: confirmed = widely accepted with physical or instrumental records; debated = a real event or structure whose cause, age, or interpretation is disputed; unverified = a historical claim without confirming physical evidence; model = a calculated orbital-geometry epoch, not a dated impact.",
+  "methods": "Craters of the last ~100,000 years, plus a few famous older structures, are taken from the Earth Impact Database as compiled on Wikipedia’s List of impact structures on Earth (the PASSC / passc.net database site was down when this page was built). Historical airbursts and falls are entered only when they are widely documented; Ch’ing-yang is marked unverified. Solar-particle (Miyake) events and geomagnetic storms follow our 27 November 2026 cataclysm study, which used NASA OMNI2 Dst, Kyoto WDC, SILSO sunspot numbers, and NOAA SWPC. Lunar flashes and Encke node crossings come from our Taurid study and Part 3 Younger Dryas review. Evidence labels: confirmed = widely accepted with physical or instrumental records; debated = a real event or structure whose cause, age, or interpretation is disputed; unverified = a historical claim without confirming physical evidence; model = a calculated orbital-geometry epoch, not a dated impact.",
   "counts": {
     "total": 73,
     "by_kind": {
@@ -516,7 +516,7 @@
       "id": "ydb",
       "kind": "study",
       "subtype": "verdict",
-      "title": "Younger Dryas boundary — impact trigger?",
+      "title": "Younger Dryas boundary — impact trigger? Probably not",
       "year_ce": -10873,
       "date_label": "about 12,900 years ago (≈ 10,900 BC)",
       "place": "global climate event; claimed North American impact",
@@ -525,7 +525,7 @@
       "summary": "The Younger Dryas was a sudden Northern Hemisphere cold snap in the middle of the warming that ended the last ice age, not the end of the ice age itself. A proposed impact or airburst trigger (the Younger Dryas impact hypothesis, supported in public by Randall Carlson among others) is probably not the cause: our review puts confidence at about 85% against. There is no crater of the right age, the nanodiamond, platinum and melt-glass evidence is disputed, and our Taurid / Encke node-crossing test is neutral (nearest crossing 649 years away; a random date does as well, p ≈ 0.53). Meltwater from glacial Lake Agassiz weakening Atlantic overturning is the better-supported explanation. A small airburst cannot be completely ruled out.",
       "citations": [
         {
-          "text": "RealAether Monument–sky study (Impact Hypothesis, Part 3), 27 Nov 2026",
+          "text": "RealAether Part 3 study: Younger Dryas review (Impact Hypothesis), 27 Nov 2026",
           "url": "../impact/study/MonumentSky_Report.pdf"
         },
         {

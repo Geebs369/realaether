@@ -2,6 +2,12 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: crrd, tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-11-29",
+      "tag": "site",
+      "title": "Site cleanup: results first, fringe framing removed",
+      "text": "We tightened the site so it reads as what it is: a citizen-science notebook that tests popular ideas and publishes nulls. The cosmic-ray detector is now simply the Cosmic Ray Detector: the randomness statistics, the world-events markers and the random-byte panel are gone, and the page focuses on particle hits, the neutron monitor and space weather. On the Impact page, the Sphinx, Orion and other monument–sky claims are now one box, \"Popular claims we checked,\" that leads with the verdicts. The quake log now credits the source of the idea it tests, cites Love & Thomas (2013), and adds an M7+ test for the largest quakes: 274 mainshocks from 2006 to 2026, no excess after solar wind spikes, storms or storm-end lulls (48-hour window after spikes: 137 vs 129 expected, p = 0.29). Navigation is shorter and wraps cleanly on phones."
+    },
+    {
       "date": "2026-11-27",
       "tag": "project",
       "title": "Later-commemoration note added to Part 3",

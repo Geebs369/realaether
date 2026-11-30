@@ -16,12 +16,12 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="RealAether: gold cosmic-ray showers and solar-wind waves over a receding simulation grid">
+    <meta property="og:image:alt" content="RealAether: gold cosmic-ray showers and solar-wind waves over a receding detector grid">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AetherWeather — Live Space Weather | RealAether">
     <meta name="twitter:description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, quakes and volcano alerts, plus a Raspberry Pi cosmic-ray detector.">
     <meta name="twitter:image" content="https://geebs369.github.io/realaether/og-image.jpg">
-    <meta name="twitter:image:alt" content="RealAether: gold cosmic-ray showers and solar-wind waves over a receding simulation grid">
+    <meta name="twitter:image:alt" content="RealAether: gold cosmic-ray showers and solar-wind waves over a receding detector grid">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3Ccircle cx='7' cy='8' r='1' fill='white' fill-opacity='0.9'/%3E%3Ccircle cx='25' cy='10' r='1.2' fill='white' fill-opacity='0.8'/%3E%3Ccircle cx='23' cy='24' r='0.9' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,9 +183,9 @@
         .support-note{max-width:560px;margin:10px auto 0;font-size:12px;opacity:.75}
     </style>
 <style>
-/* RealAether shared background: "detector frame / simulation grid" (replaces the starfield and the galaxy screenshot).
+/* RealAether shared background: "detector frame / perspective grid" (replaces the starfield and the galaxy screenshot).
    body.ra-bg: dark sensor vignette + faint pixel grid.
-   ::before: receding wireframe "simulation grid" floor, NEO orbit arcs, cosmic-ray air showers and streaks,
+   ::before: receding wireframe "perspective grid" floor, NEO orbit arcs, cosmic-ray air showers and streaks,
              layered solar-wind / sine / seismograph waves (gold with a cyan accent).
    ::after:  single-pixel hits with a very slow glow (off under prefers-reduced-motion).
    .ra-hero: the stronger version for the AetherWeather header banner.
@@ -253,7 +253,7 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
                 <a href="#earth" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1">
                     <span class="text-cyan-400" aria-hidden="true">🌍</span> EARTH ACTIVITY
                 </a>
-                <a href="./crrd/" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Cosmic Ray Randomness Detector">
+                <a href="./crrd/" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Cosmic Ray Detector">
                     <span aria-hidden="true">☢️</span> COSMIC RAY DETECTOR (CRRD)
                 </a>
                 <a href="https://geebs369.github.io/realaether/impact/" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Near-Earth object close-approach tracker">
@@ -316,6 +316,7 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
         <div class="flex flex-col xl:flex-row xl:justify-between xl:items-end gap-6 mb-10">
             <div class="min-w-0">
                 <h2 class="title-font text-4xl sm:text-5xl lg:text-6xl tracking-tighter">AetherWeather Dashboard</h2>
+                <p id="about" style="margin-top:12px;max-width:52rem;font-size:14px;line-height:1.55;color:rgba(255,255,255,.78)"><b style="color:#f3d36b">About this project.</b> RealAether is a citizen-science notebook. We take popular space-weather and ancient-sky ideas and test them in the open: rules and thresholds are fixed before we look, results are compared with shuffled (chance) baselines, and p-values are corrected when we run many tests. We publish what we find, including nulls. For example, <a href="./logger/" style="color:#f3d36b">does solar wind trigger earthquakes? Our 20-year test says no.</a> <a href="./mission/" style="color:#f3d36b">Methods, principles and updates →</a></p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full xl:min-w-[42rem]">

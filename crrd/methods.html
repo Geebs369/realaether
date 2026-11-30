@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="How the RealAether Cosmic Ray Randomness Detector records dark frames, finds particle hits, compares rates with space weather, and harvests noise bits. Methods and license.">
+    <meta name="description" content="How the RealAether Cosmic Ray Detector records dark frames, finds particle hits, and compares hit rates with space weather and the Oulu neutron monitor. Methods and license.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="RealAether">
-    <meta property="og:title" content="Methods · Cosmic Ray Randomness Detector — RealAether">
+    <meta property="og:title" content="Methods · Cosmic Ray Detector — RealAether">
     <meta property="og:description" content="How the detector records dark frames, finds particle hits, and compares rates with space weather. Methods and license.">
     <meta property="og:url" content="https://geebs369.github.io/realaether/crrd/methods.html">
     <meta property="og:image" content="https://geebs369.github.io/realaether/crrd/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Methods · Cosmic Ray Randomness Detector — RealAether">
+    <meta name="twitter:title" content="Methods · Cosmic Ray Detector — RealAether">
     <meta name="twitter:description" content="How the detector records dark frames, finds particle hits, and compares rates with space weather. Methods and license.">
     <meta name="twitter:image" content="https://geebs369.github.io/realaether/crrd/og-image.jpg">
-<title>Methods · Cosmic Ray Randomness Detector · RealAether</title>
+<title>Methods · Cosmic Ray Detector · RealAether</title>
     <link rel="canonical" href="https://geebs369.github.io/realaether/crrd/methods.html">
 <style>
 body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#e6e3d6;line-height:1.6}
@@ -20,9 +20,9 @@ h1 small{display:block;font-size:11px;letter-spacing:2px;color:#8d8aa0;font-weig
 main{max-width:900px;margin:0 auto;padding:10px 24px 40px}h2{color:#d4af37;font-size:15px;letter-spacing:2px;text-transform:uppercase;margin-top:28px;border-bottom:1px solid #262a44;padding-bottom:4px}
 a{color:#f3d36b}code{color:#5ad1ff}li{margin:4px 0}.box{background:#0d1020;border:1px solid #262a44;border-radius:10px;padding:12px 16px}
 </style><style>
-/* RealAether shared background: "detector frame / simulation grid" (replaces the starfield and the galaxy screenshot).
+/* RealAether shared background: "detector frame / perspective grid" (replaces the starfield and the galaxy screenshot).
    body.ra-bg: dark sensor vignette + faint pixel grid.
-   ::before: receding wireframe "simulation grid" floor, NEO orbit arcs, cosmic-ray air showers and streaks,
+   ::before: receding wireframe "perspective grid" floor, NEO orbit arcs, cosmic-ray air showers and streaks,
              layered solar-wind / sine / seismograph waves (gold with a cyan accent).
    ::after:  single-pixel hits with a very slow glow (off under prefers-reduced-motion).
    .ra-hero: the stronger version for the AetherWeather header banner.
@@ -62,12 +62,12 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
     linear-gradient(180deg, #070a1a 0%, #05060c 70%); }
 </style>
 </head><body class="ra-bg">
-<header><h1>Methods &amp; License<small>RealAether · Hosted by Raspberry Pi 5, Built By Geebs · dark-frame particle &amp; noise observatory</small></h1></header>
+<header><h1>Methods &amp; License<small>RealAether · Hosted by Raspberry Pi 5, Built By Geebs · dark-frame particle observatory</small></h1></header>
 <main>
 <p><a href="./">&#8592; Back to the detector</a> · <a href="../">AetherWeather</a></p>
 
 <h2>What this is</h2>
-<p>A Raspberry Pi Camera Module 3 (Sony IMX708, 4608×2592 pixels, 1.4 µm pitch) is sealed completely light-tight and left taking one-second exposures, around the clock, on a Raspberry Pi 5 in South Carolina. With no light reaching it, almost every pixel just shows electronic noise. Occasionally a charged particle (mostly cosmic-ray muons, plus electrons from gamma rays emitted by natural radioactivity in the surroundings) passes through the silicon and leaves a bright dot or short streak. The same noise that hides in the dark pixels is also harvested as a source of random bits.</p>
+<p>A Raspberry Pi Camera Module 3 (Sony IMX708, 4608×2592 pixels, 1.4 µm pitch) is sealed completely light-tight and left taking one-second exposures, around the clock, on a Raspberry Pi 5 in South Carolina. With no light reaching it, almost every pixel just shows electronic noise. Occasionally a charged particle (mostly cosmic-ray muons, plus electrons from gamma rays emitted by natural radioactivity in the surroundings) passes through the silicon and leaves a bright dot or short streak. The hit rate is compared with the Oulu neutron monitor and with geomagnetic activity, which is where a real cosmic-ray effect, such as a Forbush decrease after a large solar storm, would show up.</p>
 
 <h2>Capture</h2>
 <ul>
@@ -90,24 +90,18 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
 <li>Hit rate is reported per hour of exposure and compared with the planetary Kp index, GOES X-ray flux, solar wind (NOAA SWPC) and the Oulu neutron monitor (NMDB).</li>
 </ul>
 
-<h2>The "pixelation" test, and its honest null</h2>
+<h2>Track-angle test (sensor-grid check)</h2>
 <div class="box">
-<p>The playful question: if reality were rendered on a grid, would particle tracks prefer certain directions? The test is a length-weighted Rayleigh test on the 8th harmonic of the axial track angle (a 4-fold signal peaking at 0°, 45°, 90° and 135°), plus a 2-fold and a single-direction harmonic and a χ² test against a uniform distribution.</p>
-<p><b>Expected result: the sensor itself is a square pixel grid behind a Bayer colour filter, so short tracks will cluster at grid angles.</b> That is a measurement artefact, not new physics. Only long tracks carry meaningful angle information, so they are reported separately. Cosmic muons also arrive mostly from overhead, so a single preferred direction just reflects how the camera is mounted. A genuine anomaly would need to appear in long tracks, persist for weeks, and stay fixed in space when the camera is rotated. We fully expect a null result, and that is a perfectly good result.</p>
+<p>The question: do particle tracks show any preferred direction beyond what the sensor's own pixel grid produces? The test is a length-weighted Rayleigh test on the 8th harmonic of the axial track angle (a 4-fold signal peaking at 0°, 45°, 90° and 135°), plus a 2-fold and a single-direction harmonic and a χ² test against a uniform distribution.</p>
+<p><b>Expected result: the sensor itself is a square pixel grid behind a Bayer colour filter, so short tracks will cluster at grid angles.</b> That is a measurement artefact, not new physics. Only long tracks carry meaningful angle information, so they are reported separately. Cosmic muons also arrive mostly from overhead, so a single preferred direction just reflects how the camera is mounted. A genuine anomaly would need to appear in long tracks, persist for weeks, and stay fixed in space when the camera is rotated. Our working explanation for the signal seen so far is the sensor grid and Bayer pattern; rotating the camera is the planned test.</p>
 </div>
 
-<h2>Randomness</h2>
-<ul>
-<li><b>Raw:</b> least-significant bits of quiet, non-hot pixels. These are biased (about 45% ones) because the quantized dark noise sits asymmetrically around the black level. That is expected and harmless.</li>
-<li><b>Debiased:</b> temporal von Neumann extraction, comparing each pixel's LSB with the same pixel one frame later (01→0, 10→1, equal pairs discarded). Each pair of frames yields a 10,000-bit trial sampled across the whole sensor and converted to a z-score; z-scores are combined each minute (Stouffer).</li>
-<li><b>Cumulative deviation:</b> the running sum of (Z²−1), the "netvar" statistic used by the Global Consciousness Project. Under chance it behaves like a random walk around zero; the chart shows a ±2√(2N) guide band. <b>The expected result is chance-level behaviour</b>, and short excursions outside the band happen by luck about 5% of the time.</li>
-<li><b>Whitened:</b> debiased bits conditioned with SHA-256 for a random byte pool. Whitening hides any structure, so it is never used for the statistics. Bytes shown on the public page are public and must never be used as secrets.</li>
-<li>World events are logged by the operator for after-the-fact comparison. Correlations found by looking at charts are exploratory, not evidence.</li>
-</ul>
+<h2>Retired: sensor-noise randomness statistics</h2>
+<p>Early versions of this page also published random-bit statistics from the sensor noise. We retired that part on 29 November 2026 to keep the detector focused on what it physically measures: particle hits. The bits were statistically clean (essentially 50% ones after debiasing), and the old per-minute files remain in <code>data/daily/</code> for transparency.</p>
 
 <h2>Publishing</h2>
 <p>Every 15 minutes the Pi exports a static snapshot (JSON summaries, the 50 most recent hit crops, and one CSV per completed day) to this GitHub Pages site. Nothing on the site connects back to the Pi. Times are stored as Unix seconds (UTC) and shown in your browser's local time.</p>
-<p>Data files: <code>data/latest.json</code>, <code>data/series.json</code> (hourly, last 30 days), <code>data/angles.json</code>, <code>data/hits_recent.json</code>, <code>data/events.json</code>, <code>data/daily/YYYY-MM-DD_hits.csv</code> and <code>_rng.csv</code>.</p>
+<p>Data files: <code>data/latest.json</code>, <code>data/series.json</code> (hourly, last 30 days), <code>data/angles.json</code>, <code>data/hits_recent.json</code>, <code>data/hailo.json</code> and <code>data/daily/YYYY-MM-DD_hits.csv</code>.</p>
 
 <h2>License &amp; credit</h2>
 <ul>

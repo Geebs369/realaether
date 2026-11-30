@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cosmic Ray Randomness Detector · RealAether</title>
+<title>Cosmic Ray Detector · RealAether</title>
     <link rel="canonical" href="https://geebs369.github.io/realaether/crrd/">
-<meta name="description" content="Live data from a light-sealed Raspberry Pi camera catching cosmic rays and hunting for patterns in randomness. Built by Geebs &amp; 3Th3R3AL1.">
+<meta name="description" content="Live data from a light-sealed Raspberry Pi camera that records cosmic-ray muons and other particle hits, compared with the Oulu neutron monitor and geomagnetic activity. Built by Geebs &amp; 3Th3R3AL1.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RealAether">
-<meta property="og:title" content="Cosmic Ray Randomness Detector — RealAether">
-<meta property="og:description" content="Live data from a light-sealed Raspberry Pi camera catching cosmic rays and hunting for patterns in randomness. Built by Geebs &amp; 3Th3R3AL1.">
+<meta property="og:title" content="Cosmic Ray Detector — RealAether">
+<meta property="og:description" content="Live data from a light-sealed Raspberry Pi camera that records cosmic-ray muons and other particle hits, compared with the Oulu neutron monitor and geomagnetic activity. Built by Geebs &amp; 3Th3R3AL1.">
 <meta property="og:url" content="https://geebs369.github.io/realaether/crrd/">
 <meta property="og:image" content="https://geebs369.github.io/realaether/crrd/og-image.jpg">
 <meta property="og:image:secure_url" content="https://geebs369.github.io/realaether/crrd/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RealAether Cosmic Ray Randomness Detector: gold particle showers over a simulation grid">
+<meta property="og:image:alt" content="RealAether Cosmic Ray Detector: gold particle tracks over a detector pixel grid">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cosmic Ray Randomness Detector — RealAether">
-<meta name="twitter:description" content="Live data from a light-sealed Raspberry Pi camera catching cosmic rays and hunting for patterns in randomness. Built by Geebs &amp; 3Th3R3AL1.">
+<meta name="twitter:title" content="Cosmic Ray Detector — RealAether">
+<meta name="twitter:description" content="Live data from a light-sealed Raspberry Pi camera that records cosmic-ray muons and other particle hits, compared with the Oulu neutron monitor and geomagnetic activity. Built by Geebs &amp; 3Th3R3AL1.">
 <meta name="twitter:image" content="https://geebs369.github.io/realaether/crrd/og-image.jpg">
-<meta name="twitter:image:alt" content="RealAether Cosmic Ray Randomness Detector: gold particle showers over a simulation grid">
+<meta name="twitter:image:alt" content="RealAether Cosmic Ray Detector: gold particle tracks over a detector pixel grid">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <style>
@@ -27,7 +27,7 @@
 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 24px;border-bottom:1px solid var(--line);background:#000a}
 h1{margin:0;font-size:22px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:600}
 h1 small{display:block;font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:400;margin-top:4px}
-a{color:var(--gold2)}nav a{margin-left:14px;text-decoration:none;border:1px solid var(--gold);padding:6px 12px;border-radius:18px;font-size:13px}
+a{color:var(--gold2)}nav a{text-decoration:none;border:1px solid var(--gold);padding:6px 12px;border-radius:18px;font-size:13px}
 nav a:hover{background:var(--gold);color:#000}
 nav a.support-top{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000;font-weight:700}nav a.support-top:hover{filter:brightness(1.1)}
 .support{margin-top:18px;text-align:center}.donate{display:inline-block;padding:10px 22px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000 !important;font-weight:700;text-decoration:none;letter-spacing:.5px;box-shadow:0 0 14px rgba(212,175,55,.35)}.donate:hover{filter:brightness(1.1);box-shadow:0 0 22px rgba(212,175,55,.6)}.support-note{max-width:560px;margin:10px auto 0;font-size:12px;opacity:.75}
@@ -49,9 +49,9 @@ button{border-color:var(--gold);color:var(--gold2);cursor:pointer}button:hover{b
 .sig{color:var(--red)}.ok{color:var(--green)}
 canvas{max-height:300px}
 </style><style>
-/* RealAether shared background: "detector frame / simulation grid" (replaces the starfield and the galaxy screenshot).
+/* RealAether shared background: "detector frame / perspective grid" (replaces the starfield and the galaxy screenshot).
    body.ra-bg: dark sensor vignette + faint pixel grid.
-   ::before: receding wireframe "simulation grid" floor, NEO orbit arcs, cosmic-ray air showers and streaks,
+   ::before: receding wireframe "perspective grid" floor, NEO orbit arcs, cosmic-ray air showers and streaks,
              layered solar-wind / sine / seismograph waves (gold with a cyan accent).
    ::after:  single-pixel hits with a very slow glow (off under prefers-reduced-motion).
    .ra-hero: the stronger version for the AetherWeather header banner.
@@ -104,12 +104,16 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
 .hailo-gal figure{margin:0;background:#000;border:1px solid var(--line);border-radius:8px;padding:4px;text-align:center}
 .hailo-gal img{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block}
 .hailo-gal figcaption{font-size:10px;color:var(--dim);margin-top:3px}
+
+/* top nav: short pills that never break mid-label; wraps cleanly on phones (cleanup 2026-11-29) */
+header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
+@media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
 </style>
 </head><body class="ra-bg">
-<header><h1>Cosmic Ray Randomness Detector<small>RealAether · Hosted by Raspberry Pi 5, Built By Geebs · dark-frame particle &amp; noise observatory</small></h1>
+<header><h1>Cosmic Ray Detector<small>RealAether · Hosted by Raspberry Pi 5, Built By Geebs · dark-frame particle observatory</small></h1>
 <nav><select id="range"><option value="24">24 h</option><option value="48" selected>48 h</option><option value="168">7 days</option><option value="720">30 days</option></select>
-<a href="../">&#8592; AetherWeather</a><a href="methods.html">Methods &amp; license</a><a href="data/">Data</a><a href="../impact/">NEO Tracker</a>
-      <a href="../timeline/">Timeline</a><a href="../logger/">Wind × Volcano &amp; Quake Log</a><a href="../precession/">Precession Clock</a><a href="../mission/">Mission &amp; Updates</a><a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a></nav></header>
+<a href="../">&#8592; Weather</a><a href="methods.html">Methods</a><a href="data/">Data</a><a href="../impact/">NEO</a><a href="../timeline/">Timeline</a><a href="../logger/">Quake Log</a><a href="../precession/">Precession</a><a href="../mission/">Mission</a><a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a></nav></header>
 <main>
 <section class="card span12"><h2><span id="alive" class="dot"></span>Detector status</h2><p class="note" style="margin-top:-4px">Live data from a Raspberry Pi 5 in South Carolina · <span id="snap">Snapshot updated …</span> · refreshes every 15 minutes</p><div class="stats" id="stats"></div></section>
 
@@ -119,20 +123,12 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
 
 <section class="card span12"><h2>Sun &amp; solar wind</h2><canvas id="cSun"></canvas></section>
 
-<section class="card span8"><h2>Randomness: cumulative deviation (GCP style)</h2><canvas id="cRng"></canvas>
-<p class="note">Each pair of consecutive frames contributes a 10,000-bit trial of sensor-noise bits, debiased by comparing each pixel with itself one frame later (temporal von Neumann) and sampled across the whole sensor; frame z-scores are combined (Stouffer) into a minute Z. The line is the cumulative sum of (Z²−1), the Global Consciousness Project "netvar" statistic: chance wanders around zero like a random walk, so only a sustained trend (well beyond ±2√(2N)) is interesting. Gold vertical lines mark notable world events logged by the operator.</p></section>
-<section class="card span4"><h2>Randomness stats</h2><div class="kv" id="rngk"></div>
-<p class="note">"Raw" is the sensor-noise LSB before any processing; tiny biases there are expected from the ADC and are statistically huge with millions of bits. The debiased stream is what the GCP test uses. SHA-256 whitening hides everything, so it is only used for the random byte pool.</p></section>
-
 <section class="card span4"><h2>Track angle rose</h2><canvas id="cRose"></canvas>
 <p class="note">Angle of elongated tracks (0° = along sensor rows, 90° = columns), mirrored to a full circle.</p></section>
-<section class="card span8"><h2>Pixelation test</h2><div id="pix"></div>
-<p class="note"><b>Honest null hypothesis:</b> the sensor is itself a square pixel grid behind a Bayer filter, so short tracks <i>will</i> cluster at 0°, 45°, 90° and 135°: that's an artifact of how we measure, not evidence of a pixelated universe. The interesting quantity is the 4-fold (grid) signal in <b>long</b> tracks, weighted by length, compared with what the short-track artifact predicts. A real "simulation grid" would have to show up in long tracks, stay put when the camera is rotated, and survive many weeks of data. Muons arrive mostly from overhead, so a 2-fold (single-direction) signal reflects how the camera is mounted, not new physics.</p></section>
+<section class="card span8"><h2>Track-angle test (sensor-grid check)</h2><div id="pix"></div>
+<p class="note"><b>What we expect:</b> the sensor is itself a square pixel grid behind a Bayer colour filter, so short tracks <i>will</i> cluster at 0°, 45°, 90° and 135°. That is a measurement artifact, not a physical signal. The meaningful quantity is any 4-fold (grid) signal in <b>long</b> tracks, weighted by length, compared with what the short-track artifact predicts. Our working explanation for the current signal is the sensor grid; the planned check is to rotate the camera and see whether the pattern turns with it. Muons arrive mostly from overhead, so a 2-fold (single-direction) signal reflects how the camera is mounted.</p></section>
 
-<section class="card span8"><h2>Recent hits</h2><div style="max-height:420px;overflow:auto"><table id="hits"></table></div></section>
-<section class="card span4"><h2>World events</h2>
-<p class="note">Events logged by the operator, shown as gold markers on the charts.</p>
-<div style="max-height:260px;overflow:auto;margin-top:10px"><table id="evs"></table></div></section>
+<section class="card span12"><h2>Recent hits</h2><div style="max-height:420px;overflow:auto"><table id="hits"></table></div></section>
 
 <section class="card span12" id="hailo"><h2>AI classifier (Hailo)</h2>
 <p class="note">A stock image model (CLIP ViT-B/32, run on the Hailo-10H accelerator) turns each hit image into a fingerprint. It is not trained on our data. Hits are sorted into look-alike groups, and the 1% least like the rest are flagged. Flagged means "looks unusual," not "exotic."</p>
@@ -142,8 +138,6 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
 <div class="hailo-gal" id="hl-gal"></div>
 <p class="note" id="hl-note"></p></section>
 
-<section class="card span12"><h2>Fresh randomness</h2><code id="rand" style="word-break:break-all;color:var(--cyan)"></code> 
-<p class="note">32 bytes from the cosmic noise pool at snapshot time (SHA-256-conditioned). Published publicly, so never use them as a secret. A Hailo AI accelerator now sorts each hit and flags the unusual ones; see the AI Classifier panel on this page.</p></section>
 </main>
 <footer style="padding:14px 24px 30px;color:#8d8aa0;font-size:12px;position:relative">Code MIT · Data &amp; charts CC BY 4.0, credit "RealAether (Geebs369)" · <a href="methods.html">Methods</a> · <a href="https://github.com/Geebs369/realaether">GitHub</a>
 <div class="support">
@@ -151,28 +145,23 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
   <p class="support-note">RealAether is self-funded citizen science. Donations cover hardware, electricity, internet, and computing time, and every purchase is posted publicly. Donations are not tax-deductible.</p>
 </div></footer>
 <script>
-const $=id=>document.getElementById(id);let events=[];const charts={};
+const $=id=>document.getElementById(id);const charts={};
 Chart.defaults.color='#8d8aa0';Chart.defaults.borderColor='#262a44';Chart.defaults.font.size=11;
 const fmt=(v,d=2)=>v==null||isNaN(v)?'—':Number(v).toFixed(d);
 const ago=t=>{if(!t)return'—';const s=Date.now()/1000-t;return s<90?Math.round(s)+'s ago':s<5400?Math.round(s/60)+'m ago':s<172800?(s/3600).toFixed(1)+'h ago':(s/86400).toFixed(1)+'d ago'};
 const pfmt=p=>p==null?'—':p<1e-4?p.toExponential(1):p.toFixed(4);
-const evPlugin={id:'ev',afterDatasetsDraw(c){const x=c.scales.x;if(!x||x.type!=='time')return;const ctx=c.ctx;ctx.save();ctx.strokeStyle='#d4af37';ctx.fillStyle='#f3d36b';ctx.setLineDash([4,3]);
- for(const e of events){const px=x.getPixelForValue(e.ts*1000);if(px<x.left||px>x.right)continue;ctx.beginPath();ctx.moveTo(px,c.chartArea.top);ctx.lineTo(px,c.chartArea.bottom);ctx.stroke();ctx.fillText(e.title.slice(0,24),px+3,c.chartArea.top+10)}ctx.restore()}};
-Chart.register(evPlugin);
 function mk(id,cfg){if(charts[id]){charts[id].data=cfg.data;charts[id].options=cfg.options;charts[id].update('none');return}charts[id]=new Chart($(id),cfg)}
 const tx=h=>({type:'time',min:D.st.generated*1000-h*3600e3,max:D.st.generated*1000,time:{tooltipFormat:'MMM d HH:mm',displayFormats:{hour:'HH:mm',minute:'HH:mm',day:'MMM d'}},grid:{color:'#1a1d33'}});
 async function j(u){const r=await fetch(u);return r.json()}
 let D=null;
-async function fetchAll(){const q='?v='+Math.floor(Date.now()/60000);const [st,se,ang,hits,ev]=await Promise.all([j('data/latest.json'+q),j('data/series.json'+q),j('data/angles.json'+q),j('data/hits_recent.json'+q),j('data/events.json'+q)]);D={st,se,ang,hits,ev}}
+async function fetchAll(){const q='?v='+Math.floor(Date.now()/60000);const [st,se,ang,hits]=await Promise.all([j('data/latest.json'+q),j('data/series.json'+q),j('data/angles.json'+q),j('data/hits_recent.json'+q)]);D={st,se,ang,hits}}
 async function load(refetch){
  if(refetch||!D)await fetchAll();
  const h=+$('range').value;const NOW=D.st.generated*1000,t0=D.st.generated-h*3600,t1=D.st.generated-Math.max(h,24)*3600;
- const {st,ang,hits,ev}=D;const se=D.se;
+ const {st,ang,hits}=D;const se=D.se;
  const hr=se.hitrate.filter(r=>r.t>=t0);
  const sw={kp:se.kp.filter(r=>r.t>=t1),xray:se.xray.filter(r=>r.t>=t1),wind:se.wind.filter(r=>r.t>=t1),neutron:se.neutron.filter(r=>r.t>=t1)};
- let cA=0,cZ=0;const rng=se.rng.filter(r=>r.t>=t0).map(r=>{cA+=r.netvar;cZ+=r.zsum;return {...r,cum_netvar:cA,cum_z:cZ}});
  $('snap').textContent='Snapshot updated '+st.generated_et;
- events=ev;
  $('alive').style.background=st.collector_alive?'#6bff9e':'#ff6b6b';
  const S=[['Collector',!st.collector_alive?'<span class=sig>offline</span>':st.light_leak?'<span class=sig>light leak · paused</span>':'<span class=ok>running</span>'],['Frames',st.frames_total?.toLocaleString()],['Frames / hr',st.frames_hour],['Exposure',fmt(st.exposure_hours,2)+' h'],['Hits total',st.hits_total],['Hits last hr',st.hits_hour],['Tracks (angled)',st.tracks_total],['Last hit',st.last_hit?new Date(st.last_hit*1000).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'—'],['Hot px masked',st.hot_pixels?.toLocaleString()],['Noise σ',fmt(st.sigma,2)+' DN'],['Sensor / SoC',(st.sensor_temp??'—')+'° / '+fmt(st.soc_temp,1)+'°C'],['Proc / frame',fmt(st.proc_ms,0)+' ms'],['Running since',st.started?new Date(st.started*1000).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'—']];
  $('stats').innerHTML=S.map(s=>`<div class=stat><span>${s[0]}</span><b>${s[1]??'—'}</b></div>`).join('');
@@ -187,13 +176,6 @@ async function load(refetch){
  const lk=sw.kp.at(-1),lx=sw.xray.at(-1),lw=sw.wind.filter(r=>r.speed!=null).at(-1),ln=sw.neutron.at(-1);
  const xcls=f=>!f?'—':f>=1e-4?'X'+(f/1e-4).toFixed(1):f>=1e-5?'M'+(f/1e-5).toFixed(1):f>=1e-6?'C'+(f/1e-6).toFixed(1):f>=1e-7?'B'+(f/1e-7).toFixed(1):'A'+(f/1e-8).toFixed(1);
  $('sw').innerHTML=`<div>Kp</div><div>${fmt(lk?.kp,2)}</div><div>X-ray class</div><div>${xcls(lx?.long)}</div><div>Solar wind</div><div>${fmt(lw?.speed,0)} km/s</div><div>Density</div><div>${fmt(lw?.density,1)} p/cm³</div><div>Bz</div><div>${fmt(lw?.bz,1)} nT</div><div>Oulu neutrons</div><div>${fmt(ln?.rate,1)} cts/s</div><div>Source</div><div>NOAA SWPC · NMDB</div>`;
- const N=rng.reduce((a,r)=>a+(r.nmin||0),0),env=2*Math.sqrt(2*Math.max(N,1));
- mk('cRng',{type:'line',data:{datasets:[{label:'Cumulative Σ(Z²−1)',data:rng.map(r=>({x:r.t*1000,y:r.cum_netvar})),borderColor:'#f3d36b',pointRadius:0,borderWidth:1.5},
-  {label:'Cumulative ΣZ (bit bias walk)',data:rng.map(r=>({x:r.t*1000,y:r.cum_z})),borderColor:'#5ad1ff55',pointRadius:0,borderWidth:1}]},
-  options:{animation:false,interaction:{mode:'nearest',intersect:false},scales:{x:tx(h),y:{suggestedMin:-env,suggestedMax:env}}}});
- const last=rng.at(-1)||{};let rb=0,ro=0,vb=0,vo=0;for(const r of rng){rb+=r.raw_n||0;ro+=(r.raw_n||0)*(r.raw_ones_frac||0);vb+=r.vn_n||0;vo+=(r.vn_n||0)*(r.vn_ones_frac||0)}
- const zall=vb?(2*vo-vb)/Math.sqrt(vb):null, cum=rng.at(-1)?.cum_netvar;
- $('rngk').innerHTML=`<div>Minutes</div><div>${N}</div><div>Raw LSB bits</div><div>${(rb/1e6).toFixed(1)} M</div><div>Raw ones fraction</div><div>${fmt(rb?ro/rb:null,6)}</div><div>Debiased bits</div><div>${(vb/1e6).toFixed(1)} M</div><div>Debiased ones</div><div>${fmt(vb?vo/vb:null,6)} (z ${fmt(zall,2)})</div><div>Last hour Z</div><div>${fmt(last.z,2)}</div><div>Last hour runs z</div><div>${fmt(last.runs_z,2)}</div><div>Whitened byte χ² (255 dof, avg/min)</div><div>${fmt(last.white_byte_chi2,0)}</div><div>Netvar vs 2σ band</div><div>${fmt(cum,1)} / ±${fmt(env,1)} ${Math.abs(cum||0)>env?'<span class=sig>outside</span>':'<span class=ok>inside</span>'}</div><div>Global ones (all time)</div><div>${fmt(st.rng_vn_ones,6)}</div>`;
  const hist=ang.hist,full=[...hist,...hist];const rev=[];for(let i=0;i<72;i++)rev.push(full[(72-i)%72]);
  mk('cRose',{type:'polarArea',data:{labels:rev.map((_,i)=>((360-i*5)%360)+'°'),datasets:[{data:rev,backgroundColor:rev.map((_,i)=>{const a=(360-i*5)%45;return a===0?'#d4af37cc':'#5ad1ff66'}),borderColor:'#05060c',borderWidth:1}]},
   options:{animation:false,startAngle:90,plugins:{legend:{display:false}},scales:{r:{ticks:{display:false},grid:{color:'#262a44'}}}}});
@@ -201,12 +183,11 @@ async function load(refetch){
  $('pix').innerHTML=`<table><tr><th>Set</th><th>Tracks</th><th>4-fold Z</th><th>4-fold p</th><th>Grid phase</th><th>2-fold Z / p</th><th>Direction Z / p</th><th>χ² (11 dof) / p</th><th>Within ±5° of grid</th></tr>${row('All elongated (≥3 px)',ang.all)}${row('Long (≥'+ang.minlen+' px)',ang.long)}</table>
  <p class=note>4-fold = length-weighted Rayleigh test on the 8th harmonic of the axial angle (peaks at 0/45/90/135° give grid phase ≈0°; phase ≈22.5° means excess between grid lines). p&lt;0.01 is highlighted. Short-track grid signal is expected; watch the long-track row.</p>`;
  $('hits').innerHTML='<tr><th></th><th>Time</th><th>px</th><th>Peak</th><th>Energy (DN)</th><th>Length</th><th>Angle</th><th>Where</th></tr>'+hits.map(r=>`<tr><td>${r.crop?`<img src="data/crops/${r.crop}" alt="Crop of cosmic-ray hit ${r.id}" loading="lazy">`:''}</td><td>${new Date(r.ts*1000).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}</td><td>${r.npx}</td><td>${fmt(r.peak,0)}</td><td>${fmt(r.total,0)}</td><td>${fmt(r.length,1)}</td><td>${r.angle==null?'—':fmt(r.angle,0)+'°'}</td><td>${fmt(r.x,0)}, ${fmt(r.y,0)}</td></tr>`).join('');
- $('evs').innerHTML=ev.map(e=>`<tr><td>${new Date(e.ts*1000).toLocaleString([], {hour12:false})}</td><td><b>${esc(e.title)}</b><br><span class=note>${esc(e.notes||'')}</span></td></tr>`).join('')||'<tr><td class=note>No events logged yet.</td></tr>';
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
 $('range').onchange=()=>load(false);
-load(true).then(()=>{$('rand').textContent=D.st.random_hex||'—'});setInterval(()=>load(true),300000);
+load(true);setInterval(()=>load(true),300000);
 </script><script>
 (function(){fetch('data/hailo.json?'+Date.now()).then(r=>r.json()).then(h=>{
  const E=id=>document.getElementById(id), f=n=>Number(n||0).toLocaleString('en-US');

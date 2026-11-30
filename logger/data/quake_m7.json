@@ -1,0 +1,258 @@
+{
+ "title": "M7+ subset test: do the largest earthquakes follow solar-wind spikes, storms or storm-end lulls?",
+ "generated": "2026-11-29",
+ "period": {
+  "start": "2006-01-01T00:00Z",
+  "end": "2026-11-29T00:00Z"
+ },
+ "why": "The claim we are testing (popularized by space-weather commentator Stephen Burns, among others) is that the link shows up mainly in the largest earthquakes, not in M4.5+ counts.",
+ "quakes": {
+  "source": "USGS ComCat FDSN, M4.5+ worldwide, type=earthquake",
+  "declustering": "Gardner-Knopoff (1974) windows, same as the 20-year test",
+  "m7_mainshocks_declustered": 274,
+  "m7_raw": 315,
+  "m6_5_mainshocks_declustered": 713
+ },
+ "triggers": {
+  "spikes": "same spike rule as the logger (+100 km/s over the 30-6 h baseline, or up-crossing 500 km/s; 12 h refractory), NOAA SWPC ACE hourly",
+  "storm_onsets": "first 3-hour GFZ Kp >= 5, 12 h refractory",
+  "storm_end_lulls": "first 3-hour GFZ Kp <= 2 after the episode reached Kp >= 5",
+  "n": {
+   "spikes": 1807,
+   "storm_onsets": 517,
+   "storm_end_lulls": 412
+  }
+ },
+ "null": "circular shift of all trigger times by one random offset (spacing kept), 10,000 times; one-sided p = share of shifts with at least the observed count",
+ "primary_outcome": "declustered M7+ count, 3 triggers x 2 windows (0-48 h, days 2-7) = 6 tests, Bonferroni alpha 0.0083",
+ "primary": {
+  "spikes | 0-48 h": {
+   "n_triggers": 1805,
+   "observed_per_trigger": 0.07590027700831024,
+   "null_mean": 0.0716604432132964,
+   "null_2_5": 0.05817174515235457,
+   "null_97_5": 0.08642659279778393,
+   "ratio": 1.059165609433841,
+   "p_one_sided": 0.2853714628537146,
+   "observed_total": 137,
+   "expected_total": 129.3471,
+   "p_bonferroni": 1.0
+  },
+  "spikes | days 2-7": {
+   "n_triggers": 1805,
+   "observed_per_trigger": 0.2337950138504155,
+   "null_mean": 0.2496083102493075,
+   "null_2_5": 0.22326869806094182,
+   "null_97_5": 0.2775623268698061,
+   "ratio": 0.9366475563930634,
+   "p_one_sided": 0.8746125387461254,
+   "observed_total": 422,
+   "expected_total": 450.543,
+   "p_bonferroni": 1.0
+  },
+  "storm_onsets | 0-48 h": {
+   "n_triggers": 517,
+   "observed_per_trigger": 0.06769825918762089,
+   "null_mean": 0.07155996131528045,
+   "null_2_5": 0.048355899419729204,
+   "null_97_5": 0.09864603481624758,
+   "ratio": 0.9460354357844664,
+   "p_one_sided": 0.625037496250375,
+   "observed_total": 35,
+   "expected_total": 36.99649999999999,
+   "p_bonferroni": 1.0
+  },
+  "storm_onsets | days 2-7": {
+   "n_triggers": 517,
+   "observed_per_trigger": 0.2263056092843327,
+   "null_mean": 0.24984874274661506,
+   "null_2_5": 0.20309477756286268,
+   "null_97_5": 0.29980657640232106,
+   "ratio": 0.9057704545419357,
+   "p_one_sided": 0.8377162283771623,
+   "observed_total": 117,
+   "expected_total": 129.1718,
+   "p_bonferroni": 1.0
+  },
+  "storm_end_lulls | 0-48 h": {
+   "n_triggers": 412,
+   "observed_per_trigger": 0.06553398058252427,
+   "null_mean": 0.07180533980582522,
+   "null_2_5": 0.04611650485436893,
+   "null_97_5": 0.09951456310679611,
+   "ratio": 0.9126616594217107,
+   "p_one_sided": 0.7001299870012999,
+   "observed_total": 27,
+   "expected_total": 29.583799999999993,
+   "p_bonferroni": 1.0
+  },
+  "storm_end_lulls | days 2-7": {
+   "n_triggers": 412,
+   "observed_per_trigger": 0.22815533980582525,
+   "null_mean": 0.24956868932038834,
+   "null_2_5": 0.20388349514563106,
+   "null_97_5": 0.2961165048543689,
+   "ratio": 0.9141985736557149,
+   "p_one_sided": 0.8268173182681732,
+   "observed_total": 94,
+   "expected_total": 102.8223,
+   "p_bonferroni": 1.0
+  }
+ },
+ "sensitivity_raw_m7": {
+  "spikes | 0-48 h": {
+   "n_triggers": 1805,
+   "observed_per_trigger": 0.08587257617728532,
+   "null_mean": 0.08242642659279778,
+   "null_2_5": 0.0664819944598338,
+   "null_97_5": 0.0997229916897507,
+   "ratio": 1.0418087951514892,
+   "p_one_sided": 0.3381661833816618,
+   "observed_total": 155,
+   "expected_total": 148.7797
+  },
+  "spikes | days 2-7": {
+   "n_triggers": 1805,
+   "observed_per_trigger": 0.2703601108033241,
+   "null_mean": 0.2874460387811634,
+   "null_2_5": 0.2565096952908587,
+   "null_97_5": 0.31966759002770084,
+   "ratio": 0.9405595288413522,
+   "p_one_sided": 0.8575142485751425,
+   "observed_total": 488,
+   "expected_total": 518.8401
+  },
+  "storm_onsets | 0-48 h": {
+   "n_triggers": 517,
+   "observed_per_trigger": 0.0851063829787234,
+   "null_mean": 0.08248220502901354,
+   "null_2_5": 0.05415860735009671,
+   "null_97_5": 0.11218568665377177,
+   "ratio": 1.0318150799773937,
+   "p_one_sided": 0.44275572442755723,
+   "observed_total": 44,
+   "expected_total": 42.6433
+  },
+  "storm_onsets | days 2-7": {
+   "n_triggers": 517,
+   "observed_per_trigger": 0.2611218568665377,
+   "null_mean": 0.2871555125725338,
+   "null_2_5": 0.23017408123791103,
+   "null_97_5": 0.35009671179883944,
+   "ratio": 0.9093395231288826,
+   "p_one_sided": 0.8134186581341866,
+   "observed_total": 135,
+   "expected_total": 148.4594
+  },
+  "storm_end_lulls | 0-48 h": {
+   "n_triggers": 412,
+   "observed_per_trigger": 0.07766990291262135,
+   "null_mean": 0.08234611650485435,
+   "null_2_5": 0.055825242718446605,
+   "null_97_5": 0.11407766990291263,
+   "ratio": 0.9432127003590105,
+   "p_one_sided": 0.6279372062793721,
+   "observed_total": 32,
+   "expected_total": 33.92659999999999
+  },
+  "storm_end_lulls | days 2-7": {
+   "n_triggers": 412,
+   "observed_per_trigger": 0.25970873786407767,
+   "null_mean": 0.28718082524271843,
+   "null_2_5": 0.23300970873786409,
+   "null_97_5": 0.3422330097087379,
+   "ratio": 0.9043387128809105,
+   "p_one_sided": 0.843015698430157,
+   "observed_total": 107,
+   "expected_total": 118.31849999999999
+  }
+ },
+ "sensitivity_m6_5_declustered": {
+  "spikes | 0-48 h": {
+   "n_triggers": 1805,
+   "observed_per_trigger": 0.19002770083102494,
+   "null_mean": 0.18654288088642662,
+   "null_2_5": 0.1628808864265928,
+   "null_97_5": 0.21052631578947367,
+   "ratio": 1.0186810664016708,
+   "p_one_sided": 0.390960903909609,
+   "observed_total": 343,
+   "expected_total": 336.70990000000006
+  },
+  "spikes | days 2-7": {
+   "n_triggers": 1805,
+   "observed_per_trigger": 0.6421052631578947,
+   "null_mean": 0.6503392243767313,
+   "null_2_5": 0.6033240997229917,
+   "null_97_5": 0.6975069252077563,
+   "ratio": 0.9873389749376907,
+   "p_one_sided": 0.643035696430357,
+   "observed_total": 1159,
+   "expected_total": 1173.8623
+  },
+  "storm_onsets | 0-48 h": {
+   "n_triggers": 517,
+   "observed_per_trigger": 0.18568665377176016,
+   "null_mean": 0.1867916827852998,
+   "null_2_5": 0.1470019342359768,
+   "null_97_5": 0.23017408123791103,
+   "ratio": 0.9940841637215198,
+   "p_one_sided": 0.5334466553344666,
+   "observed_total": 96,
+   "expected_total": 96.57130000000001
+  },
+  "storm_onsets | days 2-7": {
+   "n_triggers": 517,
+   "observed_per_trigger": 0.6421663442940039,
+   "null_mean": 0.6506969052224372,
+   "null_2_5": 0.5725338491295938,
+   "null_97_5": 0.7350096711798839,
+   "ratio": 0.9868901160279575,
+   "p_one_sided": 0.5820417958204179,
+   "observed_total": 332,
+   "expected_total": 336.4103
+  },
+  "storm_end_lulls | 0-48 h": {
+   "n_triggers": 412,
+   "observed_per_trigger": 0.1941747572815534,
+   "null_mean": 0.18654393203883493,
+   "null_2_5": 0.14563106796116504,
+   "null_97_5": 0.23058252427184467,
+   "ratio": 1.0409063171303254,
+   "p_one_sided": 0.3702629737026297,
+   "observed_total": 80,
+   "expected_total": 76.8561
+  },
+  "storm_end_lulls | days 2-7": {
+   "n_triggers": 412,
+   "observed_per_trigger": 0.6553398058252428,
+   "null_mean": 0.6509813106796116,
+   "null_2_5": 0.5752427184466019,
+   "null_97_5": 0.7257281553398058,
+   "ratio": 1.00669526924065,
+   "p_one_sided": 0.4684531546845315,
+   "observed_total": 270,
+   "expected_total": 268.2043
+  }
+ },
+ "preceded_by_spike_within_48h": {
+  "m7_declustered": {
+   "n_quakes": 274,
+   "observed_share": 0.3357664233576642,
+   "null_share": 0.31659489051094886,
+   "p_one_sided": 0.2703648175912044
+  },
+  "m7_raw": {
+   "n_quakes": 315,
+   "observed_share": 0.3333333333333333,
+   "null_share": 0.31690476190476186,
+   "p_one_sided": 0.2863568215892054
+  }
+ },
+ "verdict": "null: no M7+ excess after spikes, storm onsets or storm-end lulls in either window; none of 6 primary tests passes even uncorrected p < 0.05",
+ "caveats": [
+  "Only 274 declustered M7+ mainshocks, so the test can rule out large effects (for example 'almost every time') but not a small one.",
+  "ACE hourly coverage is about 81%, so some spikes are missed; that weakens power but cannot create a signal.",
+  "Spikes are a proxy for coronal-hole high-speed streams; the claim is usually stated in terms of those streams."
+ ]
+}

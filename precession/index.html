@@ -135,6 +135,11 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
   .five .yr5{font-size:20px;font-weight:700;color:var(--gold2)}.five .nm5{font-size:15px;color:var(--txt);font-weight:600}.five small{display:block;color:var(--dim);font-size:12px;margin-top:3px}
   @media (max-width:900px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:900px){.clockwrap{grid-template-columns:1fr}}
+
+/* top nav: short pills that never break mid-label; wraps cleanly on phones (cleanup 2026-11-29) */
+header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
+@media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
 </style>
 </head>
 <body class="ra-bg">
@@ -143,13 +148,13 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
       <small>RealAether · Earth's 25,800-year wobble, told by its pole stars</small>
     </h1>
     <nav>
-      <a href="../">← AetherWeather</a>
-      <a href="../crrd/">Cosmic Ray Detector</a>
-      <a href="../impact/">NEO Tracker</a>
+      <a href="../">← Weather</a>
+      <a href="../crrd/">Cosmic Rays</a>
+      <a href="../impact/">NEO</a>
       <a href="../timeline/">Timeline</a>
-      <a href="../logger/">Wind × Volcano &amp; Quake Log</a>
-      <a class="here" href="./">Precession Clock</a>
-      <a href="../mission/">Mission &amp; Updates</a>
+      <a href="../logger/">Quake Log</a>
+      <a class="here" href="./">Precession</a>
+      <a href="../mission/">Mission</a>
       <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
     </nav>
   </header>

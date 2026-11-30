@@ -389,3 +389,8 @@ nav a.here { background: var(--gold); color: #000; }
 @media (max-width: 700px) {
   #tl-svg { min-height: 200px; }
 }
+
+/* top nav: short pills that never break mid-label; wraps cleanly on phones (cleanup 2026-11-29) */
+header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
+@media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
