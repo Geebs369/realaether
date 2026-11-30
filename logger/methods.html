@@ -140,11 +140,56 @@
       <p class="note"><b>Two more checks, also null (29 November 2026):</b> (1) whether quakes in the 48 hours after spikes or storms sit more often on the day side of Earth, or at particular local solar times or Sun angles (49.6% day side after spikes vs 49.2% otherwise, p = 0.51; after storms 49.2% vs 49.4%, p = 0.84); and (2) whether quake counts rise and fall with the 27-day solar rotation or its 13.6-day half (p = 0.12 raw, 0.47 after correction), or line up with recurring fast solar wind streams (280 streams, p = 0.91).
         Same 47,583 declustered M4.5+ quakes. These are worldwide tests of timing only, so they rule out effects of meaningful size, not a very faint regional ripple.</p>
     </section>
+    <section class="card span12" id="space">
+      <h2>20-year test: CMEs, X-class flares and proton events</h2>
+      <p class="note">Added 29 November 2026, with the rules written down before running. Quakes: the same 47,583 declustered M4.5+ quakes (274 M7+ mainshocks), USGS ComCat, 2006-01-01 to 2026-11-28.
+        Triggers: <b>CME arrivals at Earth</b>, the disturbance (shock or sudden-commencement) time from the <a href="https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm" rel="noopener">Richardson &amp; Cane near-Earth ICME list</a> (doi:10.7910/DVN/C2MHTH, revised July 2026; 350 ICMEs, coverage 2006-01-01 to 2026-07-04);
+        <b>X-class flares</b>, GOES 1–8 Å peak times from the NOAA NCEI GOES XRS reports (2006 to mid-2017) and NOAA SWPC edited event reports (mid-2017 on; 158 flares);
+        and <b>solar proton events</b>, start times from the NOAA SWPC list of proton events affecting Earth (≥ 10 pfu at &gt;10 MeV; 88 events through 2026-08-01).
+        Events less than 12 hours after the previous one of the same kind are merged (the same refractory as the spike rule), leaving 348 CMEs, 139 flares and 87 proton events.
+        Windows: 0–48 hours and days 2–7 after each event. Null: 10,000 circular shifts of each event list inside its own coverage period (spacing kept), one-sided p.
+        Twelve tests in one family (3 event types × 2 windows × M4.5+ and M7+), so the bar is p &lt; 0.0042 (0.05 ÷ 12).
+        NASA DONKI's own historical archive could not be downloaded in bulk when this was built (its web service was down and the api.nasa.gov copy only serves 60 days per request), so the 20-year test uses the published lists above; DONKI feeds the live log.</p>
+      <div class="table-wrap"><table><thead><tr><th>Event</th><th>Quakes</th><th>Window</th><th>Events</th><th>Quakes after</th><th>Expected by chance</th><th>Ratio</th><th>p (raw)</th><th>p (×12)</th></tr></thead><tbody>
+        <tr><td>CME arrival</td><td>M4.5+</td><td>0–48 h</td><td>347</td><td>4,205</td><td>4,309.5</td><td>0.98</td><td>0.877</td><td>1</td></tr>
+        <tr><td>CME arrival</td><td>M4.5+</td><td>days 2–7</td><td>346</td><td>15,079</td><td>15,027.7</td><td>1.00</td><td>0.417</td><td>1</td></tr>
+        <tr><td>CME arrival</td><td>M7+</td><td>0–48 h</td><td>347</td><td>26</td><td>24.9</td><td>1.05</td><td>0.438</td><td>1</td></tr>
+        <tr><td>CME arrival</td><td>M7+</td><td>days 2–7</td><td>346</td><td>89</td><td>86.4</td><td>1.03</td><td>0.418</td><td>1</td></tr>
+        <tr><td>X-class flare</td><td>M4.5+</td><td>0–48 h</td><td>139</td><td>1,769</td><td>1,732.7</td><td>1.02</td><td>0.330</td><td>1</td></tr>
+        <tr><td>X-class flare</td><td>M4.5+</td><td>days 2–7</td><td>139</td><td>6,219</td><td>6,060.1</td><td>1.03</td><td>0.239</td><td>1</td></tr>
+        <tr><td>X-class flare</td><td>M7+</td><td>0–48 h</td><td>139</td><td>10</td><td>10.0</td><td>1.00</td><td>0.528</td><td>1</td></tr>
+        <tr><td>X-class flare</td><td>M7+</td><td>days 2–7</td><td>139</td><td>33</td><td>34.7</td><td>0.95</td><td>0.580</td><td>1</td></tr>
+        <tr><td>Proton event</td><td>M4.5+</td><td>0–48 h</td><td>86</td><td>1,083</td><td>1,068.5</td><td>1.01</td><td>0.368</td><td>1</td></tr>
+        <tr><td>Proton event</td><td>M4.5+</td><td>days 2–7</td><td>86</td><td>3,711</td><td>3,739.0</td><td>0.99</td><td>0.604</td><td>1</td></tr>
+        <tr><td>Proton event</td><td>M7+</td><td>0–48 h</td><td>86</td><td>5</td><td>6.2</td><td>0.81</td><td>0.735</td><td>1</td></tr>
+        <tr><td>Proton event</td><td>M7+</td><td>days 2–7</td><td>86</td><td>16</td><td>21.5</td><td>0.74</td><td>0.889</td><td>1</td></tr>
+      </tbody></table></div>
+      <p class="note"><b>Result: null.</b> None of the twelve passes the corrected bar, and none reaches even p &lt; 0.05 before correction (smallest raw p = 0.24). Ratios run from 0.74 to 1.05.
+        The M7+ rows rest on small counts (for example 5 quakes after proton events), so they rule out a strong effect only.</p>
+      <h2 style="margin-top:16px" id="tides">Positive control: tides</h2>
+      <p class="note">A sensitive method should pick up an effect seismology already takes seriously, so we included one. Proxy: the strength of the twice-daily tide, from the Sun and Moon distances and the Moon's elongation (A = mass ÷ distance³, combined as |A<sub>Moon</sub> + A<sub>Sun</sub>e<sup>2i·elongation</sup>|), worked out hourly from 2006 with a standard ephemeris.
+        Test: the share of quakes in the strongest 25% of hours, against 10,000 random shifts of the whole quake catalog. A second check asks whether quakes cluster at a phase of the new/full-moon (fortnightly) cycle. Shallow quakes (≤ 30 km) are run separately because that is where tidal triggering is usually reported. Controls are not part of the twelve-test family.</p>
+      <p class="note"><b>Result: the control did not show up.</b> All 47,583 quakes: 25.18% in the top quarter (random range 24.54–25.40%), p = 0.26; fortnightly phase p = 0.80.
+        Shallow (26,161): 25.35%, p = 0.14; fortnightly phase p = 0.99. This matches the earlier lunar-period check (p ≈ 0.21–0.28).
+        Real tidal triggering is small and is found by computing the tidal stress on each fault's own orientation, which this global proxy does not do. So the honest reading is that these worldwide timing tests can rule out large solar effects, not small ones.</p>
+      <h2 style="margin-top:16px" id="scorecard">Quake-watch scorecard</h2>
+      <p class="note"><b>Not an earthquake forecast.</b> See the <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a> for real hazard information. This scores the forecast claim people make, using a toy rule fixed in advance:
+        a 48-hour "quake watch" after every solar-wind spike (same rule as the log) or CME arrival. Target quakes: declustered M7+ mainshocks (primary) and M6+ (secondary).
+        Scores: hit rate (share of target quakes inside a watch), the share of watches with no target quake, the share of time on watch (τ), and the probability gain (hit rate ÷ τ; 1 means no skill).
+        Significance: binomial with the success chance set to τ, and 2,000 circular shifts of the watch starts.</p>
+      <p class="note"><b>Retrospective, 2006-01-01 to 2026-11-28:</b> 983 watches covering 36.7% of the time.
+        M7+: 103 of 274 inside a watch, 100.6 expected by chance, gain 1.02, p = 0.40 (binomial 0.40); 90% of watches had no M7+.
+        M6+: 703 of 1,954, 717.1 expected, gain 0.98, p = 0.77; 52% of watches had no M6+.
+        Spikes alone: M7+ gain 1.06, M6+ gain 0.98. The Molchan diagram on the log page shows the same rule with watches from 6 hours to 7 days; every point sits on the chance line. <b>No skill.</b></p>
+      <p class="note"><b>Live (prospective) score:</b> the same rule, scored as events happen from 30 November 2026 00:00 ET, using spikes from this logger, CME-driven shock arrivals at Earth from <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" rel="noopener">NASA DONKI</a> (IPS, location Earth), and the live USGS M4.5+ feed declustered the same way.
+        The live page also lists X-class flares (NOAA SWPC GOES), proton events and storms (DONKI), and NASA WSA-Enlil predicted CME arrivals, which are shown for context only and are not used in the score.
+        DONKI is read at most once per logger run, each list about every 4 hours (well under the public DEMO_KEY limits). Results: <a href="data/quake_space.json">quake_space.json</a> (20-year), <a href="data/space_events.json">space_events.json</a> (live).</p>
+    </section>
     <section class="card span12">
       <h2>Schedule and data</h2>
       <p class="note">The logger runs every 30 minutes at the lowest priority on a Raspberry Pi 5 and publishes static files only.
         Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> ·
-        <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/summary.json">summary.json</a></p>
+        <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a></p>
       <p class="note"><a href="./">← Back to the log</a></p>
     </section>
   </main>

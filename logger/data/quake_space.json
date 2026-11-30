@@ -1,0 +1,604 @@
+{
+ "generated": "2026-11-30T02:24Z",
+ "n_perm": 10000,
+ "seed": 20261130,
+ "catalog": {
+  "source": "USGS ComCat M4.5+, Gardner-Knopoff declustered",
+  "period": [
+   "2006-01-01",
+   "2026-11-28"
+  ],
+  "n_declustered": 47583,
+  "n_m7": 274,
+  "n_m6": 1954
+ },
+ "triggers": {
+  "cme": {
+   "label": "CME arrivals at Earth (ICME disturbance)",
+   "n_listed_in_coverage": 350,
+   "n_after_12h_merge": 348,
+   "coverage": [
+    "2006-01-01",
+    "2026-07-04"
+   ]
+  },
+  "xflare": {
+   "label": "X-class flares (GOES peak)",
+   "n_listed_in_coverage": 158,
+   "n_after_12h_merge": 139,
+   "coverage": [
+    "2006-01-01",
+    "2026-11-29"
+   ]
+  },
+  "sep": {
+   "label": "Solar proton events (>=10 pfu start)",
+   "n_listed_in_coverage": 88,
+   "n_after_12h_merge": 87,
+   "coverage": [
+    "2006-01-01",
+    "2026-08-01"
+   ]
+  }
+ },
+ "trigger_sources": {
+  "cme": "Richardson & Cane near-Earth ICME list (revised 2026-07-23), https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm, doi:10.7910/DVN/C2MHTH",
+  "xflare": "NOAA NCEI GOES XRS yearly reports (2006 to mid-2017) + NOAA SWPC edited event reports (2017-06 onward)",
+  "sep": "NOAA SWPC list of solar proton events affecting the Earth environment (>=10 pfu, >10 MeV)"
+ },
+ "family": [
+  {
+   "n_triggers": 347,
+   "n_quakes_in_period": 46489,
+   "observed_total": 4205,
+   "expected_total": 4309.5,
+   "per_trigger": 12.118,
+   "null_per_trigger": 12.419,
+   "null_2_5": 11.922,
+   "null_97_5": 12.902,
+   "ratio": 0.976,
+   "p_raw": 0.8774122587741225,
+   "trigger": "cme",
+   "trigger_label": "CME arrivals at Earth (ICME disturbance)",
+   "catalog": "M4.5+ declustered",
+   "window": "0-48 h",
+   "coverage": [
+    "2006-01-01",
+    "2026-07-04"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 346,
+   "n_quakes_in_period": 46489,
+   "observed_total": 15079,
+   "expected_total": 15027.7,
+   "per_trigger": 43.581,
+   "null_per_trigger": 43.433,
+   "null_2_5": 42.061,
+   "null_97_5": 44.74,
+   "ratio": 1.003,
+   "p_raw": 0.4166583341665833,
+   "trigger": "cme",
+   "trigger_label": "CME arrivals at Earth (ICME disturbance)",
+   "catalog": "M4.5+ declustered",
+   "window": "days 2-7",
+   "coverage": [
+    "2006-01-01",
+    "2026-07-04"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 347,
+   "n_quakes_in_period": 269,
+   "observed_total": 26,
+   "expected_total": 24.9,
+   "per_trigger": 0.075,
+   "null_per_trigger": 0.072,
+   "null_2_5": 0.046,
+   "null_97_5": 0.101,
+   "ratio": 1.046,
+   "p_raw": 0.43785621437856215,
+   "trigger": "cme",
+   "trigger_label": "CME arrivals at Earth (ICME disturbance)",
+   "catalog": "M7+ declustered",
+   "window": "0-48 h",
+   "coverage": [
+    "2006-01-01",
+    "2026-07-04"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 346,
+   "n_quakes_in_period": 269,
+   "observed_total": 89,
+   "expected_total": 86.4,
+   "per_trigger": 0.257,
+   "null_per_trigger": 0.25,
+   "null_2_5": 0.191,
+   "null_97_5": 0.309,
+   "ratio": 1.03,
+   "p_raw": 0.4183581641835816,
+   "trigger": "cme",
+   "trigger_label": "CME arrivals at Earth (ICME disturbance)",
+   "catalog": "M7+ declustered",
+   "window": "days 2-7",
+   "coverage": [
+    "2006-01-01",
+    "2026-07-04"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 139,
+   "n_quakes_in_period": 47583,
+   "observed_total": 1769,
+   "expected_total": 1732.7,
+   "per_trigger": 12.727,
+   "null_per_trigger": 12.465,
+   "null_2_5": 11.302,
+   "null_97_5": 13.381,
+   "ratio": 1.021,
+   "p_raw": 0.3304669533046695,
+   "trigger": "xflare",
+   "trigger_label": "X-class flares (GOES peak)",
+   "catalog": "M4.5+ declustered",
+   "window": "0-48 h",
+   "coverage": [
+    "2006-01-01",
+    "2026-11-29"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 139,
+   "n_quakes_in_period": 47583,
+   "observed_total": 6219,
+   "expected_total": 6060.1,
+   "per_trigger": 44.741,
+   "null_per_trigger": 43.598,
+   "null_2_5": 39.741,
+   "null_97_5": 46.216,
+   "ratio": 1.026,
+   "p_raw": 0.23917608239176083,
+   "trigger": "xflare",
+   "trigger_label": "X-class flares (GOES peak)",
+   "catalog": "M4.5+ declustered",
+   "window": "days 2-7",
+   "coverage": [
+    "2006-01-01",
+    "2026-11-29"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 139,
+   "n_quakes_in_period": 274,
+   "observed_total": 10,
+   "expected_total": 10.0,
+   "per_trigger": 0.072,
+   "null_per_trigger": 0.072,
+   "null_2_5": 0.029,
+   "null_97_5": 0.129,
+   "ratio": 1.003,
+   "p_raw": 0.528047195280472,
+   "trigger": "xflare",
+   "trigger_label": "X-class flares (GOES peak)",
+   "catalog": "M7+ declustered",
+   "window": "0-48 h",
+   "coverage": [
+    "2006-01-01",
+    "2026-11-29"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 139,
+   "n_quakes_in_period": 274,
+   "observed_total": 33,
+   "expected_total": 34.7,
+   "per_trigger": 0.237,
+   "null_per_trigger": 0.25,
+   "null_2_5": 0.144,
+   "null_97_5": 0.374,
+   "ratio": 0.95,
+   "p_raw": 0.5802419758024198,
+   "trigger": "xflare",
+   "trigger_label": "X-class flares (GOES peak)",
+   "catalog": "M7+ declustered",
+   "window": "days 2-7",
+   "coverage": [
+    "2006-01-01",
+    "2026-11-29"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 86,
+   "n_quakes_in_period": 46717,
+   "observed_total": 1083,
+   "expected_total": 1068.5,
+   "per_trigger": 12.593,
+   "null_per_trigger": 12.424,
+   "null_2_5": 11.5,
+   "null_97_5": 13.384,
+   "ratio": 1.014,
+   "p_raw": 0.36776322367763226,
+   "trigger": "sep",
+   "trigger_label": "Solar proton events (>=10 pfu start)",
+   "catalog": "M4.5+ declustered",
+   "window": "0-48 h",
+   "coverage": [
+    "2006-01-01",
+    "2026-08-01"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 86,
+   "n_quakes_in_period": 46717,
+   "observed_total": 3711,
+   "expected_total": 3739.0,
+   "per_trigger": 43.151,
+   "null_per_trigger": 43.477,
+   "null_2_5": 41.035,
+   "null_97_5": 45.826,
+   "ratio": 0.993,
+   "p_raw": 0.6044395560443956,
+   "trigger": "sep",
+   "trigger_label": "Solar proton events (>=10 pfu start)",
+   "catalog": "M4.5+ declustered",
+   "window": "days 2-7",
+   "coverage": [
+    "2006-01-01",
+    "2026-08-01"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 86,
+   "n_quakes_in_period": 270,
+   "observed_total": 5,
+   "expected_total": 6.2,
+   "per_trigger": 0.058,
+   "null_per_trigger": 0.072,
+   "null_2_5": 0.023,
+   "null_97_5": 0.14,
+   "ratio": 0.809,
+   "p_raw": 0.7348265173482652,
+   "trigger": "sep",
+   "trigger_label": "Solar proton events (>=10 pfu start)",
+   "catalog": "M7+ declustered",
+   "window": "0-48 h",
+   "coverage": [
+    "2006-01-01",
+    "2026-08-01"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  },
+  {
+   "n_triggers": 86,
+   "n_quakes_in_period": 270,
+   "observed_total": 16,
+   "expected_total": 21.5,
+   "per_trigger": 0.186,
+   "null_per_trigger": 0.25,
+   "null_2_5": 0.14,
+   "null_97_5": 0.372,
+   "ratio": 0.743,
+   "p_raw": 0.8887111288871112,
+   "trigger": "sep",
+   "trigger_label": "Solar proton events (>=10 pfu start)",
+   "catalog": "M7+ declustered",
+   "window": "days 2-7",
+   "coverage": [
+    "2006-01-01",
+    "2026-08-01"
+   ],
+   "p_bonferroni": 1.0,
+   "verdict": "null"
+  }
+ ],
+ "n_tests": 12,
+ "bonferroni_alpha": 0.004166666666666667,
+ "tidal_control": {
+  "proxy": "semidiurnal tidal envelope |A_moon + A_sun e^{2i elongation}|, A = mass / distance^3; top quartile of hours",
+  "cut_relative": 1.2626,
+  "tests": {
+   "all declustered M4.5+": {
+    "n": 47583,
+    "share_top_quartile": 0.2518,
+    "expected": 0.25,
+    "null_mean": 0.25,
+    "null_2_5": 0.2454,
+    "null_97_5": 0.254,
+    "ratio": 1.007,
+    "p_raw": 0.264973502649735,
+    "fortnight_R": 0.0056,
+    "fortnight_p_shuffle": 0.7986,
+    "fortnight_mean_phase_deg": 195.0
+   },
+   "shallow (depth <= 30 km) declustered M4.5+": {
+    "n": 26161,
+    "share_top_quartile": 0.2535,
+    "expected": 0.25,
+    "null_mean": 0.25,
+    "null_2_5": 0.2436,
+    "null_97_5": 0.2558,
+    "ratio": 1.014,
+    "p_raw": 0.1382861713828617,
+    "fortnight_R": 0.00075,
+    "fortnight_p_shuffle": 0.9945,
+    "fortnight_mean_phase_deg": 110.2
+   }
+  }
+ },
+ "scorecard": {
+  "rule": "Quake watch for 48 h after any solar-wind spike start (2006+) or CME arrival at Earth (2006 to 2026-07-03)",
+  "period": [
+   "2006-01-01",
+   "2026-11-28"
+  ],
+  "targets": {
+   "M7+ declustered": {
+    "primary": {
+     "window_h": 48,
+     "alarm_periods": 983,
+     "alarm_time_fraction": 0.367,
+     "targets": 274,
+     "hits": 103,
+     "hit_rate": 0.3759,
+     "miss_rate": 0.6241,
+     "false_alarm_share": 0.9013,
+     "probability_gain": 1.024,
+     "expected_hits_by_chance": 100.6,
+     "p_binomial": 0.401851282157221,
+     "p_shuffle": 0.40429785107446276
+    },
+    "molchan": [
+     {
+      "window_h": 6,
+      "alarm_periods": 2047,
+      "alarm_time_fraction": 0.068,
+      "targets": 274,
+      "hits": 21,
+      "hit_rate": 0.0766,
+      "miss_rate": 0.9234,
+      "false_alarm_share": 0.9902,
+      "probability_gain": 1.128,
+      "expected_hits_by_chance": 18.6,
+      "p_binomial": 0.3163101862746317
+     },
+     {
+      "window_h": 12,
+      "alarm_periods": 1557,
+      "alarm_time_fraction": 0.1343,
+      "targets": 274,
+      "hits": 34,
+      "hit_rate": 0.1241,
+      "miss_rate": 0.8759,
+      "false_alarm_share": 0.9788,
+      "probability_gain": 0.924,
+      "expected_hits_by_chance": 36.8,
+      "p_binomial": 0.7158268742781596
+     },
+     {
+      "window_h": 24,
+      "alarm_periods": 1229,
+      "alarm_time_fraction": 0.2229,
+      "targets": 274,
+      "hits": 64,
+      "hit_rate": 0.2336,
+      "miss_rate": 0.7664,
+      "false_alarm_share": 0.9487,
+      "probability_gain": 1.048,
+      "expected_hits_by_chance": 61.1,
+      "p_binomial": 0.35786676184317806
+     },
+     {
+      "window_h": 48,
+      "alarm_periods": 983,
+      "alarm_time_fraction": 0.367,
+      "targets": 274,
+      "hits": 103,
+      "hit_rate": 0.3759,
+      "miss_rate": 0.6241,
+      "false_alarm_share": 0.9013,
+      "probability_gain": 1.024,
+      "expected_hits_by_chance": 100.6,
+      "p_binomial": 0.401851282157221
+     },
+     {
+      "window_h": 72,
+      "alarm_periods": 781,
+      "alarm_time_fraction": 0.483,
+      "targets": 274,
+      "hits": 132,
+      "hit_rate": 0.4818,
+      "miss_rate": 0.5182,
+      "false_alarm_share": 0.8451,
+      "probability_gain": 0.997,
+      "expected_hits_by_chance": 132.3,
+      "p_binomial": 0.5404752173581006
+     },
+     {
+      "window_h": 96,
+      "alarm_periods": 658,
+      "alarm_time_fraction": 0.5774,
+      "targets": 274,
+      "hits": 151,
+      "hit_rate": 0.5511,
+      "miss_rate": 0.4489,
+      "false_alarm_share": 0.7994,
+      "probability_gain": 0.954,
+      "expected_hits_by_chance": 158.2,
+      "p_binomial": 0.8269702386352591
+     },
+     {
+      "window_h": 168,
+      "alarm_periods": 346,
+      "alarm_time_fraction": 0.7681,
+      "targets": 274,
+      "hits": 211,
+      "hit_rate": 0.7701,
+      "miss_rate": 0.2299,
+      "false_alarm_share": 0.5925,
+      "probability_gain": 1.003,
+      "expected_hits_by_chance": 210.5,
+      "p_binomial": 0.5031042214436183
+     }
+    ]
+   },
+   "M6+ declustered": {
+    "primary": {
+     "window_h": 48,
+     "alarm_periods": 983,
+     "alarm_time_fraction": 0.367,
+     "targets": 1954,
+     "hits": 703,
+     "hit_rate": 0.3598,
+     "miss_rate": 0.6402,
+     "false_alarm_share": 0.5188,
+     "probability_gain": 0.98,
+     "expected_hits_by_chance": 717.1,
+     "p_binomial": 0.7533355595390128,
+     "p_shuffle": 0.7681159420289855
+    },
+    "molchan": [
+     {
+      "window_h": 6,
+      "alarm_periods": 2047,
+      "alarm_time_fraction": 0.068,
+      "targets": 1954,
+      "hits": 126,
+      "hit_rate": 0.0645,
+      "miss_rate": 0.9355,
+      "false_alarm_share": 0.9409,
+      "probability_gain": 0.949,
+      "expected_hits_by_chance": 132.8,
+      "p_binomial": 0.7418786674586866
+     },
+     {
+      "window_h": 12,
+      "alarm_periods": 1557,
+      "alarm_time_fraction": 0.1343,
+      "targets": 1954,
+      "hits": 250,
+      "hit_rate": 0.1279,
+      "miss_rate": 0.8721,
+      "false_alarm_share": 0.8542,
+      "probability_gain": 0.953,
+      "expected_hits_by_chance": 262.4,
+      "p_binomial": 0.8042327646168503
+     },
+     {
+      "window_h": 24,
+      "alarm_periods": 1229,
+      "alarm_time_fraction": 0.2229,
+      "targets": 1954,
+      "hits": 429,
+      "hit_rate": 0.2195,
+      "miss_rate": 0.7805,
+      "false_alarm_share": 0.7128,
+      "probability_gain": 0.985,
+      "expected_hits_by_chance": 435.5,
+      "p_binomial": 0.6470897605719733
+     },
+     {
+      "window_h": 48,
+      "alarm_periods": 983,
+      "alarm_time_fraction": 0.367,
+      "targets": 1954,
+      "hits": 703,
+      "hit_rate": 0.3598,
+      "miss_rate": 0.6402,
+      "false_alarm_share": 0.5188,
+      "probability_gain": 0.98,
+      "expected_hits_by_chance": 717.1,
+      "p_binomial": 0.7533355595390128
+     },
+     {
+      "window_h": 72,
+      "alarm_periods": 781,
+      "alarm_time_fraction": 0.483,
+      "targets": 1954,
+      "hits": 929,
+      "hit_rate": 0.4754,
+      "miss_rate": 0.5246,
+      "false_alarm_share": 0.3521,
+      "probability_gain": 0.984,
+      "expected_hits_by_chance": 943.8,
+      "p_binomial": 0.75588984917018
+     },
+     {
+      "window_h": 96,
+      "alarm_periods": 658,
+      "alarm_time_fraction": 0.5774,
+      "targets": 1954,
+      "hits": 1111,
+      "hit_rate": 0.5686,
+      "miss_rate": 0.4314,
+      "false_alarm_share": 0.2249,
+      "probability_gain": 0.985,
+      "expected_hits_by_chance": 1128.2,
+      "p_binomial": 0.7912992299926589
+     },
+     {
+      "window_h": 168,
+      "alarm_periods": 346,
+      "alarm_time_fraction": 0.7681,
+      "targets": 1954,
+      "hits": 1490,
+      "hit_rate": 0.7625,
+      "miss_rate": 0.2375,
+      "false_alarm_share": 0.0723,
+      "probability_gain": 0.993,
+      "expected_hits_by_chance": 1500.9,
+      "p_binomial": 0.7305125941582689
+     }
+    ]
+   }
+  },
+  "spike_only_rule": {
+   "M7+ declustered": {
+    "window_h": 48,
+    "alarm_periods": 866,
+    "alarm_time_fraction": 0.317,
+    "targets": 274,
+    "hits": 92,
+    "hit_rate": 0.3358,
+    "miss_rate": 0.6642,
+    "false_alarm_share": 0.9007,
+    "probability_gain": 1.059,
+    "expected_hits_by_chance": 86.9,
+    "p_binomial": 0.272088703390136
+   },
+   "M6+ declustered": {
+    "window_h": 48,
+    "alarm_periods": 866,
+    "alarm_time_fraction": 0.317,
+    "targets": 1954,
+    "hits": 607,
+    "hit_rate": 0.3106,
+    "miss_rate": 0.6894,
+    "false_alarm_share": 0.5208,
+    "probability_gain": 0.98,
+    "expected_hits_by_chance": 619.5,
+    "p_binomial": 0.7353864994921293
+   }
+  }
+ }
+}

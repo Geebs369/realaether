@@ -3,6 +3,12 @@
   "updates": [
     {
       "date": "2026-11-29",
+      "tag": "log",
+      "title": "CMEs, X-class flares, proton storms and a quake-watch scorecard",
+      "text": "The quake log now tests coronal mass ejections too. Over 2006 to 2026 we checked 347 CME arrivals at Earth (Richardson & Cane list), 139 X-class flares and 86 solar proton events against declustered M4.5+ and M7+ quakes, in the 0–48 hour and 2–7 day windows. Twelve tests fixed in advance, and none passes, or even reaches p < 0.05 before correction (smallest p = 0.24). A tidal positive control did not show up either, which tells us these worldwide tests can only rule out large effects. Instead of a predictor, we added an honest scorecard: a 48-hour 'quake watch' after every solar-wind spike or CME arrival covered 36.7% of the time and caught 103 of 274 M7+ mainshocks, against 100.6 expected by chance (gain 1.02, no skill). It is now also scored live from Nov 30. The timeline chart marks CME arrivals, X-flares and proton events from NASA DONKI and NOAA. Not an earthquake forecast; see the USGS for real hazard information."
+    },
+    {
+      "date": "2026-11-29",
       "tag": "site",
       "title": "Site cleanup: results first, fringe framing removed",
       "text": "We tightened the site so it reads as what it is: a citizen-science notebook that tests popular ideas and publishes nulls. The cosmic-ray detector is now simply the Cosmic Ray Detector: the randomness statistics, the world-events markers and the random-byte panel are gone, and the page focuses on particle hits, the neutron monitor and space weather. On the Impact page, the Sphinx, Orion and other monument–sky claims are now one box, \"Popular claims we checked,\" that leads with the verdicts. The quake log now credits the source of the idea it tests, cites Love & Thomas (2013), and adds an M7+ test for the largest quakes: 274 mainshocks from 2006 to 2026, no excess after solar wind spikes, storms or storm-end lulls (48-hour window after spikes: 137 vs 129 expected, p = 0.29). Navigation is shorter and wraps cleanly on phones."

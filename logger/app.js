@@ -5,7 +5,8 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const chip = (c) => c ? `<span class="chip ${esc(c)}">${esc(c)}</span>` : '—';
 
-  Promise.all([fetch('data/summary.json').then(r => r.json()), fetch('data/wind_hourly.csv').then(r => r.text())]).then(([s, csv]) => {
+  Promise.all([fetch('data/summary.json').then(r => r.json()), fetch('data/wind_hourly.csv').then(r => r.text()),
+    fetch('data/space_events.json').then(r => r.json()).catch(() => ({}))]).then(([s, csv, sx]) => {
     const W = s.rule.window_h;
     document.getElementById('win').textContent = W;
     document.querySelectorAll('.winh').forEach(e => e.textContent = W);
@@ -118,6 +119,9 @@
     const lullPts = (s.lulls || []).filter(u => u.speed != null).map(u => ({ x: u.start * 1000, y: u.speed, u }));
     const lullPtsKp = (s.lulls || []).filter(u => u.speed == null).map(u => ({ x: u.start * 1000, y: ymax * 0.78, u }));
     const qPts = ((s.quakes && s.quakes.big) || []).filter(q => q.time_unix * 1000 >= lo).map(q => ({ x: q.time_unix * 1000, y: ymax * 0.86, q }));
+    const now_ = Date.now();
+    const sxPts = (arr, f) => (arr || []).filter(e => e.t * 1000 >= lo && e.t * 1000 <= now_).map(e => ({ x: e.t * 1000, y: ymax * f, e }));
+    const cmePts = sxPts(sx.arrivals, 0.70), flrPts = sxPts(sx.xflares, 0.62), sepPts = sxPts(sx.sep, 0.54);
     const chPts = s.changes.filter(c => +c.event_unix * 1000 >= lo - 864e5).map(c => ({ x: +c.event_unix * 1000, y: ymax * 0.94, c }));
     new Chart(document.getElementById('chart'), {
       data: { datasets: [
@@ -126,14 +130,18 @@
         { type: 'scatter', label: 'Lull start', data: lullPts.concat(lullPtsKp), pointStyle: 'rectRot', pointRadius: 6, backgroundColor: '#5ad1ff', borderColor: '#000' },
         { type: 'scatter', label: 'Volcano alert change', data: chPts, pointStyle: 'triangle', pointRadius: 9,
           rotation: chPts.map(p => p.c.direction === 'down' ? 180 : 0), backgroundColor: chPts.map(p => COL[p.c.color] || '#ccc'), borderColor: '#000' },
+        { type: 'scatter', label: 'CME / shock arrival', data: cmePts, pointStyle: 'star', pointRadius: 9, borderWidth: 2, borderColor: '#ff6bd5', backgroundColor: '#ff6bd5' },
+        { type: 'scatter', label: 'X-class flare', data: flrPts, pointStyle: 'crossRot', pointRadius: 8, borderWidth: 2, borderColor: '#ffffff', backgroundColor: '#ffffff' },
+        { type: 'scatter', label: 'Proton event', data: sepPts, pointStyle: 'rect', pointRadius: 6, borderColor: '#000', backgroundColor: '#6bff9e' },
         { type: 'scatter', label: 'M6+ earthquake', data: qPts, pointStyle: 'circle', pointRadius: qPts.map(p => 4 + (p.q.mag - 6) * 4), backgroundColor: '#ff5a5acc', borderColor: '#000' },
       ] },
       options: { responsive: true, maintainAspectRatio: false, animation: false,
         scales: { x: { type: 'time', min: lo, adapters: { date: {} }, time: { tooltipFormat: 'MMM d HH:mm', displayFormats: { hour: 'HH:mm', day: 'MMM d' } }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } },
                   y: { min: 200, max: ymax, title: { display: true, text: 'km/s', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } } },
-        plugins: { legend: { labels: { color: '#e6e3d6' } }, tooltip: { callbacks: {
+        plugins: { legend: { labels: { color: '#e6e3d6', filter: (i, d) => (d.datasets[i.datasetIndex].data || []).length > 0 } }, tooltip: { callbacks: {
           title: (it) => fmt(it[0].raw.x / 1000) + ' ET',
-          label: (it) => it.raw.q ? `M${it.raw.q.mag} earthquake: ${it.raw.q.place}` : it.raw.c ? `${it.raw.c.volcano}: ${it.raw.c.prev_color} → ${it.raw.c.color} (${it.raw.c.prev_level} → ${it.raw.c.level})`
+          label: (it) => it.raw.e ? (it.raw.e.kind === 'arrival' ? `CME / shock arrival at Earth (${it.raw.e.note})` : it.raw.e.kind === 'xflare' ? `${it.raw.e.cls} flare` : 'Solar proton event')
+            : it.raw.q ? `M${it.raw.q.mag} earthquake: ${it.raw.q.place}` : it.raw.c ? `${it.raw.c.volcano}: ${it.raw.c.prev_color} → ${it.raw.c.color} (${it.raw.c.prev_level} → ${it.raw.c.level})`
             : it.raw.u ? `Lull: ${it.raw.u.kind}${it.raw.u.charge ? ' (charge then release)' : ''}${it.raw.u.dV_24h != null ? ', dV ' + it.raw.u.dV_24h + ' km/s' : ''}${it.raw.u.dP_24h != null ? ', dP ' + it.raw.u.dP_24h + ' nPa' : ''}${it.raw.u.kp != null ? ', Kp ' + it.raw.u.kp : ''}`
             : it.raw.p ? `Spike: ${it.raw.p.baseline} → ${it.raw.p.speed} km/s (peak ${it.raw.p.peak24})` : `${it.raw.y} km/s` } } } }
     });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solar Wind × Volcano &amp; Earthquake Log · RealAether</title>
     <link rel="canonical" href="https://geebs369.github.io/realaether/logger/">
-  <meta name="description" content="A public log of solar-wind speed spikes and lulls (NOAA SWPC) next to USGS volcano alert-level changes and M4.5+ earthquakes, tallied against chance, with a 20-year test. Testing, not proof.">
+  <meta name="description" content="A public log of solar-wind speed spikes, lulls and CME arrivals next to USGS volcano alert-level changes and M4.5+ earthquakes, tallied against chance, with a 20-year test. Testing, not proof.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RealAether">
   <meta property="og:title" content="Solar Wind × Volcano &amp; Earthquake Log — RealAether">
@@ -47,7 +47,7 @@
     <section class="card span8">
       <h2>Timeline</h2>
       <div class="chart-box"><canvas id="chart"></canvas></div>
-      <p class="note">Line: hourly median solar wind speed (km/s). Gold diamonds: spike starts. Cyan diamonds: lull starts (speed or pressure drops, or a post-storm quiet). Triangles: volcano alert changes, colored by the new aviation color code (pointing up = raised, down = lowered). Red dots: M6+ earthquakes worldwide. Times are Eastern (24-hour).</p>
+      <p class="note">Line: hourly median solar wind speed (km/s). Gold diamonds: spike starts. Cyan diamonds: lull starts (speed or pressure drops, or a post-storm quiet). Triangles: volcano alert changes, colored by the new aviation color code (pointing up = raised, down = lowered). Red dots: M6+ earthquakes worldwide. Magenta stars: CME / shock arrivals at Earth (NASA DONKI). White crosses: X-class flares. Green squares: solar proton events. Times are Eastern (24-hour).</p>
     </section>
 
     <section class="card span4">
@@ -119,10 +119,47 @@
         It is not used here. This test is plain statistics on public catalogs, and every number can be checked from the raw data below.</p>
     </section>
 
+    <section class="card span12" id="space">
+      <h2>CMEs, X-class flares and proton storms</h2>
+      <p class="proof-note"><b>Do coronal mass ejections (CMEs), big solar flares or solar proton storms come before more earthquakes? Our 20-year test says no.</b>
+        CMEs drive the strongest geomagnetic storms, so they are the obvious next thing to check after solar-wind spikes. We tested three kinds of event against declustered M4.5+ and M7+ quakes,
+        in the same two windows as everywhere else on this page (0–48 hours and days 2–7 after the event): CME arrivals at Earth (the Richardson &amp; Cane near-Earth ICME list, 2006 to July 2026),
+        GOES X-class flares, and NOAA proton events (≥ 10 pfu at &gt;10 MeV). The twelve tests were fixed before running them, with one multiple-test correction across all twelve.</p>
+      <div class="stats" id="sp-stats" style="margin-top:12px"></div>
+      <div class="table-wrap"><table id="sp-table"><thead><tr><th>Event</th><th>Quakes</th><th>Window</th><th>Events</th><th>Quakes after</th><th>Expected by chance</th><th>Ratio</th><th>p (raw)</th><th>p (corrected)</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="sp-foot"></p>
+
+      <h2 style="margin-top:16px">Recent events (last 30 days)</h2>
+      <p class="note">Observed CME-driven shock arrivals at Earth, X-class flares, proton events and storms, plus NASA model forecasts of CME arrivals in the next few days. Arrivals appear as stars on the timeline chart above.</p>
+      <div class="table-wrap"><table id="ev-table"><thead><tr><th>When (ET)</th><th>Event</th><th>Details</th><th>Source</th></tr></thead><tbody><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+      <p class="note" id="ev-note"></p>
+
+      <h2 style="margin-top:16px">Positive control: the tides</h2>
+      <p class="proof-note"><b>Can this method see an effect we already expect? Here, no.</b> The Sun and Moon flex the crust a little, strongest near new and full moon, and some studies find a small rise in quakes at high tidal stress.
+        If our setup were sensitive, it should see that. We split every hour since 2006 into quarters by tidal strength (a Sun + Moon tide proxy) and checked whether quakes favor the strongest quarter.</p>
+      <div class="stats" id="tide-stats" style="margin-top:12px"></div>
+      <p class="note" id="tide-note"></p>
+
+      <h2 style="margin-top:16px">Quake-watch scorecard: testing the claim, not a forecast</h2>
+      <p class="proof-note"><b>Not an earthquake forecast. See the <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a> for real earthquake hazard information.</b>
+        People who say solar activity predicts quakes are making a forecast claim, so we score it like one. The rule is set in advance: after every solar-wind spike or CME arrival, call a 48-hour "quake watch."
+        A rule with real skill would catch more big quakes than its share of time on watch. A rule with no skill catches about the same share.</p>
+      <div class="stats" id="sc-stats" style="margin-top:12px"></div>
+      <p class="note" id="sc-note"></p>
+      <div class="chart-box"><canvas id="molchan"></canvas></div>
+      <p class="note">Molchan diagram: each point is the same rule with a different watch length (6 hours to 7 days; the larger dot is the pre-set 48 hours). The dashed line is pure chance.
+        Points well below the line would mean skill. Points on the line mean the rule does no better than a coin weighted by the time on watch.</p>
+      <h2 style="margin-top:16px">Live score (from Nov 30, 2026)</h2>
+      <div class="stats" id="pr-stats"></div>
+      <p class="note" id="pr-note"></p>
+      <div class="table-wrap"><table id="pr-table"><thead><tr><th>Watch start (ET)</th><th>Ends (ET)</th><th>Why</th><th>M6+</th><th>M7+</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <p class="note"><a href="methods.html#space">Method</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a></p>
+    </section>
+
     <section class="card span12" id="method">
       <h2>Method</h2>
       <p class="note">Spike rule, match window and chance calculation are fixed in advance. <a href="methods.html">See full method →</a></p>
-      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/summary.json">summary.json</a></p>
+      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a></p>
       <p class="note" id="gen"></p>
     </section>
   </main>
@@ -134,6 +171,9 @@
     <a href="https://volcanoes.usgs.gov/hans-public/">USGS Volcano Hazards Program (HANS)</a> ·
     <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS earthquake catalog</a> ·
     <a href="https://kp.gfz.de/">GFZ Kp</a> (20-year test) ·
+    <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/">NASA DONKI</a> ·
+    <a href="https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm">Richardson &amp; Cane ICME list</a> ·
+    <a href="https://www.swpc.noaa.gov/products/goes-x-ray-flux">NOAA GOES X-rays</a> ·
     <a href="../">AetherWeather</a> ·
     <a href="../crrd/">CRRD</a> ·
     <a href="../impact/">NEO Tracker</a> · <a href="../timeline/">Timeline</a>
@@ -146,5 +186,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script src="app.js"></script>
   <script src="quakes.js"></script>
+  <script src="space.js"></script>
 </body>
 </html>
