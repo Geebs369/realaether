@@ -188,7 +188,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-30T12:53:16Z,1796043196,5.2,mb,10.0,51.752,176.583,"261 km ESE of Attu Station, Alaska",us6000uehy,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehy
 2026-11-30T13:00:00Z,1796043600,5.0,mb,10.0,52.176,177.099,"275 km ESE of Attu Station, Alaska",us6000uei0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei0
 2026-11-30T13:11:52Z,1796044312,4.5,mb,10.0,51.72,176.755,"273 km ESE of Attu Station, Alaska",us6000uei5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei5
-2026-11-30T13:36:01Z,1796045761,6.8,mww,145.1,16.486,-93.513,"8 km WNW of Nuevo México, Mexico",us6000uei4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4
+2026-11-30T13:36:01Z,1796045761,6.8,mww,138.6,16.475,-93.598,"4 km ESE of Nueva Palestina, Mexico",us6000uei4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4
 2026-11-30T15:16:41Z,1796051801,4.7,mb,211.7,-41.798,-71.365,"22 km NE of El Bolsón, Argentina",us6000ueit,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueit
 2026-11-30T15:30:43Z,1796052643,4.5,mb,10.0,51.6,176.879,"287 km ESE of Attu Station, Alaska",us6000ueix,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueix
 2026-11-30T15:50:25Z,1796053825,4.7,mb,83.9,14.182,-91.582,"26 km WSW of Tiquisate, Guatemala",us6000uej0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uej0
