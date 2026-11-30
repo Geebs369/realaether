@@ -177,3 +177,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-30T06:25:01Z,1796019901,4.8,ml,4.2,51.951,177.218,"291 km ESE of Attu Station, Alaska",aka2026xrodbj,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrodbj
 2026-11-30T06:25:01Z,1796019901,4.9,mb,10.0,52.202,177.23,"283 km ESE of Attu Station, Alaska",us6000uefv,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefv
 2026-11-30T06:52:54Z,1796021574,5.4,mb,10.0,52.178,177.278,"287 km ESE of Attu Station, Alaska",us6000ueg6,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6
+2026-11-30T07:04:42Z,1796022282,4.9,mb,10.0,51.676,177.092,"296 km ESE of Attu Station, Alaska",us6000ueg9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg9
+2026-11-30T07:07:25Z,1796022445,4.6,ml,4.4,51.875,177.005,"281 km ESE of Attu Station, Alaska",aka2026xrpnvm,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrpnvm
+2026-11-30T07:12:25Z,1796022745,5.2,mb,93.4,-28.118,-178.13,Kermadec Islands region,us6000uegc,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegc
