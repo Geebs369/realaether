@@ -205,3 +205,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-30T23:29:37Z,1796081377,4.9,mb,10.0,-20.424,-173.394,"121 km ESE of Pangai, Tonga",us6000ueny,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueny
 2026-12-01T01:31:58Z,1796088718,4.6,mb,128.8,-18.921,-69.054,"58 km NE of Camiña, Chile",us6000uepy,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uepy
 2026-12-01T07:20:46Z,1796109646,4.8,mb,10.0,-8.805,125.165,"21 km NNW of Maliana, Timor Leste",us6000ues2,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ues2
+2026-12-01T08:03:53Z,1796112233,4.5,mb,101.7,-31.292,-68.757,"27 km NW of Albardón, Argentina",us6000ues7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ues7
