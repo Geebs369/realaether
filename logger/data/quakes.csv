@@ -210,4 +210,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-01T09:26:47Z,1796117207,5.0,mb,576.4,-23.504,179.0,south of the Fiji Islands,us6000uesn,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uesn
 2026-12-01T09:56:27Z,1796118987,4.9,mb,10.0,33.472,46.867,"45 km ESE of Īlām, Iran",us6000uesx,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uesx
 2026-12-01T12:11:37Z,1796127097,4.8,mb,186.3,0.2,121.489,"179 km WSW of Gorontalo, Indonesia",us6000uetj,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uetj
+2026-12-01T15:27:16Z,1796138836,4.6,mb,111.6,5.348,-76.313,"13 km ESE of Bagadó, Colombia",us6000ueu0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu0
 2026-12-01T15:59:41Z,1796140781,5.1,ml,1.7,51.833,177.407,"Rat Islands, Aleutian Islands, Alaska",aka2026xudhwo,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xudhwo
+2026-12-01T15:59:41Z,1796140781,4.8,mb,9.2,51.988,177.437,"Rat Islands, Aleutian Islands, Alaska",us6000ueu4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu4
