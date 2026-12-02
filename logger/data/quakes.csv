@@ -218,4 +218,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-01T15:59:41Z,1796140781,4.8,mb,9.2,51.988,177.437,"Rat Islands, Aleutian Islands, Alaska",us6000ueu4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu4
 2026-12-02T01:06:23Z,1796173583,4.7,mb,108.2,-16.154,-173.833,"22 km S of Hihifo, Tonga",us6000uey8,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uey8
 2026-12-02T02:15:29Z,1796177729,4.5,mb,35.0,51.499,176.742,"285 km ESE of Attu Station, Alaska",us6000ueye,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueye
-2026-12-02T02:57:26Z,1796180246,5.3,ml,60.7,59.237,-152.374,"29 km WSW of Nanwalek, Alaska",aka2026xuzgkh,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh
+2026-12-02T02:57:25Z,1796180245,5.2,ml,69.7,59.243,-152.47,"33 km WSW of Nanwalek, Alaska",aka2026xuzgkh,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh
+2026-12-02T02:58:31Z,1796180311,4.6,mb,79.8,45.357,149.793,"150 km E of Kuril’sk, Russia",us6000ueys,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueys
