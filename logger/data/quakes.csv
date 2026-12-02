@@ -147,6 +147,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-11-29T04:14:10Z,1795925650,5.1,mww,10.0,-16.768,167.181,"78 km SSW of Lakatoro, Vanuatu",us6000ue96,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue96
 2026-11-29T04:17:11Z,1795925831,5.0,mww,38.3,26.338,127.343,"36 km WNW of Naha, Japan",us6000ue97,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue97
 2026-11-29T04:54:24Z,1795928064,4.9,mb,35.0,2.813,126.774,"182 km NW of Tobelo, Indonesia",us6000ue9f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue9f
+2026-11-29T06:51:55Z,1795935115,5.3,mww,10.0,-44.93,34.967,Prince Edward Islands region,us6000ueh1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueh1
 2026-11-29T07:34:59Z,1795937699,5.3,mb,10.0,8.239,-39.52,central Mid-Atlantic Ridge,us6000uea9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uea9
 2026-11-29T08:38:17Z,1795941497,4.6,mb,74.9,-6.317,147.353,"59 km NE of Lae, Papua New Guinea",us6000ueaf,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueaf
 2026-11-29T15:19:02Z,1795965542,4.5,mb,168.1,0.123,123.89,"70 km WSW of Modisi, Indonesia",us6000uebr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uebr
@@ -225,4 +226,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-02T04:10:47Z,1796184647,4.8,mb,40.4,49.267,156.032,"156 km S of Severo-Kuril’sk, Russia",us6000uez8,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uez8
 2026-12-02T05:09:15Z,1796188155,4.8,ml,38.1,61.414,-150.122,"9 km NW of Point MacKenzie, Alaska",aka2026xvdqji,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvdqji
 2026-12-02T06:02:43Z,1796191363,5.3,mww,243.2,-18.895,169.311,"71 km N of Isangel, Vanuatu",us6000uezw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uezw
+2026-12-02T06:28:36Z,1796192916,5.1,mb,10.0,51.04,179.806,"264 km WSW of Adak, Alaska",us6000uf01,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf01
 2026-12-02T06:28:37Z,1796192917,5.0,ml,4.0,51.096,179.774,"264 km WSW of Adak, Alaska",aka2026xvghiw,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvghiw
