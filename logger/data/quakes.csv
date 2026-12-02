@@ -231,3 +231,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-02T06:43:58Z,1796193838,4.5,mb,10.0,51.002,179.829,"264 km WSW of Adak, Alaska",us6000uf04,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf04
 2026-12-02T07:01:52Z,1796194912,4.6,mb,157.1,-19.18,168.966,"51 km NW of Isangel, Vanuatu",us6000uf06,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf06
 2026-12-02T10:01:41Z,1796205701,5.1,mb,35.0,45.333,150.749,"225 km E of Kuril’sk, Russia",us6000uf0v,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf0v
+2026-12-02T11:07:30Z,1796209650,5.2,mww,72.1,50.358,156.419,"40 km SSE of Severo-Kuril’sk, Russia",us6000uf17,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf17
