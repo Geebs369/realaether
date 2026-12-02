@@ -241,3 +241,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-02T18:20:21Z,1796235621,5.1,mb,10.0,-32.3,-13.94,southern Mid-Atlantic Ridge,us6000uf4y,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf4y
 2026-12-02T19:05:44Z,1796238344,5.1,mb,35.0,-22.718,-175.609,"166 km SSW of ‘Ohonua, Tonga",us6000uf5f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf5f
 2026-12-02T20:07:10Z,1796242030,5.4,mb,10.0,2.981,126.811,"192 km NW of Tobelo, Indonesia",us6000uf62,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf62
+2026-12-02T21:47:43Z,1796248063,4.9,mb,13.4,51.517,-179.946,"232 km W of Adak, Alaska",us6000uf6s,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf6s
