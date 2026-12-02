@@ -216,8 +216,10 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-01T15:27:16Z,1796138836,4.6,mb,111.6,5.348,-76.313,"13 km ESE of Bagadó, Colombia",us6000ueu0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu0
 2026-12-01T15:59:41Z,1796140781,5.1,ml,1.7,51.833,177.407,"Rat Islands, Aleutian Islands, Alaska",aka2026xudhwo,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xudhwo
 2026-12-01T15:59:41Z,1796140781,4.8,mb,9.2,51.988,177.437,"Rat Islands, Aleutian Islands, Alaska",us6000ueu4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu4
+2026-12-02T00:24:39Z,1796171079,4.7,mb,11.5,50.124,131.891,"20 km WNW of Tyrma, Russia",us6000uey4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uey4
 2026-12-02T01:06:23Z,1796173583,4.7,mb,108.2,-16.154,-173.833,"22 km S of Hihifo, Tonga",us6000uey8,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uey8
 2026-12-02T02:15:29Z,1796177729,4.5,mb,35.0,51.499,176.742,"285 km ESE of Attu Station, Alaska",us6000ueye,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueye
 2026-12-02T02:57:25Z,1796180245,5.2,ml,69.7,59.243,-152.47,"33 km WSW of Nanwalek, Alaska",aka2026xuzgkh,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh
 2026-12-02T02:58:31Z,1796180311,4.6,mb,79.8,45.357,149.793,"150 km E of Kuril’sk, Russia",us6000ueys,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueys
 2026-12-02T03:18:47Z,1796181527,4.6,mb,71.2,-10.298,161.584,"40 km WNW of Kirakira, Solomon Islands",us6000ueyv,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyv
+2026-12-02T04:10:47Z,1796184647,4.8,mb,40.4,49.267,156.032,"156 km S of Severo-Kuril’sk, Russia",us6000uez8,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uez8
