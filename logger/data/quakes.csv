@@ -223,3 +223,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-02T02:58:31Z,1796180311,4.6,mb,79.8,45.357,149.793,"150 km E of Kuril’sk, Russia",us6000ueys,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueys
 2026-12-02T03:18:47Z,1796181527,4.6,mb,71.2,-10.298,161.584,"40 km WNW of Kirakira, Solomon Islands",us6000ueyv,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyv
 2026-12-02T04:10:47Z,1796184647,4.8,mb,40.4,49.267,156.032,"156 km S of Severo-Kuril’sk, Russia",us6000uez8,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uez8
+2026-12-02T05:09:15Z,1796188155,4.8,ml,38.1,61.414,-150.122,"9 km NW of Point MacKenzie, Alaska",aka2026xvdqji,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvdqji
