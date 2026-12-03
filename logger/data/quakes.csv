@@ -212,6 +212,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-01T08:03:53Z,1796112233,4.5,mb,101.7,-31.292,-68.757,"27 km NW of Albardón, Argentina",us6000ues7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ues7
 2026-12-01T09:26:47Z,1796117207,5.0,mb,576.4,-23.504,179.0,south of the Fiji Islands,us6000uesn,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uesn
 2026-12-01T09:56:27Z,1796118987,4.9,mb,10.0,33.472,46.867,"45 km ESE of Īlām, Iran",us6000uesx,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uesx
+2026-12-01T11:14:09Z,1796123649,4.7,mb,10.0,17.745,-46.627,northern Mid-Atlantic Ridge,us6000ufan,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufan
 2026-12-01T12:11:37Z,1796127097,4.8,mb,186.3,0.2,121.489,"179 km WSW of Gorontalo, Indonesia",us6000uetj,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uetj
 2026-12-01T12:52:48Z,1796129568,4.5,mb,46.9,43.144,146.819,"73 km S of Shikotan, Russia",us6000uetq,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uetq
 2026-12-01T15:27:16Z,1796138836,4.6,mb,111.6,5.348,-76.313,"13 km ESE of Bagadó, Colombia",us6000ueu0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu0
@@ -249,3 +250,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-03T09:41:12Z,1796290872,4.8,mww,10.0,14.195,-93.675,"147 km WSW of Puerto Madero, Mexico",us6000ufa4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufa4
 2026-12-03T10:59:48Z,1796295588,5.7,mww,18.0,51.163,179.764,"262 km WSW of Adak, Alaska",us6000ufaf,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaf
 2026-12-03T10:59:49Z,1796295589,5.6,mwp,14.0,51.115,179.591,"275 km WSW of Adak, Alaska",attpgujp,https://earthquake.usgs.gov/earthquakes/eventpage/attpgujp
+2026-12-03T11:32:08Z,1796297528,5.3,mb,10.0,-8.313,121.42,"64 km NNW of Ende, Indonesia",us6000ufaj,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaj
