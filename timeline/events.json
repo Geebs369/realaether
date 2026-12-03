@@ -2,7 +2,7 @@
   "title": "RealAether impact and solar timeline",
   "updated": "2026-11-27",
   "timezone_note": "Civil dates are in the usual historical (Gregorian/Julian as commonly cited) calendar. Instrumental Dst times are UT from NASA OMNI2 / Kyoto WDC, as used in our Part 2 study.",
-  "credit": "Architect: 3TH3R3AL1 · Builder: Geebs — RealAether",
+  "credit": "Built by 3Th3R3al1 and Geebs",
   "license": "Code MIT · Data & charts CC BY 4.0, credit RealAether (Geebs369)",
   "methods": "Craters of the last ~100,000 years, plus a few famous older structures, are taken from the Earth Impact Database as compiled on Wikipedia’s List of impact structures on Earth (the PASSC / passc.net database site was down when this page was built). Historical airbursts and falls are entered only when they are widely documented; Ch’ing-yang is marked unverified. Solar-particle (Miyake) events and geomagnetic storms follow our 27 November 2026 cataclysm study, which used NASA OMNI2 Dst, Kyoto WDC, SILSO sunspot numbers, and NOAA SWPC. Lunar flashes and Encke node crossings come from our Taurid study and Part 3 Younger Dryas review. Evidence labels: confirmed = widely accepted with physical or instrumental records; debated = a real event or structure whose cause, age, or interpretation is disputed; unverified = a historical claim without confirming physical evidence; model = a calculated orbital-geometry epoch, not a dated impact.",
   "counts": {

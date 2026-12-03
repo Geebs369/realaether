@@ -1,4 +1,4 @@
-/* RealAether impact & solar timeline. Architect: 3TH3R3AL1 · Builder: Geebs */
+/* RealAether impact & solar timeline. Built by 3Th3R3al1 and Geebs */
 (function () {
   "use strict";
 

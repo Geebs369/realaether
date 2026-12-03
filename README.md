@@ -27,6 +27,6 @@ The CRRD page is a static snapshot refreshed every 15 minutes; nothing on the si
 `crrd/data/`: `latest.json`, `series.json` (hourly, 30 days), `angles.json`, `hits_recent.json`, `hailo.json`, `crops/` (50 most recent hits), `daily/` (one hits CSV per completed day; older per-minute sensor-noise CSVs from the retired randomness statistics are kept for transparency).
 
 ## License
-- Code: MIT (see `LICENSE`). Background and avatar art on AetherWeather are in-game Star Citizen® screenshots by 3Th3R3AL1 (credited on the page).
+- Code: MIT (see `LICENSE`). Site pages credit: Built by 3Th3R3al1 and Geebs.
 - Data and charts: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit **"RealAether (Geebs369)"**.
 - Space weather from NOAA SWPC; neutron monitor data from NMDB (Oulu).
