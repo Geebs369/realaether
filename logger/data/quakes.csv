@@ -245,3 +245,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-02T23:47:31Z,1796255251,4.5,mb,105.9,-32.992,-179.78,south of the Kermadec Islands,us6000uf7v,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf7v
 2026-12-03T02:21:26Z,1796264486,4.9,mww,10.0,-20.635,149.35,"48 km NNE of Eimeo, Australia",us6000uf8t,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf8t
 2026-12-03T02:57:05Z,1796266625,5.6,mww,10.0,-35.725,-102.704,southeast of Easter Island,us6000uf91,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf91
+2026-12-03T08:54:42Z,1796288082,4.9,mb,63.3,21.374,145.317,Mariana Islands region,us6000ufa2,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufa2
+2026-12-03T09:41:12Z,1796290872,4.8,mww,10.0,14.195,-93.675,"147 km WSW of Puerto Madero, Mexico",us6000ufa4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufa4
