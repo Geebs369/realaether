@@ -247,3 +247,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-03T02:57:05Z,1796266625,5.6,mww,10.0,-35.725,-102.704,southeast of Easter Island,us6000uf91,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf91
 2026-12-03T08:54:42Z,1796288082,4.9,mb,63.3,21.374,145.317,Mariana Islands region,us6000ufa2,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufa2
 2026-12-03T09:41:12Z,1796290872,4.8,mww,10.0,14.195,-93.675,"147 km WSW of Puerto Madero, Mexico",us6000ufa4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufa4
+2026-12-03T10:59:49Z,1796295589,5.6,mwp,14.0,51.115,179.591,"275 km WSW of Adak, Alaska",attpgujp,https://earthquake.usgs.gov/earthquakes/eventpage/attpgujp
