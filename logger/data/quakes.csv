@@ -258,3 +258,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-03T16:03:11Z,1796313791,4.9,mb,10.0,-17.207,-171.065,Tonga region,us6000ufbh,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufbh
 2026-12-03T17:42:52Z,1796319772,5.0,mww,10.0,7.421,-80.502,"7 km WNW of Tonosí, Panama",us6000ufdw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufdw
 2026-12-03T19:25:14Z,1796325914,4.7,mb,95.7,-8.43,159.0,"72 km WSW of Buala, Solomon Islands",us6000ufem,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufem
+2026-12-03T21:37:55Z,1796333875,4.9,mb,10.0,51.691,176.754,"275 km ESE of Attu Station, Alaska",us6000ufg9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufg9
