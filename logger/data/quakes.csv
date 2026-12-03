@@ -254,3 +254,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-03T10:59:49Z,1796295589,5.6,mwp,14.0,51.115,179.591,"275 km WSW of Adak, Alaska",attpgujp,https://earthquake.usgs.gov/earthquakes/eventpage/attpgujp
 2026-12-03T11:32:08Z,1796297528,5.3,mb,10.0,-8.313,121.42,"64 km NNW of Ende, Indonesia",us6000ufaj,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaj
 2026-12-03T12:01:41Z,1796299301,5.4,mww,10.0,40.915,34.259,"21 km ESE of Tosya, Turkey",us6000ufap,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufap
+2026-12-03T14:15:06Z,1796307306,4.7,mb,10.0,45.655,-27.779,northern Mid-Atlantic Ridge,us6000ufb4,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufb4
+2026-12-03T16:03:11Z,1796313791,4.9,mb,10.0,-17.207,-171.065,Tonga region,us6000ufbh,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufbh
+2026-12-03T17:42:52Z,1796319772,5.0,mww,10.0,7.421,-80.502,"7 km WNW of Tonosí, Panama",us6000ufdw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufdw
