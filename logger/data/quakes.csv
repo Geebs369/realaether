@@ -263,3 +263,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-04T03:23:21Z,1796354601,5.1,ml,0.4,52.776,-166.604,"122 km S of Unalaska, Alaska",aka2026xysdxv,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xysdxv
 2026-12-04T03:23:21Z,1796354601,5.4,mww,17.5,52.782,-166.63,"121 km S of Unalaska, Alaska",us6000ufjc,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufjc
 2026-12-04T09:18:08Z,1796375888,4.9,mb,10.0,-59.64,-23.931,South Sandwich Islands region,us6000ufl5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufl5
+2026-12-04T11:07:07Z,1796382427,5.1,mww,10.0,-54.212,144.011,west of Macquarie Island,us6000ufli,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufli
