@@ -260,3 +260,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-03T19:25:14Z,1796325914,4.7,mb,95.7,-8.43,159.0,"72 km WSW of Buala, Solomon Islands",us6000ufem,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufem
 2026-12-03T21:37:55Z,1796333875,4.9,mb,10.0,51.691,176.754,"275 km ESE of Attu Station, Alaska",us6000ufg9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufg9
 2026-12-04T02:44:21Z,1796352261,4.8,mb,10.0,-15.405,-172.824,"120 km ENE of Hihifo, Tonga",us6000ufj9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufj9
+2026-12-04T03:23:21Z,1796354601,5.1,ml,0.4,52.776,-166.604,"122 km S of Unalaska, Alaska",aka2026xysdxv,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xysdxv
