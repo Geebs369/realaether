@@ -156,58 +156,6 @@
       <p class="note"><a href="methods.html#space">Method</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a></p>
     </section>
 
-    <section class="card span12" id="solar-time">
-      <h2>More 20-year tests: time of day, and a 27-day rhythm</h2>
-      <p class="proof-note"><b>Do quakes favor the day side, or follow the Sun's 27-day rotation? No.</b> We took the 147,752 M4.5+ quakes of 2006 to 2025 from the USGS catalog and removed aftershocks with the Gardner–Knopoff windows, leaving 45,562 mainshocks. Each was tagged with its local solar time and whether the Sun was above the horizon there. Hours with solar wind of 500 km/s or more ("spike", 8,889 quakes) were compared with hours under 400 km/s ("quiet", 23,009 quakes). The null shifted the solar-wind record by whole multiples of 27 days 1,000 times, which keeps the Sun's rotation pattern intact. Sanity check: 49.4% of quakes happen with the Sun up (day/night ratio 0.977), so the catalog shows no big day/night detection bias.</p>
-      <div class="stats" id="c-stats" style="margin-top:12px">
-        <div class="stat"><b>0.495 vs 0.495</b><span>Day-side share, spike vs quiet (p = 0.98)</span></div>
-        <div class="stat"><b>−0.39° vs −0.54°</b><span>Mean Sun elevation (p = 0.76)</span></div>
-        <div class="stat"><b>D = 0.011</b><span>Local solar time histogram, KS test (p = 0.47)</span></div>
-      </div>
-      <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Quakes</th><th>Count</th><th>27.3-day Schuster p</th><th>Rank among 2,001 periods</th><th>13.6-day p</th><th>Rank</th></tr></thead><tbody>
-        <tr><td>M4.5+</td><td>45,562</td><td>0.037</td><td>0.06</td><td>0.18</td><td>0.21</td></tr>
-        <tr><td>M6+</td><td>1,863</td><td>0.25</td><td>0.26</td><td>0.20</td><td>0.20</td></tr>
-        <tr><td>M7+</td><td>261</td><td>0.45</td><td>0.45</td><td>0.42</td><td>0.42</td></tr>
-      </tbody></table></div>
-      <p class="note">Schuster test for a repeating rhythm at the Sun's 27.27-day rotation period and its half. "Rank" is the share of 2,001 periods between 10 and 60 days that looked as strong or stronger, so a rank of 0.06 means about 1 in 16 arbitrary periods does as well. The M4.5+ 27-day result is nominally p = 0.037 but is not significant once you count how many periods we could have picked, and the test overstates significance when some clustering survives declustering. It also fades for bigger quakes, the opposite of a real trigger. "Spike" here is our own definition (hourly speed of 500 km/s or more) and may differ from the spike rule used elsewhere on this page. <b>Verdict: no detectable solar-wind link.</b></p>
-      <img src="data/quakes_solarwind.png" alt="Left: histogram of local solar time of declustered quakes during solar-wind spikes and quiet periods, nearly identical. Right: Schuster periodogram for M4.5+, M6+ and M7+ quakes between 10 and 60 days with the 13.6 and 27.3 day periods marked." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)">
-    </section>
-
-    <section class="card span12" id="small-quakes">
-      <h2>Smaller quakes, smaller solar-wind inputs?</h2>
-      <p class="proof-note"><b>Do weaker solar-wind inputs go with smaller quakes, and stronger ones with bigger quakes? Not in this test.</b> If the idea were true, quake rates should rise or fall in a steady way as solar-wind speed goes up, and the pattern should differ by magnitude. We counted declustered quakes per day (Gardner–Knopoff) in five solar-wind speed bins (2006 to 2025), separately for California and Japan, by magnitude band. We started each region's catalog at its completeness magnitude (found by maximum curvature plus 0.2): M2.8 for California and M4.6 for Japan, so the smallest California band starts at 2.8, not 2.5. The trend is judged by a slope against the speed bin, with a null that shifts the solar-wind record in 27-day blocks.</p>
-      <div class="filters" id="se-btns" style="margin:10px 0 6px"></div>
-      <div class="table-wrap" style="max-height:none"><table id="se-table"><thead></thead><tbody></tbody></table></div>
-      <p class="note" id="se-note"></p>
-      <img src="data/smallquakes_rate_vs_speed.png" alt="Quake rate relative to the average in each solar wind speed bin, for California in three magnitude bands and for Japan in one band. The lines wander without a consistent trend." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>Result:</b> no slope is significant (smallest p = 0.096, California M2.8–3.5), and the slopes do not step up or down with magnitude. The small upward bump in the smallest California band comes almost entirely from the fastest bin, over 650 km/s. Japan is shown only for M4.6+ because its catalog from this source is not complete at smaller sizes (JMA data was not used). <b>No dose-response seen.</b> Data: <a href="data/smallquakes_binned.json">smallquakes_binned.json</a></p>
-    </section>
-
-    <section class="card span12" id="moon">
-      <h2>The Moon: lunar phase, tides, quakes and eruptions</h2>
-      <p class="proof-note"><b>Do quakes or eruptions favor a lunar phase or the fortnightly spring-neap tide cycle? Not in our data.</b> Earth tides flex the crust a little, strongest near new and full moon (spring tides). A few studies report a small tidal effect on shallow thrust quakes (Cochran et al. 2004) and a tendency for the largest quakes to start at high tidal stress (Ide et al. 2016). We checked the lunar phase of declustered global quakes from 2006 to 2025 (M4.5+, M6+ and M7+, from the USGS catalog), of Global CMT shallow (under 40 km) thrust, normal and strike-slip quakes of Mw 5.5+ (2006 to 2020, aftershocks removed), and of 702 volcanic eruption starts (Smithsonian Global Volcanism Program, 2006 to 2025). The Schuster test asks whether events pile up at one phase of the cycle. We tested the 29.5-day lunar cycle and the 14.8-day spring-neap cycle, and also counted events within 2 days of new or full moon against the 27.1% expected by chance. This checks lunar phase only. It does not compute the actual tidal stress at each fault.</p>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table id="mn-table"><thead><tr><th>Events</th><th>Count</th><th>Lunar-cycle p</th><th>Fitted swing</th><th>Spring-neap p</th><th>Fitted swing</th><th>Within 2 d of new/full</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="mn-note"></p>
-      <div class="filters" id="mn-btns" style="margin:10px 0 6px"></div>
-      <div class="chart-box"><canvas id="mn-phase"></canvas></div>
-      <p class="note">Event rate in each 30° slice of the lunar cycle, relative to the average (1.0). A real lunar effect would show as a steady hump; random scatter shows as wiggles around the line.</p>
-      <h2 style="margin-top:16px">Moon now, and the eruption track for 2025</h2>
-      <div class="stats" id="mn-now"></div>
-      <div class="chart-box" style="margin-top:10px"><canvas id="mn-track"></canvas></div>
-      <p class="note">The line is the spring-neap tide cycle through 2025 (top = spring tide, near new or full moon; bottom = neap tide, near the quarters). Gold dots are eruption starts reported to the Global Volcanism Program, placed on the line where each began. This is a separate panel because the live timeline above only covers a few days, too short to show a lunar cycle. Moon position is computed in your browser with a low-precision series (about 0.3° accuracy).</p>
-      <img src="data/moon_quakes_volcanoes.png" alt="Left: relative event rate by lunar phase for M4.5+ quakes, M7+ quakes, shallow thrust quakes and volcanic eruption starts, all near 1.0. Right: fitted modulation amplitudes compared with the chance bound." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>Result:</b> every effect is within chance except one nominal flag. The M7+ lunar-cycle test gives p = 0.024, but that is one of about 24 tests, so about one such result is expected by luck, and the same M7+ quakes are not more common near spring tides (22% against 27% expected). Shallow thrust quakes show a swing of 6.9% in the lunar cycle (p = 0.39), smaller than the 12% a sample this size could hide, so this test cannot rule out a small effect. The all-quake and volcano swings are 1 to 9% (p = 0.18 to 0.93 across the other tests). <b>Verdict: no detectable lunar or tidal effect in this phase test; a small tidal effect of a few percent, like the published ones, is below what these counts can resolve.</b> Credits: earthquakes, USGS ComCat (public domain); focal mechanisms, Global CMT Project (Dziewonski, Ekström and Nettles); eruptions, Global Volcanism Program, Smithsonian Institution (volcano.si.edu). <a href="data/moon_phase.json">moon_phase.json</a></p>
-    </section>
-
-    <section class="card span12" id="nightly-scorecard">
-      <h2>Nightly space-weather scorecard</h2>
-      <p class="proof-note"><b>Not a forecast.</b> A computer at our home lab scores the claim every night. A "trigger day" is a day with observed solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival at Earth. We then ask how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after trigger days compared with other days. This panel is a <b>static snapshot</b> of that record and only updates when we refresh the site.</p>
-      <div class="stats" id="ns-stats" style="margin-top:12px"></div>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table id="ns-table"><thead><tr><th>Window</th><th>Days scored</th><th>Hits</th><th>False alarms</th><th>Misses</th><th>Quiet, no quake</th><th>Quake after trigger</th><th>Quake after other days</th><th>Fisher p</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="ns-note"></p>
-      <p class="note">Data: NOAA SWPC (real-time solar wind, forecasts), NASA OMNI2 (solar wind history), GFZ Potsdam (Kp), NASA DONKI (CME shock arrivals), USGS ComCat (earthquakes, public domain). <a href="data/scorecard.json">scorecard.json</a></p>
-    </section>
-
     <section class="card span12" id="method">
       <h2>Method</h2>
       <p class="note">Spike rule, match window and chance calculation are fixed in advance. <a href="methods.html">See full method →</a></p>
@@ -221,9 +169,7 @@
     Data: <a href="https://www.swpc.noaa.gov/products/real-time-solar-wind">NOAA SWPC real-time solar wind</a> ·
     <a href="https://www.swpc.noaa.gov/products/planetary-k-index">NOAA SWPC Kp</a> ·
     <a href="https://volcanoes.usgs.gov/hans-public/">USGS Volcano Hazards Program (HANS)</a> ·
-    <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS earthquake catalog</a> (public domain) ·
-    <a href="https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/">NASA OMNI2</a> ·
-    <a href="https://volcano.si.edu/">Global Volcanism Program, Smithsonian Institution</a> ·
+    <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS earthquake catalog</a> ·
     <a href="https://kp.gfz.de/">GFZ Kp</a> (20-year test) ·
     <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/">NASA DONKI</a> ·
     <a href="https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm">Richardson &amp; Cane ICME list</a> ·
@@ -241,7 +187,5 @@
   <script src="app.js"></script>
   <script src="quakes.js"></script>
   <script src="space.js"></script>
-  <script src="studies.js"></script>
-  <script src="moon.js"></script>
 </body>
 </html>
