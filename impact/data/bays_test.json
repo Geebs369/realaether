@@ -1,0 +1,40 @@
+{
+ "n_used": 2965,
+ "median_residual_deg": {
+  "saginaw": 42.1,
+  "best_focus": 37.3,
+  "best_focus_latlon": [
+   52.0,
+   -109.0
+  ],
+  "parallel_constant_azimuth": 31.9,
+  "constant_azimuth": 134.0,
+  "smooth_wind_field_3param": 40.9,
+  "random_orientation_expected": 45.0,
+  "best_focus_on_random_orientations_median": 43.3,
+  "best_focus_on_random_min": 41.4
+ },
+ "regional": {
+  "Delmarva/NJ (>37N)": {
+   "n": 1281,
+   "mean_az": 167.3,
+   "toward_saginaw": 132.1
+  },
+  "Virginia-NC (34.5-37)": {
+   "n": 391,
+   "mean_az": 121.0,
+   "toward_saginaw": 159.7
+  },
+  "SC (32-34.5)": {
+   "n": 850,
+   "mean_az": 27.0,
+   "toward_saginaw": 167.3
+  },
+  "GA/FL (<32)": {
+   "n": 443,
+   "mean_az": 23.8,
+   "toward_saginaw": 3.9
+  }
+ },
+ "data": "Lundine & Trembanis Carolina Bay detections (Zenodo 10.5281/zenodo.14200598), orientation from PCA of smoothed detection polygons; axis-aligned detections excluded (box artifact)."
+}

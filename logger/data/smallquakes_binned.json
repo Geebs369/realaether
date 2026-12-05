@@ -1,0 +1,134 @@
+{
+ "credit": "Earthquake data: USGS ANSS ComCat (public domain). Solar wind: NASA/GSFC OMNI2 via SPDF. Declustered Gardner-Knopoff.",
+ "bins": [
+  "<350",
+  "350-450",
+  "450-550",
+  "550-650",
+  ">650"
+ ],
+ "regions": {
+  "California": {
+   "Mc_maxc_plus0.2": 2.8,
+   "n_raw": 30849,
+   "n_declustered": 7932,
+   "bands": {
+    "M2.8-3.5": {
+     "n": 3223,
+     "counts": [
+      809,
+      1354,
+      658,
+      280,
+      103
+     ],
+     "hours": [
+      45928,
+      73931,
+      34287,
+      15723,
+      4731
+     ],
+     "rate_per_day": [
+      0.4227,
+      0.4395,
+      0.4606,
+      0.4274,
+      0.5225
+     ],
+     "log_slope_per_bin": 0.0292,
+     "spearman_rho": 0.7,
+     "block_null_p": 0.096
+    },
+    "M3.5-4.5": {
+     "n": 945,
+     "counts": [
+      244,
+      400,
+      193,
+      84,
+      20
+     ],
+     "hours": [
+      45928,
+      73931,
+      34287,
+      15723,
+      4731
+     ],
+     "rate_per_day": [
+      0.1275,
+      0.1299,
+      0.1351,
+      0.1282,
+      0.1015
+     ],
+     "log_slope_per_bin": -0.0047,
+     "spearman_rho": -0.3,
+     "block_null_p": 0.701
+    },
+    "M4.5-+": {
+     "n": 109,
+     "counts": [
+      33,
+      43,
+      21,
+      8,
+      4
+     ],
+     "hours": [
+      45928,
+      73931,
+      34287,
+      15723,
+      4731
+     ],
+     "rate_per_day": [
+      0.0172,
+      0.014,
+      0.0147,
+      0.0122,
+      0.0203
+     ],
+     "log_slope_per_bin": -0.04,
+     "spearman_rho": 0.1,
+     "block_null_p": 0.517
+    }
+   }
+  },
+  "Japan": {
+   "Mc_maxc_plus0.2": 4.6,
+   "n_raw": 19037,
+   "n_declustered": 4222,
+   "bands": {
+    "M4.6-+": {
+     "n": 1542,
+     "counts": [
+      361,
+      694,
+      299,
+      139,
+      37
+     ],
+     "hours": [
+      45928,
+      73931,
+      34287,
+      15723,
+      4731
+     ],
+     "rate_per_day": [
+      0.1886,
+      0.2253,
+      0.2093,
+      0.2122,
+      0.1877
+     ],
+     "log_slope_per_bin": 0.0181,
+     "spearman_rho": -0.3,
+     "block_null_p": 0.491
+    }
+   }
+  }
+ }
+}
