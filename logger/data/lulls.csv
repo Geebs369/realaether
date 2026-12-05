@@ -1,6 +1,6 @@
 start_utc,start_unix,kind,speed_kms,dV_24h,density_pcc,pdyn_nPa,dP_24h,charge_mean_kms,charge,kp,rule,flag_0_48,n_decl_0_48,n_m6_0_48,n_volc_up_0_48,cluster_0_48,status_0_48,flag_2_7,n_decl_2_7,n_m6_2_7,n_volc_up_2_7,cluster_2_7,status_2_7
 2026-11-19T06:00:00Z,1795068000,storm_end,439.6,,,,,,no,1.67,Kp>=5 then Kp<=2,yes,20,1,0,yes,complete,yes,46,3,1,yes,complete
-2026-11-29T07:00:00Z,1795935600,pdyn_drop,434.8,25.2,1.06,0.335,-1.576,,no,,dP_24h<=-1.4212nPa,yes,20,4,0,yes,complete,no,50,2,0,,in_progress
-2026-11-29T14:00:00Z,1795960800,speed_drop,409.1,-112.1,2.07,0.579,,341.0,no,,dV_24h<=-100,yes,25,4,0,yes,complete,no,43,2,0,,in_progress
-2026-12-05T04:00:00Z,1796443200,pdyn_drop,480.4,-89.4,1.19,0.457,-1.452,,no,,dP_24h<=-1.4212nPa,no,1,1,0,,in_progress,no,0,0,0,,pending
-2026-12-05T06:00:00Z,1796450400,speed_drop,435.8,-150.0,1.23,0.39,,389.4,no,,dV_24h<=-100,no,0,0,0,,in_progress,no,0,0,0,,pending
+2026-11-29T07:00:00Z,1795935600,pdyn_drop,434.8,25.2,1.06,0.335,-1.576,,no,,dP_24h<=-1.4212nPa,yes,20,4,0,yes,complete,no,51,2,0,,in_progress
+2026-11-29T14:00:00Z,1795960800,speed_drop,409.1,-112.1,2.07,0.579,,341.0,no,,dV_24h<=-100,yes,25,4,0,yes,complete,no,44,2,0,,in_progress
+2026-12-05T04:00:00Z,1796443200,pdyn_drop,480.4,-89.4,1.19,0.457,-1.452,,no,,dP_24h<=-1.4212nPa,no,2,1,0,,in_progress,no,0,0,0,,pending
+2026-12-05T06:00:00Z,1796450400,speed_drop,435.8,-150.0,1.23,0.39,,389.4,no,,dV_24h<=-100,no,1,0,0,,in_progress,no,0,0,0,,pending
