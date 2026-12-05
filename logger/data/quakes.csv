@@ -273,3 +273,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T03:36:38Z,1796441798,4.7,mb,10.0,-8.209,129.087,"232 km E of Lospalos, Timor Leste",us6000ufuw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuw
 2026-12-05T04:15:42Z,1796444142,4.9,mb,10.0,-20.168,-173.719,"77 km ESE of Pangai, Tonga",us6000ufuz,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuz
 2026-12-05T05:49:35Z,1796449775,6.1,mww,10.0,-56.088,-124.366,southern East Pacific Rise,us6000ufvn,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn
+2026-12-05T07:12:36Z,1796454756,4.5,mb,35.0,49.494,156.102,"131 km S of Severo-Kuril’sk, Russia",us6000ufw1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufw1
