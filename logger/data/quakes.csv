@@ -281,3 +281,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T12:46:55Z,1796474815,4.6,mb,69.6,-21.605,-70.073,"55 km NNE of Tocopilla, Chile",us6000ufx5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufx5
 2026-12-05T13:06:22Z,1796475982,4.8,mb,10.0,3.416,126.269,"237 km SSE of Sarangani, Philippines",us6000ufx6,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufx6
 2026-12-05T13:55:59Z,1796478959,4.9,mb,56.2,50.957,157.585,"96 km SE of Ozernovskiy, Russia",us6000ufxa,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufxa
+2026-12-05T15:45:13Z,1796485513,4.5,mb,132.3,54.05,159.269,"83 km SSE of Mil’kovo, Russia",us6000ufxr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufxr
