@@ -269,3 +269,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-04T12:47:24Z,1796388444,5.3,mww,10.0,-10.521,164.778,"113 km WNW of Lata, Solomon Islands",us6000uflx,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uflx
 2026-12-04T18:30:30Z,1796409030,5.0,mb,10.0,-43.831,41.571,Prince Edward Islands region,us6000ufpy,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufpy
 2026-12-04T22:15:57Z,1796422557,6.4,mww,575.3,-21.925,-179.589,Fiji region,us6000ufsm,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm
+2026-12-05T02:36:30Z,1796438190,4.5,mb,80.5,49.993,155.904,"77 km SSW of Severo-Kuril’sk, Russia",us6000ufui,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufui
