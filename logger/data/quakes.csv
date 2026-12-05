@@ -278,4 +278,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T09:17:40Z,1796462260,4.7,mb,116.0,-58.016,-26.126,South Sandwich Islands region,us6000ufwp,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwp
 2026-12-05T10:40:51Z,1796467251,4.7,mb,50.2,15.863,-94.858,"40 km SSE of San Mateo del Mar, Mexico",us6000ufwu,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwu
 2026-12-05T12:46:55Z,1796474815,4.6,mb,69.6,-21.605,-70.073,"55 km NNE of Tocopilla, Chile",us6000ufx5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufx5
+2026-12-05T13:06:22Z,1796475982,4.8,mb,10.0,3.416,126.269,"237 km SSE of Sarangani, Philippines",us6000ufx6,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufx6
 2026-12-05T13:56:00Z,1796478960,4.9,mb,62.7,50.873,157.69,"108 km SE of Ozernovskiy, Russia",us6000ufxa,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufxa
