@@ -283,3 +283,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T13:55:59Z,1796478959,4.9,mb,56.2,50.957,157.585,"96 km SE of Ozernovskiy, Russia",us6000ufxa,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufxa
 2026-12-05T15:45:13Z,1796485513,4.5,mb,132.3,54.05,159.269,"83 km SSE of Mil’kovo, Russia",us6000ufxr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufxr
 2026-12-05T19:22:37Z,1796498557,4.8,mb,10.0,-32.315,-178.241,south of the Kermadec Islands,us6000ufz5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufz5
+2026-12-05T20:28:38Z,1796502518,4.6,mb,74.4,29.313,129.992,"103 km NNE of Tatsugō, Japan",us6000ufzl,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzl
