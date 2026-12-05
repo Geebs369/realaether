@@ -276,3 +276,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T07:12:36Z,1796454756,4.5,mb,35.0,49.494,156.102,"131 km S of Severo-Kuril’sk, Russia",us6000ufw1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufw1
 2026-12-05T09:12:04Z,1796461924,4.5,mb,151.4,-1.715,-78.172,"23 km W of Palora, Ecuador",us6000ufwi,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwi
 2026-12-05T09:17:40Z,1796462260,4.7,mb,116.0,-58.016,-26.126,South Sandwich Islands region,us6000ufwp,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwp
+2026-12-05T10:40:51Z,1796467251,4.7,mb,50.2,15.863,-94.858,"40 km SSE of San Mateo del Mar, Mexico",us6000ufwu,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwu
