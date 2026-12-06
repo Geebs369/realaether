@@ -289,3 +289,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T22:23:46Z,1796509426,4.5,mb,123.1,-0.018,123.754,"92 km SW of Modisi, Indonesia",us6000ug08,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug08
 2026-12-06T06:03:19Z,1796536999,5.6,mww,588.7,-6.126,113.084,"108 km NNE of Bangkalan, Indonesia",us6000ug1q,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q
 2026-12-06T07:15:49Z,1796541349,4.5,mb,13.9,-7.556,126.417,"101 km N of Baukau, Timor Leste",us6000ug2p,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug2p
+2026-12-06T09:12:24Z,1796548344,4.6,mb,10.0,-9.861,154.841,"293 km SW of Gizo, Solomon Islands",us6000ug36,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug36
+2026-12-06T10:00:06Z,1796551206,4.8,mb,587.5,-21.799,-179.808,Fiji region,us6000ug3a,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3a
