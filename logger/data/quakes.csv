@@ -296,3 +296,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-06T12:17:48Z,1796559468,4.9,mb,10.0,-10.088,154.161,D'Entrecasteaux Islands region,us6000ug3i,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3i
 2026-12-06T12:21:33Z,1796559693,5.6,mww,10.0,-9.892,154.18,D'Entrecasteaux Islands region,us6000ug3j,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j
 2026-12-06T12:47:38Z,1796561258,5.2,mww,10.0,-22.021,170.243,"249 km ESE of Tadine, New Caledonia",us6000ug3n,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3n
+2026-12-06T13:50:44Z,1796565044,4.6,mb,126.5,-8.788,124.138,"52 km NNW of Pante Makasar, Timor Leste",us6000ug40,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug40
