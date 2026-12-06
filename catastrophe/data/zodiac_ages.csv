@@ -1,0 +1,86 @@
+system,constellation,start_astro_year,end_astro_year,start,end,length_yr,open_ended
+IAU boundaries,Pisces,-50000,-49455,50001 BCE,49456 BCE,545,1
+IAU boundaries,Aquarius,-49455,-47180,49456 BCE,47181 BCE,2275,0
+IAU boundaries,Capricornus,-47180,-45165,47181 BCE,45166 BCE,2015,0
+IAU boundaries,Sagittarius,-45165,-42700,45166 BCE,42701 BCE,2465,0
+IAU boundaries,Ophiuchus,-42700,-41425,42701 BCE,41426 BCE,1275,0
+IAU boundaries,Scorpius,-41425,-40935,41426 BCE,40936 BCE,490,0
+IAU boundaries,Libra,-40935,-39080,40936 BCE,39081 BCE,1855,0
+IAU boundaries,Virgo,-39080,-35900,39081 BCE,35901 BCE,3180,0
+IAU boundaries,Leo,-35900,-33425,35901 BCE,33426 BCE,2475,0
+IAU boundaries,Cancer,-33425,-32065,33426 BCE,32066 BCE,1360,0
+IAU boundaries,Gemini,-32065,-30165,32066 BCE,30166 BCE,1900,0
+IAU boundaries,Taurus,-30165,-27610,30166 BCE,27611 BCE,2555,0
+IAU boundaries,Aries,-27610,-26185,27611 BCE,26186 BCE,1425,0
+IAU boundaries,Pisces,-26185,-24830,26186 BCE,24831 BCE,1355,0
+IAU boundaries,Cetus,-24830,-24370,24831 BCE,24371 BCE,460,0
+IAU boundaries,Pisces,-24370,-23800,24371 BCE,23801 BCE,570,0
+IAU boundaries,Aquarius,-23800,-21625,23801 BCE,21626 BCE,2175,0
+IAU boundaries,Capricornus,-21625,-19715,21626 BCE,19716 BCE,1910,0
+IAU boundaries,Sagittarius,-19715,-17395,19716 BCE,17396 BCE,2320,0
+IAU boundaries,Ophiuchus,-17395,-16070,17396 BCE,16071 BCE,1325,0
+IAU boundaries,Scorpius,-16070,-15450,16071 BCE,15451 BCE,620,0
+IAU boundaries,Libra,-15450,-13905,15451 BCE,13906 BCE,1545,0
+IAU boundaries,Virgo,-13905,-10660,13906 BCE,10661 BCE,3245,0
+IAU boundaries,Leo,-10660,-8030,10661 BCE,8031 BCE,2630,0
+IAU boundaries,Cancer,-8030,-6565,8031 BCE,6566 BCE,1465,0
+IAU boundaries,Gemini,-6565,-4535,6566 BCE,4536 BCE,2030,0
+IAU boundaries,Taurus,-4535,-1860,4536 BCE,1861 BCE,2675,0
+IAU boundaries,Aries,-1860,-65,1861 BCE,66 BCE,1795,0
+IAU boundaries,Pisces,-65,2600,66 BCE,2600 CE,2665,0
+IAU boundaries,Aquarius,2600,4315,2600 CE,4315 CE,1715,0
+IAU boundaries,Capricornus,4315,6280,4315 CE,6280 CE,1965,0
+IAU boundaries,Sagittarius,6280,8630,6280 CE,8630 CE,2350,0
+IAU boundaries,Ophiuchus,8630,9935,8630 CE,9935 CE,1305,0
+IAU boundaries,Scorpius,9935,10285,9935 CE,10285 CE,350,0
+IAU boundaries,Libra,10285,12030,10285 CE,12030 CE,1745,0
+IAU boundaries,Virgo,12030,15090,12030 CE,15090 CE,3060,0
+IAU boundaries,Leo,15090,17580,15090 CE,17580 CE,2490,0
+IAU boundaries,Cancer,17580,18985,17580 CE,18985 CE,1405,0
+IAU boundaries,Gemini,18985,20970,18985 CE,20970 CE,1985,0
+IAU boundaries,Orion,20970,21150,20970 CE,21150 CE,180,0
+IAU boundaries,Taurus,21150,23625,21150 CE,23625 CE,2475,0
+IAU boundaries,Aries,23625,25045,23625 CE,25045 CE,1420,0
+IAU boundaries,Pisces,25045,26585,25045 CE,26585 CE,1540,0
+IAU boundaries,Cetus,26585,26985,26585 CE,26985 CE,400,0
+IAU boundaries,Pisces,26985,27705,26985 CE,27705 CE,720,0
+IAU boundaries,Aquarius,27705,29845,27705 CE,29845 CE,2140,0
+IAU boundaries,Capricornus,29845,30005,29845 CE,30005 CE,160,1
+equal 30deg signs (sidereal=tropical 285 CE),Pisces,-50000,-49165,50001 BCE,49166 BCE,835,1
+equal 30deg signs (sidereal=tropical 285 CE),Aquarius,-49165,-46955,49166 BCE,46956 BCE,2210,0
+equal 30deg signs (sidereal=tropical 285 CE),Capricornus,-46955,-44740,46956 BCE,44741 BCE,2215,0
+equal 30deg signs (sidereal=tropical 285 CE),Sagittarius,-44740,-42530,44741 BCE,42531 BCE,2210,0
+equal 30deg signs (sidereal=tropical 285 CE),Scorpius,-42530,-40335,42531 BCE,40336 BCE,2195,0
+equal 30deg signs (sidereal=tropical 285 CE),Libra,-40335,-38165,40336 BCE,38166 BCE,2170,0
+equal 30deg signs (sidereal=tropical 285 CE),Virgo,-38165,-36020,38166 BCE,36021 BCE,2145,0
+equal 30deg signs (sidereal=tropical 285 CE),Leo,-36020,-33905,36021 BCE,33906 BCE,2115,0
+equal 30deg signs (sidereal=tropical 285 CE),Cancer,-33905,-31810,33906 BCE,31811 BCE,2095,0
+equal 30deg signs (sidereal=tropical 285 CE),Gemini,-31810,-29730,31811 BCE,29731 BCE,2080,0
+equal 30deg signs (sidereal=tropical 285 CE),Taurus,-29730,-27660,29731 BCE,27661 BCE,2070,0
+equal 30deg signs (sidereal=tropical 285 CE),Aries,-27660,-25595,27661 BCE,25596 BCE,2065,0
+equal 30deg signs (sidereal=tropical 285 CE),Pisces,-25595,-23530,25596 BCE,23531 BCE,2065,0
+equal 30deg signs (sidereal=tropical 285 CE),Aquarius,-23530,-21450,23531 BCE,21451 BCE,2080,0
+equal 30deg signs (sidereal=tropical 285 CE),Capricornus,-21450,-19345,21451 BCE,19346 BCE,2105,0
+equal 30deg signs (sidereal=tropical 285 CE),Sagittarius,-19345,-17220,19346 BCE,17221 BCE,2125,0
+equal 30deg signs (sidereal=tropical 285 CE),Scorpius,-17220,-15065,17221 BCE,15066 BCE,2155,0
+equal 30deg signs (sidereal=tropical 285 CE),Libra,-15065,-12885,15066 BCE,12886 BCE,2180,0
+equal 30deg signs (sidereal=tropical 285 CE),Virgo,-12885,-10690,12886 BCE,10691 BCE,2195,0
+equal 30deg signs (sidereal=tropical 285 CE),Leo,-10690,-8485,10691 BCE,8486 BCE,2205,0
+equal 30deg signs (sidereal=tropical 285 CE),Cancer,-8485,-6275,8486 BCE,6276 BCE,2210,0
+equal 30deg signs (sidereal=tropical 285 CE),Gemini,-6275,-4075,6276 BCE,4076 BCE,2200,0
+equal 30deg signs (sidereal=tropical 285 CE),Taurus,-4075,-1885,4076 BCE,1886 BCE,2190,0
+equal 30deg signs (sidereal=tropical 285 CE),Aries,-1885,290,1886 BCE,290 CE,2175,0
+equal 30deg signs (sidereal=tropical 285 CE),Pisces,290,2440,290 CE,2440 CE,2150,0
+equal 30deg signs (sidereal=tropical 285 CE),Aquarius,2440,4575,2440 CE,4575 CE,2135,0
+equal 30deg signs (sidereal=tropical 285 CE),Capricornus,4575,6690,4575 CE,6690 CE,2115,0
+equal 30deg signs (sidereal=tropical 285 CE),Sagittarius,6690,8790,6690 CE,8790 CE,2100,0
+equal 30deg signs (sidereal=tropical 285 CE),Scorpius,8790,10885,8790 CE,10885 CE,2095,0
+equal 30deg signs (sidereal=tropical 285 CE),Libra,10885,12975,10885 CE,12975 CE,2090,0
+equal 30deg signs (sidereal=tropical 285 CE),Virgo,12975,15070,12975 CE,15070 CE,2095,0
+equal 30deg signs (sidereal=tropical 285 CE),Leo,15070,17170,15070 CE,17170 CE,2100,0
+equal 30deg signs (sidereal=tropical 285 CE),Cancer,17170,19285,17170 CE,19285 CE,2115,0
+equal 30deg signs (sidereal=tropical 285 CE),Gemini,19285,21415,19285 CE,21415 CE,2130,0
+equal 30deg signs (sidereal=tropical 285 CE),Taurus,21415,23555,21415 CE,23555 CE,2140,0
+equal 30deg signs (sidereal=tropical 285 CE),Aries,23555,25715,23555 CE,25715 CE,2160,0
+equal 30deg signs (sidereal=tropical 285 CE),Pisces,25715,27885,25715 CE,27885 CE,2170,0
+equal 30deg signs (sidereal=tropical 285 CE),Aquarius,27885,30005,27885 CE,30005 CE,2120,1
