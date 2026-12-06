@@ -268,6 +268,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-04T11:07:07Z,1796382427,5.1,mww,10.0,-54.212,144.011,west of Macquarie Island,us6000ufli,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufli
 2026-12-04T12:47:24Z,1796388444,5.3,mww,10.0,-10.521,164.778,"113 km WNW of Lata, Solomon Islands",us6000uflx,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uflx
 2026-12-04T18:30:30Z,1796409030,5.0,mb,10.0,-43.831,41.571,Prince Edward Islands region,us6000ufpy,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufpy
+2026-12-04T21:37:50Z,1796420270,4.5,mb,67.3,-6.564,106.06,"28 km S of Pandeglang, Indonesia",us6000ufsb,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsb
 2026-12-04T22:15:57Z,1796422557,6.4,mww,571.0,-21.833,-179.641,Fiji region,us6000ufsm,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm
 2026-12-05T02:36:30Z,1796438190,4.5,mb,80.5,49.993,155.904,"77 km SSW of Severo-Kuril’sk, Russia",us6000ufui,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufui
 2026-12-05T03:36:38Z,1796441798,4.7,mb,10.0,-8.209,129.087,"232 km E of Lospalos, Timor Leste",us6000ufuw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuw
