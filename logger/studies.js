@@ -27,4 +27,38 @@
     document.querySelector('#ns-table tbody').innerHTML = row('M6+ within 48 h', w48) + row('M6.5+ in days 2–7', w27);
     document.getElementById('ns-note').textContent = `Snapshot of ${new Date(d.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/New_York' })}. The record began as a 60-day backfill and grows each night. With only about 2 months, chance can easily produce these differences; a Fisher p well under 0.05 would be needed before reading anything into them. Hits: a trigger day followed by a quake. False alarms: trigger day, no quake.`;
   }).catch(() => { const n = document.getElementById('ns-note'); if (n) n.textContent = 'Scorecard snapshot could not be loaded.'; });
+
+  // Daily lunar / tide track from the nightly scorecard, with M6+ quakes and USGS volcano alert changes
+  (function () {
+    const tick = { color: '#8d8aa0' }, grid = { color: 'rgba(255,255,255,.06)' };
+    const phaseName = (a) => a < 1.85 || a > 27.7 ? 'New moon' : a < 5.5 ? 'Waxing crescent' : a < 9.2 ? 'First quarter' : a < 12.9 ? 'Waxing gibbous' : a < 16.6 ? 'Full moon' : a < 20.3 ? 'Waning gibbous' : a < 24 ? 'Last quarter' : 'Waning crescent';
+    Promise.all([fetch('data/scorecard.json').then((r) => r.json()), fetch('data/volcano_changes.csv').then((r) => r.text()).catch(() => '')]).then(([d, vc]) => {
+      const days = d.days.filter((x) => x.tide_index != null);
+      if (!days.length || !document.getElementById('mt-track')) return;
+      const t = (s) => new Date(s + 'T12:00:00Z').getTime(), first = days[0].date, last = days[days.length - 1];
+      const spring = days.filter((x) => x.tide_index >= 90), other = days.filter((x) => x.tide_index < 90);
+      const avg = (a) => a.length ? (a.reduce((s, x) => s + (x.m6 || 0), 0) / a.length) : 0;
+      const eru = vc.split('\n').slice(1).map((l) => l.split(',')).filter((c) => c[0] && c[0].slice(0, 10) >= first && c[0].slice(0, 10) <= last.date)
+        .map((c) => ({ x: Date.parse(c[0]), y: 4, name: c[2], dir: c[9] }));
+      document.getElementById('mt-stats').innerHTML = [
+        [phaseName(last.moon_age_d), 'Moon on ' + last.date + ' (UTC)'], [Math.round(last.moon_illum_pct) + '%', 'Illuminated'],
+        [Math.round(last.moon_dist_km / 1000) + ' thousand km', 'Earth-Moon distance'], [last.tide_index.toFixed(0), 'Tidal index (100 = spring tide at mean distance)'],
+        [avg(spring).toFixed(2) + ' vs ' + avg(other).toFixed(2), 'M6+ quakes per day: strong-tide days (index 90+) vs other days']]
+        .map(([b, l]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
+      const pa = (k) => days.filter((x) => x.moon_pa_flag === k).map((x) => ({ x: t(x.date), y: x.tide_index }));
+      new Chart(document.getElementById('mt-track'), { data: { datasets: [
+        { type: 'bar', label: 'M6+ quakes per day (right axis)', yAxisID: 'q', data: days.map((x) => ({ x: t(x.date), y: x.m6 || 0 })), backgroundColor: '#d4af3799', borderColor: '#d4af37', borderWidth: 1 },
+        { type: 'line', label: 'Moon illumination %', data: days.map((x) => ({ x: t(x.date), y: x.moon_illum_pct })), borderColor: '#8d8aa0', backgroundColor: '#8d8aa022', fill: true, pointRadius: 0, borderWidth: 1 },
+        { type: 'line', label: 'Tidal index', data: days.map((x) => ({ x: t(x.date), y: x.tide_index })), borderColor: '#5ad1ff', pointRadius: 0, borderWidth: 2 },
+        { type: 'line', label: 'Perigee day', data: pa('perigee'), showLine: false, pointStyle: 'triangle', pointRadius: 7, backgroundColor: '#ff7a59', borderColor: '#ff7a59' },
+        { type: 'line', label: 'Apogee day', data: pa('apogee'), showLine: false, pointStyle: 'rectRot', pointRadius: 6, backgroundColor: '#8da2ff', borderColor: '#8da2ff' },
+        { type: 'line', label: 'USGS volcano alert-level change', data: eru, showLine: false, pointStyle: 'star', pointRadius: 8, backgroundColor: '#ffffff', borderColor: '#ffffff' }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          scales: { x: { type: 'time', time: { unit: 'week', tooltipFormat: 'MMM d, yyyy' }, ticks: tick, grid },
+            y: { min: 0, max: 130, title: { display: true, text: 'illumination % / tidal index', color: '#8d8aa0' }, ticks: tick, grid },
+            q: { position: 'right', min: 0, suggestedMax: 6, title: { display: true, text: 'M6+ quakes per day', color: '#8d8aa0' }, ticks: { ...tick, precision: 0 }, grid: { display: false } } },
+          plugins: { legend: { labels: { color: '#e6e3d6' } }, tooltip: { callbacks: { label: (it) => it.raw && it.raw.name ? `${it.raw.name}: alert ${it.raw.dir}` : `${it.dataset.label}: ${it.raw && it.raw.y != null ? it.raw.y : ''}` } } } } });
+      document.getElementById('mt-note').textContent = `Each night the home-lab scorecard now also logs the Moon: illumination, age, Earth-Moon distance (perigee and apogee days marked), and a tidal index that combines the Moon and the Sun, scaled so 100 is a spring tide at average distance and about 37 is a neap tide. Over this ${days.length}-day record, M6+ quakes per day were ${avg(spring).toFixed(2)} on strong-tide days (${spring.length} days) and ${avg(other).toFixed(2)} on the others (${other.length} days). That is far too short to say anything; the long-run phase test above is the one to read. White stars mark USGS volcano alert-level changes. Moon values are computed with a low-precision series (about 0.3 degrees) at 12:00 UTC each day.`;
+    }).catch(() => { const n = document.getElementById('mt-note'); if (n) n.textContent = 'Lunar track could not be loaded.'; });
+  })();
 })();

@@ -195,6 +195,10 @@
       <div class="stats" id="mn-now"></div>
       <div class="chart-box" style="margin-top:10px"><canvas id="mn-track"></canvas></div>
       <p class="note">The line is the spring-neap tide cycle through 2025 (top = spring tide, near new or full moon; bottom = neap tide, near the quarters). Gold dots are eruption starts reported to the Global Volcanism Program, placed on the line where each began. This is a separate panel because the live timeline above only covers a few days, too short to show a lunar cycle. Moon position is computed in your browser with a low-precision series (about 0.3° accuracy).</p>
+      <h2 style="margin-top:16px">The Moon day by day, next to the nightly quake log</h2>
+      <div class="stats" id="mt-stats"></div>
+      <div class="chart-box" style="margin-top:10px"><canvas id="mt-track"></canvas></div>
+      <p class="note" id="mt-note"></p>
       <img src="data/moon_quakes_volcanoes.png" alt="Left: relative event rate by lunar phase for M4.5+ quakes, M7+ quakes, shallow thrust quakes and volcanic eruption starts, all near 1.0. Right: fitted modulation amplitudes compared with the chance bound." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
       <p class="note"><b>Result:</b> every effect is within chance except one nominal flag. The M7+ lunar-cycle test gives p = 0.024, but that is one of about 24 tests, so about one such result is expected by luck, and the same M7+ quakes are not more common near spring tides (22% against 27% expected). Shallow thrust quakes show a swing of 6.9% in the lunar cycle (p = 0.39), smaller than the 12% a sample this size could hide, so this test cannot rule out a small effect. The all-quake and volcano swings are 1 to 9% (p = 0.18 to 0.93 across the other tests). <b>Verdict: no detectable lunar or tidal effect in this phase test; a small tidal effect of a few percent, like the published ones, is below what these counts can resolve.</b> Credits: earthquakes, USGS ComCat (public domain); focal mechanisms, Global CMT Project (Dziewonski, Ekström and Nettles); eruptions, Global Volcanism Program, Smithsonian Institution (volcano.si.edu). <a href="data/moon_phase.json">moon_phase.json</a></p>
     </section>
@@ -208,10 +212,73 @@
       <p class="note">Data: NOAA SWPC (real-time solar wind, forecasts), NASA OMNI2 (solar wind history), GFZ Potsdam (Kp), NASA DONKI (CME shock arrivals), USGS ComCat (earthquakes, public domain). <a href="data/scorecard.json">scorecard.json</a></p>
     </section>
 
+    <section class="card span12" id="lull-test">
+      <h2>The lull test: do big quakes follow quiet space weather?</h2>
+      <p class="proof-note"><b>The idea:</b> the largest quakes tend to arrive right after a lull, a stretch of unusually calm space weather. <b>We tested it, and the answer is no.</b> For 2,808 independent M6.5+ earthquakes from 1932 to 2026 (aftershocks removed with the standard Gardner-Knopoff method, USGS catalog), we measured the space weather in the 3 days before each one and in the 4 days before that: the Kp geomagnetic index (GFZ Potsdam, since 1932), solar-wind speed (NASA OMNI2, since 1963) and CME counts (SOHO/LASCO catalog, since 1996). Then we asked how often random dates look as quiet. To keep it fair, the random dates are the real quake calendar slid to a random starting point 20,000 times, so storm clustering and the sunspot cycle are preserved. <b>Testing, not proof.</b></p>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><b>2,808</b><span>M6.5+ mainshocks, 1932 to 2026</span></div>
+        <div class="stat"><b>-1.2%</b><span>Mean Kp in the 3 days before, against random dates (p = 0.42)</span></div>
+        <div class="stat"><b>-1.7%</b><span>Peak Kp in the 3 days before (p = 0.07)</span></div>
+        <div class="stat"><b>0 of 24</b><span>tests that pass the multiple-comparisons bar (p under 0.002)</span></div>
+      </div>
+      <div class="table-wrap" style="max-height:none;margin-top:12px"><table><thead><tr><th>What was measured before each quake</th><th>Quakes</th><th>Before quakes</th><th>Random dates</th><th>z</th><th>p</th></tr></thead><tbody>
+        <tr><td>Mean Kp, 0-3 days before</td><td>2,808</td><td>2.145</td><td>2.172</td><td>-0.87</td><td>0.42</td></tr>
+        <tr><td>Mean Kp, 3-7 days before</td><td>2,808</td><td>2.171</td><td>2.172</td><td>-0.02</td><td>0.99</td></tr>
+        <tr><td>Peak Kp, 0-3 days before</td><td>2,808</td><td>4.19</td><td>4.27</td><td>-1.77</td><td>0.07</td></tr>
+        <tr><td>Peak Kp, 3-7 days before</td><td>2,808</td><td>4.53</td><td>4.54</td><td>-0.23</td><td>0.84</td></tr>
+        <tr><td>Kp relative to that year's normal, 3-7 days before</td><td>2,808</td><td>+0.034</td><td>0.000</td><td>+2.22</td><td>0.027 (busier, not quieter)</td></tr>
+        <tr><td>Quakes preceded by a bottom-10% quiet Kp window, 0-3 days</td><td>2,808</td><td>10.9%</td><td>10.0%</td><td>+1.11</td><td>0.29</td></tr>
+        <tr><td>Mean solar-wind speed, 0-3 days (km/s)</td><td>2,001</td><td>430.6</td><td>434.0</td><td>-1.39</td><td>0.16</td></tr>
+        <tr><td>Mean solar-wind speed, 3-7 days (km/s)</td><td>2,001</td><td>434.9</td><td>433.9</td><td>+0.43</td><td>0.67</td></tr>
+        <tr><td>CMEs, 0-3 days</td><td>1,046</td><td>11.8</td><td>11.7</td><td>+0.17</td><td>0.87</td></tr>
+        <tr><td>CMEs, 3-7 days</td><td>1,046</td><td>15.3</td><td>15.6</td><td>-1.23</td><td>0.22</td></tr>
+        <tr><td>Wide, fast CMEs, 0-3 days</td><td>1,046</td><td>0.60</td><td>0.62</td><td>-0.53</td><td>0.59</td></tr>
+      </tbody></table></div>
+      <img src="data/lull_test.png" alt="Four panels: Kp around M6.5+ quakes with the random-date band, the observed mean Kp against its null distribution, the share of days followed by an M6.5+ quake after quiet, locally quiet and stormy days, and the z-score of every test." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
+      <p class="note"><b>The flip side.</b> Is an M6.5+ more likely in the 7 days after a quiet day (daily Kp in the bottom 10%)? It is followed by one 44.4% of the time, against 42.0% for other days (rate ratio 1.06). A plain Fisher exact test on those counts gives p = 0.009, which looks interesting, but it treats overlapping 7-day windows as independent. With the same shifted-calendar null used above, p = 0.30. Measured against each year's own normal, the numbers are 42.7% against 42.2% (p = 0.65). There is no flip-side signal either.</p>
+      <p class="note"><b>Result:</b> before big quakes the space weather looks like the space weather before random dates, in Kp, solar wind and CME counts alike. The largest swing in the "lull" direction is 1.7% lower peak Kp (p = 0.07), and the only nominal p-value under 0.05 (0.027) points the other way. <b>We ran 24 tests (22 window tests and 2 for the flip side), so we require p under 0.002; nothing comes close.</b> With about 30 declustered M6.5+ per year, any 7-day window already has a 42% chance of containing one, so this test would miss an effect smaller than roughly 10% in the rate. This does not rule out a tiny effect, and it says nothing about mechanism. Credits: GFZ Potsdam (Kp), NASA OMNI2 and the SOHO/LASCO CME catalog (NASA/CUA/NRL, CDAW), USGS ComCat (public domain). CME counts come from the LASCO catalog because NASA DONKI's free access key limits bulk requests too tightly. <a href="data/lull.json">lull.json</a></p>
+    </section>
+
+    <section class="card span12" id="clustering">
+      <h2>Do big quakes cluster in time?</h2>
+      <p class="proof-note"><b>The idea:</b> big earthquakes come in bursts, beyond ordinary aftershocks. <b>Our test: a small excess at the one-to-three-day scale and nothing over months and years.</b> We took the declustered global catalog from 1950 to 2026 (2,360 M6.5+ and 858 M7+ mainshocks, USGS) and compared the gaps between quakes with a random (Poisson) process. If quakes were perfectly random, the spread of gaps would match a coefficient of variation (CV) of 1.00. We also counted close pairs (Ripley-style K), checked burstiness over windows from a week to two years (Allan factor), and ran the same checks on the raw catalog with aftershocks left in. <b>Testing, not proof.</b></p>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><b>1.06</b><span>Gap spread (CV) for M6.5+ mainshocks; 1.00 is random</span></div>
+        <div class="stat"><b>About 60</b><span>extra M6.5+ pairs within one day of each other, beyond about 200 expected</span></div>
+        <div class="stat"><b>1.16</b><span>Same CV with aftershocks left in</span></div>
+        <div class="stat"><b>None</b><span>excess in month-to-two-year windows</span></div>
+      </div>
+      <div class="table-wrap" style="max-height:none;margin-top:12px"><table><thead><tr><th>Catalog, 1950-2026</th><th>Quakes</th><th>Gap spread (CV)</th><th>p vs random</th><th>Pairs within 1 day vs random</th><th>Pairs within 30 days</th></tr></thead><tbody>
+        <tr><td>M6.5+ mainshocks (declustered)</td><td>2,360</td><td>1.06</td><td>0.004</td><td>1.31x (p 0.0002)</td><td>1.08x</td></tr>
+        <tr><td>M7+ mainshocks (declustered)</td><td>858</td><td>1.09</td><td>0.007</td><td>1.34x (p 0.055)</td><td>1.06x</td></tr>
+        <tr><td>M6.5+ raw, aftershocks in</td><td>3,157</td><td>1.16</td><td>0.0002</td><td>2.30x</td><td>1.34x</td></tr>
+      </tbody></table></div>
+      <img src="data/clustering.png" alt="Four panels: declustered M6.5+ mainshocks per year against a Poisson range, Allan factor by window length, excess close pairs by separation, and the gap-spread coefficient of variation against its random range." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
+      <p class="note"><b>Result:</b> the declustered catalog still has a small excess of quakes that follow each other within a day or two (CV 1.06, p = 0.004). The raw catalog is far more clustered, as expected, because aftershocks are in it. At windows of 30 days to two years the declustered catalog looks random: the Allan factor stays between 0.94 and 1.05, apart from a single nominal 1.67 at one year (p = 0.027, which does not survive the roughly 50 tests we ran). A "declustering-aware" random catalog, put through the same filter, gives CV 0.996, so the filter does not create this signal. <b>Our reading:</b> the residual one-to-three-day excess is most likely leftover aftershocks and neighboring triggered events that the Gardner-Knopoff distance windows (about 60 km at M6.5) miss, not evidence of long-range bursts. Nothing here forecasts the next big quake. Credits: USGS ComCat (public domain). <a href="data/clustering.json">clustering.json</a></p>
+    </section>
+
+    <section class="card span12" id="solar-cycle">
+      <h2>The solar cycle: quakes and eruptions by sunspot phase</h2>
+      <p class="proof-note"><b>The idea:</b> big quakes and eruptions follow the 11-year sunspot cycle. <b>We tested it, and found nothing.</b> We split 1900 to 2026 (twelve sunspot cycles, SILSO monthly sunspot number) into solar minimum, rising, maximum and declining phases and counted M7+ earthquakes (1,401 declustered, USGS) and VEI 3+ volcanic eruption starts (373, Smithsonian Global Volcanism Program) in each. <b>Testing, not proof.</b></p>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><b>10.8 to 11.7</b><span>M7+ quakes per year, in every phase of the cycle</span></div>
+        <div class="stat"><b>2.6 to 3.2</b><span>VEI 3+ eruption starts per year across phases</span></div>
+        <div class="stat"><b>+0.04 / -0.01</b><span>Correlation of yearly M7+ quakes / eruptions with sunspot number</span></div>
+        <div class="stat"><b>Declining</b><span>Solar Cycle 25: peak about 161 in Oct 2024, now about 85 and falling</span></div>
+      </div>
+      <div class="table-wrap" style="max-height:none;margin-top:12px"><table><thead><tr><th>Events per year</th><th>Solar minimum</th><th>Rising</th><th>Solar maximum</th><th>Declining</th><th>Chance of this much spread</th></tr></thead><tbody>
+        <tr><td>M7+ quakes (declustered)</td><td>11.1</td><td>11.1</td><td>11.7</td><td>10.8</td><td>p = 0.87</td></tr>
+        <tr><td>M7+ quakes (raw, aftershocks in)</td><td>12.9</td><td>12.8</td><td>13.5</td><td>12.4</td><td>p = 0.88</td></tr>
+        <tr><td>VEI 3+ eruption starts</td><td>2.58</td><td>2.86</td><td>3.21</td><td>3.05</td><td>p = 0.79</td></tr>
+      </tbody></table></div>
+      <img src="data/solar_cycle.png" alt="Top: smoothed sunspot number 1900 to 2026 shaded by cycle phase with M7+ quakes marked. Bottom: M7+ quake and eruption rates by phase, and correlation against a shifted-date null." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
+      <p class="note"><b>Result:</b> the quake rate is flat across the cycle (the swing between the quietest and busiest phase is 5%, p = 0.68). Eruption starts run 24% higher at solar maximum than at solar minimum, but that is within chance (p = 0.18) and the eruption record also gets more complete over time. Year-by-year correlations with sunspot number are near zero: M7+ quakes rho = +0.04 (p = 0.80), eruptions rho = -0.01 (p = 0.95), or -0.12 (p = 0.26) with the slow record-keeping trend removed; a second null built from randomized sunspot series agrees. We ran 9 tests, so a result would need p under 0.006. Phases are defined by the smoothed sunspot number, with minimum and maximum meaning one year either side of the turning point. <b>On the current cycle:</b> Solar Cycle 25 began in December 2019 and peaked in October 2024, so it is in its declining phase now, not at its peak. Twelve cycles cannot rule out an effect of a few percent. Credits: SILSO / Royal Observatory of Belgium (sunspots), USGS ComCat (public domain), Global Volcanism Program, Smithsonian Institution (volcano.si.edu). <a href="data/solar_cycle.json">solar_cycle.json</a></p>
+    </section>
+
     <section class="card span12" id="method">
       <h2>Method</h2>
       <p class="note">Spike rule, match window and chance calculation are fixed in advance. <a href="methods.html">See full method →</a></p>
-      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a></p>
+      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a> · <a href="data/scorecard.json">scorecard.json</a> · <a href="data/lull.json">lull.json</a> · <a href="data/clustering.json">clustering.json</a> · <a href="data/solar_cycle.json">solar_cycle.json</a></p>
       <p class="note" id="gen"></p>
     </section>
   </main>

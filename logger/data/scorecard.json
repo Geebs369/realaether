@@ -1,32 +1,33 @@
 {
- "updated": "2026-12-04T22:15:45.099843+00:00",
+ "updated": "2026-12-05T23:42:53.500987+00:00",
  "span": [
   "2026-10-05",
-  "2026-12-03"
+  "2026-12-04"
  ],
+ "lunar_note": "Moon columns evaluated at 12:00 UT: illumination %, age (days), distance (km), perigee/apogee day flag, declination (deg), tide_index = 100*|Moon + 0.46*Sun tidal vector|/1.46 (m/r^3 with spring-neap alignment).",
  "trigger_def": "vmax>=500 km/s or Kp>=5 or DONKI IPS (CME shock) at Earth",
  "scores": {
   "48h": {
-   "hits": 14,
+   "hits": 15,
    "false_alarms": 7,
    "misses": 26,
    "correct_negatives": 12,
-   "days": 59,
-   "base_rate": 0.6779661016949152,
-   "hit_rate_trigger": 0.6666666666666666,
+   "days": 60,
+   "base_rate": 0.6833333333333333,
+   "hit_rate_trigger": 0.6818181818181818,
    "rate_nontrigger": 0.6842105263157895,
-   "fisher_p": 0.6687179123163904
+   "fisher_p": 0.6236553805683607
   },
   "2-7d_M6.5+": {
    "hits": 16,
    "false_alarms": 5,
-   "misses": 21,
+   "misses": 22,
    "correct_negatives": 11,
-   "days": 53,
-   "base_rate": 0.6981132075471698,
+   "days": 54,
+   "base_rate": 0.7037037037037037,
    "hit_rate_trigger": 0.7619047619047619,
-   "rate_nontrigger": 0.65625,
-   "fisher_p": 0.30653478688093605
+   "rate_nontrigger": 0.6666666666666666,
+   "fisher_p": 0.3327373406917849
   }
  },
  "days": [
@@ -37,6 +38,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 28.6,
+   "moon_age_d": 24.23,
+   "moon_dist_km": 372813,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 20.19,
+   "tide_index": 60.3,
    "trigger": 1
   },
   {
@@ -46,6 +53,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 19.1,
+   "moon_age_d": 25.28,
+   "moon_dist_km": 374751,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 14.96,
+   "tide_index": 73.3,
    "trigger": 1
   },
   {
@@ -55,6 +68,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 11.2,
+   "moon_age_d": 26.33,
+   "moon_dist_km": 377135,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 9.05,
+   "tide_index": 84.8,
    "trigger": 0
   },
   {
@@ -64,6 +83,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 5.3,
+   "moon_age_d": 27.35,
+   "moon_dist_km": 379986,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 2.81,
+   "tide_index": 93.4,
    "trigger": 0
   },
   {
@@ -74,6 +99,12 @@
    "m7": 1,
    "cme": 1,
    "m65": 2,
+   "moon_illum_pct": 1.5,
+   "moon_age_d": 28.37,
+   "moon_dist_km": 383283,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -3.45,
+   "tide_index": 98.1,
    "trigger": 1
   },
   {
@@ -84,6 +115,12 @@
    "m7": 0,
    "cme": 1,
    "m65": 0,
+   "moon_illum_pct": 0.0,
+   "moon_age_d": 29.37,
+   "moon_dist_km": 386941,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -9.45,
+   "tide_index": 98.7,
    "trigger": 1
   },
   {
@@ -93,6 +130,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 0.8,
+   "moon_age_d": 0.82,
+   "moon_dist_km": 390799,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -14.94,
+   "tide_index": 95.6,
    "trigger": 1
   },
   {
@@ -102,6 +145,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 3.5,
+   "moon_age_d": 1.78,
+   "moon_dist_km": 394634,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -19.69,
+   "tide_index": 89.0,
    "trigger": 1
   },
   {
@@ -112,6 +161,12 @@
    "m7": 0,
    "cme": 1,
    "m65": 2,
+   "moon_illum_pct": 8.2,
+   "moon_age_d": 2.72,
+   "moon_dist_km": 398183,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -23.5,
+   "tide_index": 79.8,
    "trigger": 1
   },
   {
@@ -122,6 +177,12 @@
    "m7": 0,
    "cme": 1,
    "m65": 0,
+   "moon_illum_pct": 14.3,
+   "moon_age_d": 3.65,
+   "moon_dist_km": 401170,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -26.18,
+   "tide_index": 68.6,
    "trigger": 1
   },
   {
@@ -131,6 +192,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 21.7,
+   "moon_age_d": 4.56,
+   "moon_dist_km": 403340,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -27.62,
+   "tide_index": 56.3,
    "trigger": 1
   },
   {
@@ -140,6 +207,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 1,
+   "moon_illum_pct": 30.1,
+   "moon_age_d": 5.46,
+   "moon_dist_km": 404479,
+   "moon_pa_flag": "apogee",
+   "moon_dec_deg": -27.76,
+   "tide_index": 43.8,
    "trigger": 0
   },
   {
@@ -149,6 +222,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 39.0,
+   "moon_age_d": 6.34,
+   "moon_dist_km": 404433,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -26.62,
+   "tide_index": 33.0,
    "trigger": 0
   },
   {
@@ -158,6 +237,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 48.4,
+   "moon_age_d": 7.23,
+   "moon_dist_km": 403125,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -24.29,
+   "tide_index": 27.7,
    "trigger": 1
   },
   {
@@ -167,6 +252,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 57.9,
+   "moon_age_d": 8.13,
+   "moon_dist_km": 400566,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -20.9,
+   "tide_index": 31.8,
    "trigger": 0
   },
   {
@@ -177,6 +268,12 @@
    "m7": 0,
    "cme": 1,
    "m65": 0,
+   "moon_illum_pct": 67.2,
+   "moon_age_d": 9.04,
+   "moon_dist_km": 396865,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -16.57,
+   "tide_index": 43.2,
    "trigger": 1
   },
   {
@@ -186,6 +283,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 76.2,
+   "moon_age_d": 9.97,
+   "moon_dist_km": 392232,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -11.48,
+   "tide_index": 57.5,
    "trigger": 1
   },
   {
@@ -195,6 +298,12 @@
    "m6": 1,
    "m7": 1,
    "m65": 1,
+   "moon_illum_pct": 84.3,
+   "moon_age_d": 10.93,
+   "moon_dist_km": 386976,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -5.77,
+   "tide_index": 72.6,
    "trigger": 0
   },
   {
@@ -204,6 +313,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 91.2,
+   "moon_age_d": 11.93,
+   "moon_dist_km": 381486,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 0.34,
+   "tide_index": 86.8,
    "trigger": 0
   },
   {
@@ -213,6 +328,12 @@
    "m6": 2,
    "m7": 0,
    "m65": 1,
+   "moon_illum_pct": 96.3,
+   "moon_age_d": 12.96,
+   "moon_dist_km": 376196,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 6.61,
+   "tide_index": 98.6,
    "trigger": 0
   },
   {
@@ -223,6 +344,12 @@
    "m7": 0,
    "cme": 1,
    "m65": 1,
+   "moon_illum_pct": 99.4,
+   "moon_age_d": 14.02,
+   "moon_dist_km": 371534,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 12.74,
+   "tide_index": 106.8,
    "trigger": 1
   },
   {
@@ -232,6 +359,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 99.9,
+   "moon_age_d": 15.11,
+   "moon_dist_km": 367868,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 18.36,
+   "tide_index": 110.0,
    "trigger": 0
   },
   {
@@ -241,6 +374,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 97.6,
+   "moon_age_d": 16.22,
+   "moon_dist_km": 365456,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 23.02,
+   "tide_index": 107.5,
    "trigger": 0
   },
   {
@@ -250,6 +389,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 92.7,
+   "moon_age_d": 17.34,
+   "moon_dist_km": 364410,
+   "moon_pa_flag": "perigee",
+   "moon_dec_deg": 26.28,
+   "tide_index": 99.3,
    "trigger": 0
   },
   {
@@ -259,6 +404,12 @@
    "m6": 2,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 85.3,
+   "moon_age_d": 18.46,
+   "moon_dist_km": 364693,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 27.78,
+   "tide_index": 86.3,
    "trigger": 0
   },
   {
@@ -268,6 +419,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 76.0,
+   "moon_age_d": 19.58,
+   "moon_dist_km": 366138,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 27.32,
+   "tide_index": 70.5,
    "trigger": 0
   },
   {
@@ -277,6 +434,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 65.3,
+   "moon_age_d": 20.68,
+   "moon_dist_km": 368490,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 25.01,
+   "tide_index": 54.9,
    "trigger": 1
   },
   {
@@ -286,6 +449,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 54.1,
+   "moon_age_d": 21.77,
+   "moon_dist_km": 371467,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 21.14,
+   "tide_index": 44.4,
    "trigger": 1
   },
   {
@@ -295,6 +464,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 42.8,
+   "moon_age_d": 22.83,
+   "moon_dist_km": 374804,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 16.12,
+   "tide_index": 43.9,
    "trigger": 0
   },
   {
@@ -304,6 +479,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 32.1,
+   "moon_age_d": 23.86,
+   "moon_dist_km": 378300,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 10.38,
+   "tide_index": 52.4,
    "trigger": 0
   },
   {
@@ -313,6 +494,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 22.5,
+   "moon_age_d": 24.88,
+   "moon_dist_km": 381822,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 4.27,
+   "tide_index": 64.3,
    "trigger": 0
   },
   {
@@ -323,6 +510,12 @@
    "m7": 0,
    "kpmax": 2.667,
    "m65": 0,
+   "moon_illum_pct": 14.4,
+   "moon_age_d": 25.88,
+   "moon_dist_km": 385307,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -1.89,
+   "tide_index": 75.8,
    "trigger": 0
   },
   {
@@ -333,6 +526,12 @@
    "m7": 0,
    "kpmax": 3.0,
    "m65": 0,
+   "moon_illum_pct": 7.9,
+   "moon_age_d": 26.86,
+   "moon_dist_km": 388729,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -7.86,
+   "tide_index": 85.1,
    "trigger": 0
   },
   {
@@ -343,6 +542,12 @@
    "m7": 0,
    "kpmax": 5.0,
    "m65": 0,
+   "moon_illum_pct": 3.3,
+   "moon_age_d": 27.83,
+   "moon_dist_km": 392070,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -13.4,
+   "tide_index": 91.3,
    "trigger": 1
   },
   {
@@ -353,6 +558,12 @@
    "m7": 0,
    "kpmax": 4.667,
    "m65": 0,
+   "moon_illum_pct": 0.6,
+   "moon_age_d": 28.78,
+   "moon_dist_km": 395291,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -18.29,
+   "tide_index": 94.3,
    "trigger": 1
   },
   {
@@ -363,6 +574,12 @@
    "m7": 0,
    "kpmax": 3.333,
    "m65": 0,
+   "moon_illum_pct": 0.0,
+   "moon_age_d": 0.19,
+   "moon_dist_km": 398315,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -22.33,
+   "tide_index": 93.9,
    "trigger": 1
   },
   {
@@ -373,6 +590,12 @@
    "m7": 0,
    "kpmax": 3.0,
    "m65": 0,
+   "moon_illum_pct": 1.4,
+   "moon_age_d": 1.12,
+   "moon_dist_km": 401023,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -25.33,
+   "tide_index": 90.4,
    "trigger": 1
   },
   {
@@ -383,6 +606,12 @@
    "m7": 0,
    "kpmax": 2.667,
    "m65": 0,
+   "moon_illum_pct": 4.6,
+   "moon_age_d": 2.03,
+   "moon_dist_km": 403257,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -27.12,
+   "tide_index": 84.1,
    "trigger": 1
   },
   {
@@ -393,16 +622,28 @@
    "m7": 0,
    "kpmax": 2.0,
    "m65": 0,
+   "moon_illum_pct": 9.4,
+   "moon_age_d": 2.93,
+   "moon_dist_km": 404838,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -27.63,
+   "tide_index": 75.5,
    "trigger": 1
   },
   {
    "date": "2026-11-13",
    "vmax": 434.0,
-   "m45": 24,
+   "m45": 25,
    "m6": 0,
    "m7": 0,
    "kpmax": 1.0,
    "m65": 0,
+   "moon_illum_pct": 15.7,
+   "moon_age_d": 3.83,
+   "moon_dist_km": 405584,
+   "moon_pa_flag": "apogee",
+   "moon_dec_deg": -26.85,
+   "tide_index": 65.1,
    "trigger": 0
   },
   {
@@ -413,6 +654,12 @@
    "m7": 0,
    "kpmax": 1.667,
    "m65": 0,
+   "moon_illum_pct": 23.1,
+   "moon_age_d": 4.71,
+   "moon_dist_km": 405329,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -24.87,
+   "tide_index": 53.6,
    "trigger": 0
   },
   {
@@ -423,16 +670,28 @@
    "m7": 0,
    "kpmax": 1.333,
    "m65": 0,
+   "moon_illum_pct": 31.4,
+   "moon_age_d": 5.6,
+   "moon_dist_km": 403945,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -21.8,
+   "tide_index": 41.9,
    "trigger": 0
   },
   {
    "date": "2026-11-16",
    "vmax": 342.0,
-   "m45": 15,
+   "m45": 16,
    "m6": 1,
    "m7": 0,
    "kpmax": 1.0,
    "m65": 1,
+   "moon_illum_pct": 40.5,
+   "moon_age_d": 6.49,
+   "moon_dist_km": 401363,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -17.81,
+   "tide_index": 32.3,
    "trigger": 0
   },
   {
@@ -443,6 +702,12 @@
    "m7": 0,
    "kpmax": 2.667,
    "m65": 0,
+   "moon_illum_pct": 50.1,
+   "moon_age_d": 7.39,
+   "moon_dist_km": 397597,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -13.06,
+   "tide_index": 29.3,
    "trigger": 0
   },
   {
@@ -453,6 +718,12 @@
    "m7": 0,
    "kpmax": 3.0,
    "m65": 0,
+   "moon_illum_pct": 59.9,
+   "moon_age_d": 8.32,
+   "moon_dist_km": 392765,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -7.68,
+   "tide_index": 36.4,
    "trigger": 0
   },
   {
@@ -463,6 +734,12 @@
    "m7": 0,
    "kpmax": 4.667,
    "m65": 0,
+   "moon_illum_pct": 69.6,
+   "moon_age_d": 9.27,
+   "moon_dist_km": 387103,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -1.85,
+   "tide_index": 50.3,
    "trigger": 0
   },
   {
@@ -473,6 +750,12 @@
    "m7": 0,
    "kpmax": 1.667,
    "m65": 0,
+   "moon_illum_pct": 78.8,
+   "moon_age_d": 10.27,
+   "moon_dist_km": 380968,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 4.23,
+   "tide_index": 66.9,
    "trigger": 0
   },
   {
@@ -483,6 +766,12 @@
    "m7": 0,
    "kpmax": 2.667,
    "m65": 2,
+   "moon_illum_pct": 87.0,
+   "moon_age_d": 11.3,
+   "moon_dist_km": 374810,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 10.33,
+   "tide_index": 83.6,
    "trigger": 0
   },
   {
@@ -493,6 +782,12 @@
    "m7": 0,
    "kpmax": 2.333,
    "m65": 0,
+   "moon_illum_pct": 93.7,
+   "moon_age_d": 12.37,
+   "moon_dist_km": 369135,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 16.12,
+   "tide_index": 98.5,
    "trigger": 0
   },
   {
@@ -503,6 +798,12 @@
    "m7": 0,
    "kpmax": 1.667,
    "m65": 1,
+   "moon_illum_pct": 98.1,
+   "moon_age_d": 13.48,
+   "moon_dist_km": 364437,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 21.18,
+   "tide_index": 109.6,
    "trigger": 0
   },
   {
@@ -512,6 +813,12 @@
    "m7": 0,
    "kpmax": 1.333,
    "m65": 0,
+   "moon_illum_pct": 100.0,
+   "moon_age_d": 14.61,
+   "moon_dist_km": 361136,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 25.05,
+   "tide_index": 115.3,
    "trigger": 0
   },
   {
@@ -521,6 +828,12 @@
    "m7": 0,
    "kpmax": 2.667,
    "m65": 0,
+   "moon_illum_pct": 98.9,
+   "moon_age_d": 15.76,
+   "moon_dist_km": 359508,
+   "moon_pa_flag": "perigee",
+   "moon_dec_deg": 27.27,
+   "tide_index": 114.4,
    "trigger": 0
   },
   {
@@ -530,6 +843,12 @@
    "m7": 0,
    "kpmax": 2.333,
    "m65": 0,
+   "moon_illum_pct": 94.9,
+   "moon_age_d": 16.91,
+   "moon_dist_km": 359649,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 27.52,
+   "tide_index": 106.9,
    "trigger": 0
   },
   {
@@ -539,6 +858,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 88.2,
+   "moon_age_d": 18.05,
+   "moon_dist_km": 361462,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 25.77,
+   "tide_index": 93.7,
    "trigger": 0
   },
   {
@@ -548,6 +873,12 @@
    "m6": 1,
    "m7": 0,
    "m65": 1,
+   "moon_illum_pct": 79.5,
+   "moon_age_d": 19.18,
+   "moon_dist_km": 364686,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 22.25,
+   "tide_index": 76.9,
    "trigger": 0
   },
   {
@@ -557,16 +888,28 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 69.3,
+   "moon_age_d": 20.28,
+   "moon_dist_km": 368943,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 17.4,
+   "tide_index": 59.3,
    "trigger": 0
   },
   {
    "date": "2026-11-30",
    "kpmax": 2.0,
    "fc27_kp": 3.0,
-   "m45": 36,
+   "m45": 37,
    "m6": 3,
    "m7": 1,
    "m65": 2,
+   "moon_illum_pct": 58.4,
+   "moon_age_d": 21.35,
+   "moon_dist_km": 373811,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 11.7,
+   "tide_index": 44.8,
    "trigger": 0
   },
   {
@@ -577,6 +920,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 47.4,
+   "moon_age_d": 22.39,
+   "moon_dist_km": 378888,
+   "moon_pa_flag": "",
+   "moon_dec_deg": 5.57,
+   "tide_index": 39.0,
    "trigger": 0
   },
   {
@@ -587,6 +936,12 @@
    "m6": 0,
    "m7": 0,
    "m65": 0,
+   "moon_illum_pct": 36.8,
+   "moon_age_d": 23.4,
+   "moon_dist_km": 383844,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -0.65,
+   "tide_index": 43.8,
    "trigger": 0
   },
   {
@@ -599,6 +954,30 @@
    "cme": 1,
    "vmax": 405.1,
    "m65": 0,
+   "moon_illum_pct": 27.1,
+   "moon_age_d": 24.38,
+   "moon_dist_km": 388448,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -6.67,
+   "tide_index": 54.3,
+   "trigger": 1
+  },
+  {
+   "date": "2026-12-04",
+   "kpmax": 3.333,
+   "fc3_kpmax": 4.67,
+   "fc27_kp": 5.0,
+   "m45": 7,
+   "m6": 1,
+   "m7": 0,
+   "vmax": 606.1,
+   "m65": 0,
+   "moon_illum_pct": 18.6,
+   "moon_age_d": 25.34,
+   "moon_dist_km": 392570,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -12.27,
+   "tide_index": 65.8,
    "trigger": 1
   }
  ]
