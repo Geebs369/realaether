@@ -287,3 +287,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-05T20:28:38Z,1796502518,4.6,mb,74.4,29.313,129.992,"103 km NNE of Tatsugō, Japan",us6000ufzl,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzl
 2026-12-05T21:55:39Z,1796507739,4.7,mb,10.0,-8.013,-75.459,"88 km NW of Campo Verde, Peru",us6000ug04,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug04
 2026-12-05T22:23:46Z,1796509426,4.5,mb,123.1,-0.018,123.754,"92 km SW of Modisi, Indonesia",us6000ug08,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug08
+2026-12-06T06:03:19Z,1796536999,5.6,mww,588.7,-6.126,113.084,"108 km NNE of Bangkalan, Indonesia",us6000ug1q,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q
