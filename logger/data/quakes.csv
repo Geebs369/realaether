@@ -259,6 +259,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-03T14:46:23Z,1796309183,4.6,mb,10.0,45.715,-27.308,northern Mid-Atlantic Ridge,us6000uflv,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uflv
 2026-12-03T16:03:11Z,1796313791,4.9,mb,10.0,-17.207,-171.065,Tonga region,us6000ufbh,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufbh
 2026-12-03T17:42:52Z,1796319772,5.0,mww,10.0,7.421,-80.502,"7 km WNW of Tonosí, Panama",us6000ufdw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufdw
+2026-12-03T18:07:37Z,1796321257,4.8,mb,10.0,-41.782,88.375,southeast Indian Ridge,us6000ug3g,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3g
 2026-12-03T19:25:14Z,1796325914,4.7,mb,95.7,-8.43,159.0,"72 km WSW of Buala, Solomon Islands",us6000ufem,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufem
 2026-12-03T21:37:55Z,1796333875,4.9,mb,10.0,51.691,176.754,"275 km ESE of Attu Station, Alaska",us6000ufg9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufg9
 2026-12-04T02:44:21Z,1796352261,4.8,mb,10.0,-15.405,-172.824,"120 km ENE of Hihifo, Tonga",us6000ufj9,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufj9
@@ -291,3 +292,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-06T07:15:49Z,1796541349,4.5,mb,13.9,-7.556,126.417,"101 km N of Baukau, Timor Leste",us6000ug2p,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug2p
 2026-12-06T09:12:24Z,1796548344,4.6,mb,10.0,-9.861,154.841,"293 km SW of Gizo, Solomon Islands",us6000ug36,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug36
 2026-12-06T10:00:06Z,1796551206,4.8,mb,587.5,-21.799,-179.808,Fiji region,us6000ug3a,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3a
+2026-12-06T11:40:27Z,1796557227,4.8,mb,10.0,-9.711,154.475,D'Entrecasteaux Islands region,us6000ug3f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3f
+2026-12-06T12:21:33Z,1796559693,5.6,mww,10.0,-9.892,154.18,D'Entrecasteaux Islands region,us6000ug3j,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j
