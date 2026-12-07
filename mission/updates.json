@@ -8,6 +8,12 @@
       "text": "A new page tests the idea that catastrophes follow a schedule: zodiac ages, mass-extinction and crater clocks, and ancient warnings, plus two follow-ups on Mars and the Moon. Run date 6 December 2026. None of the clock tests passed. Events do not pile up in the Age of Leo (6 vs 7.0 expected, p = 0.67) or Taurus (10 vs 7.3, p = 0.29). A claimed 26 or 62 million-year extinction rhythm is not in the record (best peak 129.5 Myr, global p = 0.17). A first-look crater cycle at p ≈ 0.04 did not survive better-data checks (0 of 48 configurations reach p < 0.05). Ancient warnings matched real events 6 of 6 times, against 4.5 expected for random dates (p = 0.15), which is suggestive, not evidence. Big extinctions are followed by bursts of new life, but ordinary ecology explains that. A 1 km body hits Mars about once per 700,000 years; 10 km about once per 125 Myr. Whether a giant impact shut down Mars's magnetic field stays open. The Moon rings like a bell because of scattering in a dry, shattered crust, and its moment of inertia (0.3927) rules out a hollow Moon."
     },
     {
+      "date": "2026-12-06",
+      "tag": "site",
+      "title": "Site tidy-up",
+      "text": "We walked the public pages and fixed a few housekeeping items. The Guestbook is now in the sitemap. Footers on the inner pages now include the later additions (the Precession Clock, the Catastrophe Engine, Mission & Updates, and the Guestbook) so every page can reach the others. A broken Precession Clock link that pointed at a scripts folder that is not on the site now directs readers to the published data file instead. Sky Companion got the same social-preview tags as the other pages. On this Mission page, the project cards were brought up to date: the quake log no longer reads as a short early record, the Impact card covers the published studies as well as the tracker, and the Catastrophe Engine is listed."
+    },
+    {
       "date": "2026-12-05",
       "tag": "log",
       "title": "Lull, clustering and sunspot-cycle tests",
