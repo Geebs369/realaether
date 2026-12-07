@@ -2,6 +2,60 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: crrd, tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-12-06",
+      "tag": "project",
+      "title": "The Catastrophe Engine published",
+      "text": "A new page tests the idea that catastrophes follow a schedule: zodiac ages, mass-extinction and crater clocks, and ancient warnings, plus two follow-ups on Mars and the Moon. Run date 6 December 2026. None of the clock tests passed. Events do not pile up in the Age of Leo (6 vs 7.0 expected, p = 0.67) or Taurus (10 vs 7.3, p = 0.29). A claimed 26 or 62 million-year extinction rhythm is not in the record (best peak 129.5 Myr, global p = 0.17). A first-look crater cycle at p ≈ 0.04 did not survive better-data checks (0 of 48 configurations reach p < 0.05). Ancient warnings matched real events 6 of 6 times, against 4.5 expected for random dates (p = 0.15), which is suggestive, not evidence. Big extinctions are followed by bursts of new life, but ordinary ecology explains that. A 1 km body hits Mars about once per 700,000 years; 10 km about once per 125 Myr. Whether a giant impact shut down Mars's magnetic field stays open. The Moon rings like a bell because of scattering in a dry, shattered crust, and its moment of inertia (0.3927) rules out a hollow Moon."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "log",
+      "title": "Lull, clustering and sunspot-cycle tests",
+      "text": "Three new tests are on the quake log. Do big quakes follow quiet space weather? No. For 2,808 declustered M6.5+ mainshocks from 1932 to 2026, we compared Kp, solar wind and CME counts in the days before each quake with random dates that keep the storm and sunspot cycles intact. Mean Kp in the 3 days before was 1.2% lower than chance (p = 0.42); 0 of 24 tests pass the multiple-comparisons bar (p under 0.002). Do big quakes come in bursts beyond ordinary aftershocks? A small excess remains at the one-to-three-day scale (2,360 declustered M6.5+ mainshocks from 1950 to 2026, gap spread CV 1.06, p = 0.004; about 60 extra pairs within one day), which we read as leftover aftershocks the distance windows miss, not long-range bursts. Month-to-year windows look random. Does the 11-year sunspot cycle steer large quakes or eruptions? No. Across twelve cycles, M7+ quakes run 10.8 to 11.7 per year in every phase (p = 0.87), and VEI 3+ eruption starts 2.6 to 3.2 (p = 0.79). Year-by-year correlations with sunspot number are near zero."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "crrd",
+      "title": "No hidden sky grid, and the detector's randomness looks real",
+      "text": "Two tests, run 5 December 2026, looked for fingerprints that a computed world might leave. Pierre Auger Observatory public data (3,122 events at 8 EeV and above, plus three higher cuts) was searched for a cube-shaped lattice in arrival directions, after allowing for the known dipole and detector coverage. No grid was seen (p = 0.35 to 0.95). The test can rule out a strong cube pattern of about 20% or more at the lower energies, but the 10% public sample is too small to exclude a weak one. On the detector itself, cosmic-ray timing and clock-jitter streams pass standard randomness tests. Hit-pixel parity fails in the raw stream because of the sensor's layout, which is a hardware quirk, not a sky pattern. Debiased camera noise from 19 November to 5 December (3.94 trillion bits) is ordinary physical randomness: the share of ones is 0.4999981, and a spread-out sample follows the bell curve. The detector's whitened random pool passes its tests, but it is scrambled with a hash, so that check says nothing about the source."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "project",
+      "title": "Lake Agassiz meltwater test published (Impact Hypothesis, Part 6)",
+      "text": "A new section on the Impact page checks meltwater from Lake Agassiz against the Greenland ice-core record and published flood sizes. Meltwater still comes out ahead as the main cause of the Younger Dryas, but with less confidence than in Part 3: about 75%, down from about 85%, with a cosmic impact at about 10% and several causes or an ocean tipping point at about 15%. The published drainage dates land near both the Younger Dryas onset and the 8.2-thousand-year cold snap far more often than chance, but dating errors of 150 to 300 years are too wide to prove one caused the other, and the Younger Dryas pulse (about 10,000 to 17,000 km³) looks small beside the later 8.2 drainage (about 150,000 to 160,000 km³), which produced a shorter, milder cold spell. We put the 8.2 cooling as set off by the Agassiz–Ojibway outburst at about 90%. This is our reading of published studies plus one timing simulation, not a new measurement."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "project",
+      "title": "Carolina Bays and Taurid swarm years tested (Impact Hypothesis, Part 7)",
+      "text": "Two popular impact ideas, each put to a number test. Do the long axes of the Carolina Bays point back to a Great Lakes focus such as Saginaw Bay, Michigan? In 28,674 published bay outlines, a single parallel direction fit better than any meeting point, and Saginaw Bay was barely better than random (typical misfit 42°, against 45° for random directions). We call it inconclusive: many of the outlines inherit the square detection boxes they were drawn from, so the orientations are not reliable enough to settle the question. A fair test needs bearings measured from the bays themselves. Do Taurid \"swarm years\" bring more large fireballs? We marked 7 of the 31 years from 1995 to 2025 from the 7:2 Jupiter-resonance calendar and used NASA/JPL CNEOS fireballs. Swarm years had 11.7% of each year's fireballs in the Taurid season (15 October to 30 November), against 12.5% in other years (p = 0.78). No excess. This tests only the larger bodies; the swarm of small meteors is real."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "log",
+      "title": "Day-side, 27-day and small-quake dose-response tests",
+      "text": "Two further 20-year tests on the quake log. Do quakes favor the day side, or follow the Sun's 27-day rotation? No. Of 45,562 declustered M4.5+ mainshocks from 2006 to 2025, the day-side share was 0.495 in both solar-wind spike hours and quiet hours (p = 0.98). A 27-day rhythm in the M4.5+ catalog is nominally p = 0.037 but is not significant once you count how many periods we could have picked, and it fades for bigger quakes. Do weaker solar inputs go with smaller quakes? Not in this test. Declustered rates in California (M2.8+) and Japan (M4.6+), binned by solar-wind speed, show no significant slope and no pattern that steps with magnitude (smallest p = 0.096). No dose-response seen."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "log",
+      "title": "Moon phase and spring-neap tests, and a nightly scorecard",
+      "text": "Do quakes or eruptions favor a lunar phase or the fortnightly spring-neap tide cycle? Not in our data. We checked declustered global quakes from 2006 to 2025 (M4.5+, M6+ and M7+), Global CMT shallow thrust, normal and strike-slip quakes of Mw 5.5+, and 702 volcanic eruption starts, with the Schuster test on the 29.5-day lunar cycle and the 14.8-day spring-neap cycle. Every effect is within chance except one nominal flag: the M7+ lunar-cycle test gives p = 0.024, one of about 24 tests, so about one such result is expected by luck, and the same M7+ quakes are not more common near spring tides (22% against 27% expected). Verdict: no detectable lunar or tidal effect in this phase test; a small tidal effect of a few percent is below what these counts can resolve. The log also now shows a nightly space-weather scorecard: a static snapshot, not a forecast, of how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after days with solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival, compared with other days."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "crrd",
+      "title": "First look: detector hit rates vs the Oulu neutron monitor",
+      "text": "We compared our hourly rate of track-like hits with the Oulu neutron monitor, using about 16 days of data (19 November to 4 December 2026, 377 hours), after removing sensor temperature, time of day, and a self-mask change on 22 November. The leftover hit rate and the Oulu rate move together a little (r = 0.225), but we do not trust it yet: Oulu changes by only about 2% over this stretch, while about 50 hits an hour gives us roughly 14% random scatter, so a real link that small could not produce a correlation this big. The likelier cause is a slow shared drift, such as air pressure, which we have not corrected for. Sixteen days is only enough to see a very strong link. Early, not proven. We plan to repeat the test around mid-January 2027 with local air pressure included and several more weeks of data."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "site",
+      "title": "Guestbook and a Deep Dives strip",
+      "text": "A Guestbook page is live: visitors can leave a short note (posting needs a free GitHub sign-in; reading does not). A Deep Dives strip near the top of the front page now gathers the study write-ups so they are easy to find, including two that live on our sister site, Stone & Sky."
+    },
+    {
       "date": "2026-11-29",
       "tag": "log",
       "title": "CMEs, X-class flares, proton storms and a quake-watch scorecard",
