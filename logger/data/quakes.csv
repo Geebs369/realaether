@@ -304,3 +304,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-06T19:26:31Z,1796585191,4.9,mb,10.0,43.215,90.657,"123 km ENE of Turpan, China",us6000ug59,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug59
 2026-12-06T19:50:08Z,1796586608,4.8,mb,75.9,52.266,158.634,"75 km SSE of Vilyuchinsk, Russia",us6000ug5g,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug5g
 2026-12-06T22:22:30Z,1796595750,4.6,mb,10.0,13.6,125.613,"120 km NNE of Cabodiongan, Philippines",us6000ug6b,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug6b
+2026-12-07T01:08:45Z,1796605725,5.0,mww,222.6,15.697,-91.882,"6 km WNW of Santa Ana Huista, Guatemala",us6000ug75,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug75
