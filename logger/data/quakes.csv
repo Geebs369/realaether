@@ -306,3 +306,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-06T22:22:30Z,1796595750,4.6,mb,10.0,13.6,125.613,"120 km NNE of Cabodiongan, Philippines",us6000ug6b,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug6b
 2026-12-07T01:08:45Z,1796605725,5.0,mww,222.6,15.697,-91.882,"6 km WNW of Santa Ana Huista, Guatemala",us6000ug75,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug75
 2026-12-07T03:00:27Z,1796612427,4.9,mb,571.2,-18.018,-178.323,"249 km E of Levuka, Fiji",us6000ug7h,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug7h
+2026-12-07T04:09:34Z,1796616574,4.8,mb,35.0,-11.625,166.196,"108 km SSE of Lata, Solomon Islands",us6000ug7p,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug7p
