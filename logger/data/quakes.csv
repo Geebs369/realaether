@@ -309,3 +309,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-07T04:09:34Z,1796616574,4.8,mb,35.0,-11.625,166.196,"108 km SSE of Lata, Solomon Islands",us6000ug7p,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug7p
 2026-12-07T05:57:10Z,1796623030,4.5,mb,113.0,43.419,145.057,"15 km SSE of Nakashibetsu, Japan",us6000ug86,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug86
 2026-12-07T07:10:25Z,1796627425,4.6,mb,127.8,-0.104,123.104,"71 km S of Gorontalo, Indonesia",us6000ug8f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug8f
+2026-12-07T11:01:04Z,1796641264,4.5,mb,114.9,-22.144,-68.542,"52 km NE of Calama, Chile",us6000ug99,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug99
+2026-12-07T11:08:53Z,1796641733,4.9,mb,10.0,-13.982,165.803,"180 km NW of Port-Olry, Vanuatu",us6000ug9d,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug9d
