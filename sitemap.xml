@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://geebs369.github.io/realaether/</loc>
-    <lastmod>2026-11-24T01:58:31Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/crrd/</loc>
-    <lastmod>2026-11-28T03:06:04Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -20,43 +20,37 @@
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/logger/</loc>
-    <lastmod>2026-11-24T01:58:31Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/logger/methods.html</loc>
-    <lastmod>2026-11-24T01:58:31Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/impact/</loc>
-    <lastmod>2026-11-28T02:35:13Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/precession/</loc>
-    <lastmod>2026-11-24T01:58:31Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://geebs369.github.io/realaether/catastrophe/</loc>
-    <lastmod>2026-12-06T23:40:00Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://geebs369.github.io/realaether/guestbook/</loc>
-    <lastmod>2026-12-04T21:55:40Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/mission/</loc>
-    <lastmod>2026-12-07T02:30:00Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -68,7 +62,7 @@
   </url>
   <url>
     <loc>https://geebs369.github.io/realaether/timeline/</loc>
-    <lastmod>2026-11-28T02:40:44Z</lastmod>
+    <lastmod>2026-12-08T02:03:13Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
