@@ -322,3 +322,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-08T04:18:11Z,1796703491,4.9,mb,208.9,-12.398,166.98,"174 km NNW of Sola, Vanuatu",us6000ugxm,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxm
 2026-12-08T05:06:11Z,1796706371,4.7,mb,10.0,-16.688,-173.5,"87 km SSE of Hihifo, Tonga",us6000ugxs,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxs
 2026-12-08T05:12:04Z,1796706724,5.0,mb,57.4,-5.298,151.744,"120 km SSW of Kokopo, Papua New Guinea",us6000ugxt,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxt
+2026-12-08T05:55:57Z,1796709357,4.9,mb,138.3,-7.444,128.172,"175 km NE of Lospalos, Timor Leste",us6000ugxw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxw
