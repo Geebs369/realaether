@@ -5,14 +5,18 @@
       "date": "2026-12-07",
       "tag": "project",
       "title": "Studies moved to Stone & Sky",
-      "text": "The Catastrophe Engine, the \"Did a flood start the Younger Dryas?\" and \"Do the pyramids map Orion?\" studies, and the simulation tests that used to sit on the Cosmic Ray Detector page (is there a hidden sky grid, and is the detector's randomness real) now live on our sister site, Stone & Sky, where speculative ideas are tested against data. The results and verdicts are unchanged. This site keeps the detector itself, its measurements and the Oulu neutron-monitor comparison, and the Impact page keeps its published Parts 3 and 6. The old Catastrophe Engine address now forwards to the new page.",
+      "text": "The Catastrophe Engine, the whole Impact Hypothesis series (Parts 1 to 7: the Taurid and Encke tests, streams, texts, monuments and the Sun, the Younger Dryas review, long-period comets and Centaurs, floods and sea level, Lake Agassiz and the Carolina Bays, with their figures and PDF reports), and the simulation tests that used to sit on the Cosmic Ray Detector page (is there a hidden sky grid, and is the detector's randomness real) now live on our sister site, Stone & Sky, where speculative ideas are tested against data. The results and verdicts are unchanged. This site keeps the live NEO close-approach tracker, the detector itself with its measurements and the Oulu neutron-monitor comparison, and the Impact and solar timeline. The old Catastrophe Engine address forwards to the new page, and old Impact page section links forward too.",
       "links": [
+        {
+          "href": "https://geebs369.github.io/stone-and-sky/impact-hypothesis.html",
+          "label": "Impact Hypothesis, Parts 1–7 →"
+        },
         {
           "href": "https://geebs369.github.io/stone-and-sky/catastrophe-engine.html",
           "label": "Catastrophe Engine →"
         },
         {
-          "href": "https://geebs369.github.io/stone-and-sky/fire-from-above.html#agassiz-tested",
+          "href": "https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part6",
           "label": "Younger Dryas flood study →"
         },
         {
