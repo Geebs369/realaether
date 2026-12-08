@@ -536,7 +536,7 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
         const DATE_OPTS = { timeZone: TZ, month: "short", day: "numeric" };
         const HOME = { name: "Boiling Springs, SC", lat: 35, lon: -82, auroraKp: 7 };
 
-        const lastGood = { kp: null, wind: null, bt: null, bz: null, source: null };
+        const lastGood = { kp: null, wind: null, bt: null, bz: null, source: null, iss: null };
 
         const KP_LEVELS = [
             { min: 9, level: "Extreme (G5)", text: "text-red-400", bar: "bg-gradient-to-r from-orange-500 to-red-500", width: "100%" },
@@ -912,9 +912,28 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
             }
         }
 
+        async function fetchIssJson() {
+            let lastErr;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 12000);
+                try {
+                    const res = await fetch("https://api.wheretheiss.at/v1/satellites/25544", { cache: "no-store", signal: ctrl.signal });
+                    if (!res.ok) throw new Error(`HTTP ${res.status} for ISS`);
+                    return await res.json();
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+            throw lastErr;
+        }
+
         async function fetchISS() {
             try {
-                const data = await fetchJson("https://api.wheretheiss.at/v1/satellites/25544");
+                const data = await fetchIssJson();
                 const lat = parseFloat(data.latitude);
                 const lon = parseFloat(data.longitude);
                 const alt = parseFloat(data.altitude);
@@ -946,10 +965,24 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
                 const visEl = document.getElementById("iss-visibility");
                 visEl.className = cls;
                 visEl.textContent = note;
+                lastGood.iss = {
+                    coords: document.getElementById("iss-coords").textContent,
+                    meta: document.getElementById("iss-meta").textContent,
+                    note,
+                    cls
+                };
             } catch (err) {
-                document.getElementById("iss-coords").textContent = "unavailable";
-                document.getElementById("iss-meta").textContent = "ISS position feed unavailable";
-                document.getElementById("iss-visibility").textContent = "";
+                if (lastGood.iss) {
+                    document.getElementById("iss-coords").textContent = lastGood.iss.coords;
+                    document.getElementById("iss-meta").textContent = lastGood.iss.meta;
+                    const visEl = document.getElementById("iss-visibility");
+                    visEl.className = lastGood.iss.cls;
+                    visEl.textContent = lastGood.iss.note;
+                } else {
+                    document.getElementById("iss-coords").textContent = "unavailable";
+                    document.getElementById("iss-meta").textContent = "ISS position feed unavailable";
+                    document.getElementById("iss-visibility").textContent = "";
+                }
             }
         }
 
