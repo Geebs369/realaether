@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NEO Tracker · Close Approaches from NASA/JPL CNEOS · RealAether</title>
     <link rel="canonical" href="https://geebs369.github.io/realaether/impact/">
-  <meta name="description" content="Upcoming near-Earth object close approaches from NASA/JPL CNEOS, with an independent orbit check. The Impact Hypothesis series of tests and reviews now lives on Stone &amp; Sky. Built by 3Th3R3al1 and Geebs.">
+  <meta name="description" content="Upcoming near-Earth object close approaches from NASA/JPL CNEOS, with an independent orbit check. Built by 3Th3R3al1 and Geebs.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RealAether">
   <meta property="og:title" content="NEO Tracker — RealAether">
-  <meta property="og:description" content="Upcoming NEO close approaches from NASA/JPL CNEOS, independently checked. The Impact Hypothesis series now lives on Stone &amp; Sky.">
+  <meta property="og:description" content="Upcoming NEO close approaches from NASA/JPL CNEOS, independently checked.">
     <meta property="og:url" content="https://geebs369.github.io/realaether/impact/">
     <meta property="og:image" content="https://geebs369.github.io/realaether/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NEO Tracker — RealAether">
-    <meta name="twitter:description" content="Upcoming NEO close approaches from NASA/JPL CNEOS, independently checked. The Impact Hypothesis series now lives on Stone &amp; Sky.">
+    <meta name="twitter:description" content="Upcoming NEO close approaches from NASA/JPL CNEOS, independently checked.">
     <meta name="twitter:image" content="https://geebs369.github.io/realaether/og-image.jpg">
   <link rel="stylesheet" href="style.css">
 <style>
@@ -23,7 +23,6 @@ header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
 @media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
 </style>
-<script>(function(){var h=location.hash.slice(1);if(!h)return;var m={"agassiz":1,"agassiz-counter":1,"agassiz-effects":1,"agassiz-size":1,"angkor-sphinx":1,"atlantis":1,"bays-test":1,"centaurs":1,"earth-mars":1,"fire":1,"flood-timeline":1,"giant-comet":1,"giza-sky":1,"iso":1,"later-commemoration":1,"lpc-warning":1,"monuments":1,"next-encke":1,"odds":1,"odds-4":1,"parents":1,"part2":1,"part3":1,"part3-caveats":1,"part4":1,"part4-caveats":1,"part5":1,"part5-caveats":1,"part6":1,"part7":1,"popular-claims":1,"scorecard":1,"scorecard-2":1,"scorecard-3":1,"sea-level":1,"solar":1,"study-sources":1,"study-sources-2":1,"study-sources-3":1,"study-sources-4":1,"study-sources-5":1,"study-sources-6":1,"study-timeline":1,"taurid-swarm":1,"tests":1,"tests-banner":1,"texts":1,"timeline":1,"tl-hint":1,"vulture":1,"ydih":1};if(m[h]){location.replace("https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#"+h);}})();</script>
 </head>
 <body class="ra-bg">
   <header>
@@ -32,8 +31,6 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
     </h1>
     <nav>
       <a href="../">← Weather</a>
-      <a href="../crrd/">Cosmic Rays</a>
-      <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html">Impact Hypothesis (Stone &amp; Sky) ↗</a>
       <a href="../timeline/">Timeline</a>
       <a href="#methods">Methods</a>
       <a href="../logger/">Quake Log</a>
@@ -44,12 +41,6 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
   </header>
 
   <main>
-
-    <section class="card span12 lead-card" id="series-moved">
-      <p class="kicker">Impact Hypothesis · moved to Stone &amp; Sky · 7 December 2026</p>
-      <p><b>The Impact Hypothesis series now lives on our sister site, Stone &amp; Sky.</b> The Taurid and Encke tests, the follow-on studies of meteor streams, ancient texts, monuments, solar extremes, comets and floods, the Younger Dryas review, Lake Agassiz and the Carolina Bays (Parts 1–7), with their figures and PDF reports, moved there. The text, numbers and verdicts are unchanged. This page keeps the live NEO close-approach tracker.</p>
-      <p class="note"><a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html">Impact Hypothesis, all seven parts</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part2">Part 2</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part3">Part 3</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part4">Part 4</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part5">Part 5</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part6">Part 6</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#part7">Part 7</a> · <a href="../timeline/">Impact &amp; solar timeline</a></p>
-    </section>
 
     <section class="card span8" id="next-card">
       <h2>Next Earth close approach</h2>
@@ -176,7 +167,7 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
         Our REBOUND + DE440s N-body engine (IAS15, first-order GR, Earth and Moon separate) independently re-integrates a subset:
         every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach.
         It does not re-integrate all 43,000+ NEOs, because CNEOS already searched that catalog. The engine does not include Earth J2, Yarkovsky, or asteroid perturbers.
-        Civil times are converted from CNEOS TDB to America/New_York. The Taurid / Encke tests and the follow-on studies (Parts 1–7, including the Younger Dryas review and the flood, comet and Carolina Bays studies) now live on <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html">Stone &amp; Sky</a>. A cited timeline of impacts, airbursts and extreme solar events is on the <a href="../timeline/">Timeline</a> page. No home address or local network information is published here.
+        Civil times are converted from CNEOS TDB to America/New_York. A cited timeline of impacts, airbursts and extreme solar events is on the <a href="../timeline/">Timeline</a> page. No home address or local network information is published here.
       </p>
       <p class="note" id="src-note"></p>
     </section>
@@ -188,9 +179,7 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
     <a href="https://cneos.jpl.nasa.gov/ca/">CNEOS close approaches</a> ·
     <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html">JPL SBDB</a> ·
     <a href="../">AetherWeather</a> ·
-    <a href="../crrd/">CRRD</a> ·
     <a href="../timeline/">Timeline</a> ·
-    <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html">Impact Hypothesis (on Stone &amp; Sky)</a> ·
     <a href="../precession/">Precession Clock</a> · <a href="../logger/">Wind × Volcano &amp; Quake Log</a> ·
     <a href="../mission/">Mission &amp; Updates</a> · <a href="../guestbook/">Guestbook</a>
     <div class="support">

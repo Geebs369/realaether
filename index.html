@@ -5,23 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AetherWeather — Live Space Weather | RealAether</title>
     <link rel="canonical" href="https://geebs369.github.io/realaether/">
-    <meta name="description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, earthquakes and volcano alerts, plus a Raspberry Pi cosmic-ray detector. Built by 3Th3R3al1 and Geebs.">
+    <meta name="description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, earthquakes and volcano alerts. Built by 3Th3R3al1 and Geebs.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="RealAether">
     <meta property="og:title" content="AetherWeather — Live Space Weather | RealAether">
-    <meta property="og:description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, quakes and volcano alerts, plus a Raspberry Pi cosmic-ray detector.">
+    <meta property="og:description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, quakes and volcano alerts.">
     <meta property="og:url" content="https://geebs369.github.io/realaether/">
     <meta property="og:image" content="https://geebs369.github.io/realaether/og-image.jpg">
     <meta property="og:image:secure_url" content="https://geebs369.github.io/realaether/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="RealAether: gold cosmic-ray showers and solar-wind waves over a receding detector grid">
+    <meta property="og:image:alt" content="RealAether: gold particle showers and solar-wind waves over a receding grid">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AetherWeather — Live Space Weather | RealAether">
-    <meta name="twitter:description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, quakes and volcano alerts, plus a Raspberry Pi cosmic-ray detector.">
+    <meta name="twitter:description" content="Live Kp, solar wind, aurora outlook, ISS passes, meteor showers, quakes and volcano alerts.">
     <meta name="twitter:image" content="https://geebs369.github.io/realaether/og-image.jpg">
-    <meta name="twitter:image:alt" content="RealAether: gold cosmic-ray showers and solar-wind waves over a receding detector grid">
+    <meta name="twitter:image:alt" content="RealAether: gold particle showers and solar-wind waves over a receding grid">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3Ccircle cx='7' cy='8' r='1' fill='white' fill-opacity='0.9'/%3E%3Ccircle cx='25' cy='10' r='1.2' fill='white' fill-opacity='0.8'/%3E%3Ccircle cx='23' cy='24' r='0.9' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,7 +225,7 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
     linear-gradient(180deg, #070a1a 0%, #05060c 70%); }
 </style>
     <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"RealAether","alternateName":["AetherWeather","Real Trails"],"url":"https://geebs369.github.io/realaether/","description":"Live space weather, a Raspberry Pi cosmic-ray detector, a near-Earth object tracker, a precession clock, and a solar-wind / volcano / earthquake log.","author":{"name":"Built by 3Th3R3al1 and Geebs"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"RealAether","alternateName":["AetherWeather","Real Trails"],"url":"https://geebs369.github.io/realaether/","description":"Live space weather, a near-Earth object tracker, a precession clock, and a solar-wind / volcano / earthquake log.","author":{"name":"Built by 3Th3R3al1 and Geebs"}}
     </script>
 </head>
 <body class="ra-bg text-white min-h-screen">
@@ -253,14 +253,8 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
                 <a href="#earth" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1">
                     <span class="text-cyan-400" aria-hidden="true">🌍</span> EARTH ACTIVITY
                 </a>
-                <a href="./crrd/" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Cosmic Ray Detector">
-                    <span aria-hidden="true">☢️</span> COSMIC RAY DETECTOR (CRRD)
-                </a>
                 <a href="https://geebs369.github.io/realaether/impact/" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Near-Earth object close-approach tracker">
                     <span aria-hidden="true">🛰️</span> NEO TRACKER
-                </a>
-                <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Meteor streams, monuments, comets, floods and the Younger Dryas, tested (on Stone &amp; Sky)">
-                    <span aria-hidden="true">☄️</span> IMPACT HYPOTHESIS (STONE &amp; SKY)
                 </a>
                 <a href="https://geebs369.github.io/realaether/timeline/" class="hover:text-cyan-400 transition-colors flex items-center gap-x-1" style="color:#f3d36b" title="Data-backed timeline of impacts, airbursts, and extreme solar storms">
                     <span aria-hidden="true">⏳</span> IMPACT &amp; SOLAR TIMELINE
@@ -303,7 +297,7 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
 
     <header class="relative z-10 overflow-hidden hud-frame border-x-0 rounded-none" aria-label="Featured in-game scene">
         <div class="hero-shot relative">
-            <div class="ra-hero" role="img" aria-label="Detector-frame banner: faint pixel grid, gold particle tracks and an orbit arc"></div>
+            <div class="ra-hero" role="img" aria-label="Banner: faint pixel grid, gold particle tracks and an orbit arc"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
             
             <div class="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-4 pt-10">
@@ -357,11 +351,6 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
                 <a href="logger/#lull-test" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Do big quakes follow quiet space weather?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">2,808 M6.5+ quakes against 90 years of Kp, solar wind and CMEs.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Tested · no lull signal</em></a>
                 <a href="logger/#clustering" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Do big quakes come in bursts?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">Gaps between 2,360 declustered M6.5+ quakes against pure chance.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Tested · tiny short-term excess</em></a>
                 <a href="logger/#solar-cycle" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Does the sunspot cycle steer quakes or eruptions?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">Twelve solar cycles against M7+ quakes and VEI 3+ eruptions.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Tested · no cycle effect</em></a>
-                <a href="crrd/#first-look" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Does our detector see cosmic rays?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">A first look against the Oulu neutron monitor.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Early · not proven</em></a>
-                <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Impact Hypothesis: seven parts, tested</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">Meteor streams, monuments, comets, floods and the Younger Dryas, now on Stone &amp; Sky.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Tested &middot; one clear signal, the Moon</em></a>
-                <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#bays-test" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Do the Carolina Bays point to Michigan?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">Bay long axes against a Great Lakes focus.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Tested · inconclusive</em></a>
-                <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html#taurid-swarm" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">Do Taurid swarm years bring fireballs?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">Large fireballs checked against the swarm calendar.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">Tested · no excess</em></a>
-                <a href="https://geebs369.github.io/stone-and-sky/ancient-echoes.html#drowned-coasts" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);text-decoration:none;color:#e6e3d6"><strong style="display:block;font-size:14px;color:#fff">How much land did the sea swallow?</strong><span style="display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;margin-top:3px">Drowned shelves since the last ice age, on Stone &amp; Sky.</span><em style="display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f3d36b;margin-top:6px">About 22 million km²</em></a>
             </div>
         </section>
 

@@ -26,7 +26,6 @@
     <nav>
       <a href="./">← Back to the log</a>
       <a href="../">AetherWeather</a>
-      <a href="../crrd/">Cosmic Rays</a>
       <a href="../impact/">NEO</a>
       <a href="../timeline/">Timeline</a>
       <a class="here" href="methods.html" aria-current="page">Method</a>
@@ -44,8 +43,8 @@
     <section class="card span12">
       <h2>Solar wind spikes</h2>
       <p class="note">Source: NOAA SWPC real-time solar wind, 1-minute proton speed from whichever spacecraft is active. It's reduced to hourly medians,
-        and hours with fewer than 20 good minutes are skipped. The record before this logger started (Nov 18, 2026 onward) comes from the RealAether
-        Cosmic Ray Detector, which logs the same feed.</p>
+        and hours with fewer than 20 good minutes are skipped. The record before this logger started (Nov 18, 2026 onward) comes from an earlier
+        RealAether log of the same feed.</p>
       <p class="note"><b>Spike rule:</b> an hour whose median speed is at least <b>100 km/s</b> above the median of the hours <b>30 to 6 hours</b> before it
         (a 24-hour baseline ending 6 hours earlier), or an hour that crosses up through <b>500 km/s</b>. A new spike needs <b>12 hours</b> since the previous spike start.</p>
     </section>
@@ -60,7 +59,7 @@
       <p class="note">The live log also records <b>lulls</b>, using the same definitions as the 20-year downtick test (thresholds frozen from that study, not retuned on the short live record):</p>
       <ul class="note">
         <li><b>Speed drop:</b> the first hour whose 24-hour change in hourly median speed is −100 km/s or more (the same 100 km/s size as the upward spike rule; also about the 5th percentile of 24-hour changes in the 20-year ACE record). A new speed drop needs 12 hours since the previous one, and the condition has to start fresh.</li>
-        <li><b>Dynamic-pressure drop:</b> the first hour whose 24-hour change in proton dynamic pressure, P = 1.67×10⁻⁶ n V² nPa, is at or below −1.4212 nPa (the 5th percentile of those 24-hour changes in the 20-year record). Same 12-hour refractory rule. Density comes from the same NOAA SWPC real-time solar wind feed; hours back-filled from the Cosmic Ray Detector have speed only, so pressure drops can be logged only after density is on the record.</li>
+        <li><b>Dynamic-pressure drop:</b> the first hour whose 24-hour change in proton dynamic pressure, P = 1.67×10⁻⁶ n V² nPa, is at or below −1.4212 nPa (the 5th percentile of those 24-hour changes in the 20-year record). Same 12-hour refractory rule. Density comes from the same NOAA SWPC real-time solar wind feed; hours back-filled from that earlier log have speed only, so pressure drops can be logged only after density is on the record.</li>
         <li><b>Storm-end lull:</b> the first 3-hour Kp of 2 or less after the current episode has reached Kp of 5 or more (G1+). The live log uses NOAA SWPC’s 3-hour planetary K-index (the same Kp scale). The 20-year test used definitive GFZ Kp.</li>
         <li><b>Charge then release:</b> a speed drop whose mean speed over the 72 hours ending 24 hours earlier (the three days before the drop day itself) is at or above 464.9 km/s, the 75th percentile of those 72-hour means in the 20-year record. It is a tag on a speed drop, not a separate event, so the same hour is not counted twice.</li>
       </ul>
@@ -109,7 +108,7 @@
       <p class="note"><b>Context:</b> large studies have looked for links between earthquakes and solar or geomagnetic activity and found no robust, repeatable effect.
         For example, a USGS-led study of the global catalog found no statistically significant solar-terrestrial triggering of earthquakes (<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50211" rel="noopener">Love &amp; Thomas 2013, <i>Geophysical Research Letters</i></a>).
         The few positive reports have not held up under independent tests with declustered catalogs. Our test is a public check, not new physics.</p>
-      <p class="note"><b>Not used:</b> the Hailo AI hat. It runs an image model for the Cosmic Ray Detector's hit pictures; there is nothing for it to look at here. This is plain statistics.</p>
+      <p class="note"><b>No AI is used here.</b> This is plain statistics.</p>
       <p class="note">Results file: <a href="data/quake_baseline.json">quake_baseline.json</a>. Code: <code>quake_baseline.py</code> (Python + NumPy), rebuilt by hand when the archives grow.</p>
     </section>
     <section class="card span12">
@@ -204,8 +203,7 @@
     <a href="https://kp.gfz.de/">GFZ Kp</a> (20-year test) ·
     <a href="https://sohoftp.nascom.nasa.gov/sdb/goes/ace/monthly/">NOAA ACE hourly archive</a> ·
     <a href="../">AetherWeather</a> ·
-    <a href="../crrd/">CRRD</a> ·
-    <a href="../impact/">NEO Tracker</a> · <a href="https://geebs369.github.io/stone-and-sky/impact-hypothesis.html">Impact Hypothesis (on Stone &amp; Sky)</a> · <a href="../timeline/">Timeline</a> ·
+    <a href="../impact/">NEO Tracker</a> · <a href="../timeline/">Timeline</a> ·
     <a href="../precession/">Precession Clock</a> ·
     <a href="../mission/">Mission &amp; Updates</a> · <a href="../guestbook/">Guestbook</a>
     <div class="support">
