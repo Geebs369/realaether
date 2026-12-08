@@ -320,3 +320,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-08T01:03:45Z,1796691825,5.0,mww,10.0,-8.338,116.715,"18 km NNE of Labuan Lombok, Indonesia",us6000ugww,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugww
 2026-12-08T01:28:51Z,1796693331,5.0,mb,10.0,-17.15,-172.645,"180 km SE of Hihifo, Tonga",us6000ugx6,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugx6
 2026-12-08T04:18:11Z,1796703491,4.9,mb,208.9,-12.398,166.98,"174 km NNW of Sola, Vanuatu",us6000ugxm,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxm
+2026-12-08T05:06:11Z,1796706371,4.7,mb,10.0,-16.688,-173.5,"87 km SSE of Hihifo, Tonga",us6000ugxs,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxs
+2026-12-08T05:12:04Z,1796706724,5.0,mb,57.4,-5.298,151.744,"120 km SSW of Kokopo, Papua New Guinea",us6000ugxt,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxt
