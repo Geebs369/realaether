@@ -323,3 +323,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-08T05:06:11Z,1796706371,4.7,mb,10.0,-16.688,-173.5,"87 km SSE of Hihifo, Tonga",us6000ugxs,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxs
 2026-12-08T05:12:04Z,1796706724,5.0,mb,57.4,-5.298,151.744,"120 km SSW of Kokopo, Papua New Guinea",us6000ugxt,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxt
 2026-12-08T05:55:57Z,1796709357,4.9,mb,138.3,-7.444,128.172,"175 km NE of Lospalos, Timor Leste",us6000ugxw,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxw
+2026-12-08T11:07:27Z,1796728047,4.6,mb,10.0,38.256,21.293,"17 km S of Neochórion, Greece",us6000ugyu,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugyu
+2026-12-08T11:59:43Z,1796731183,4.5,mb,325.1,-20.714,-65.293,"11 km SW of Camargo, Bolivia",us6000ugyx,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugyx
