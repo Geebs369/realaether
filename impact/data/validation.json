@@ -1,6 +1,6 @@
 {
-  "generated_et": "2026-12-08T10:16:58-05:00",
-  "generated_et_label": "2026-12-08 10:16:58 EST",
+  "generated_et": "2026-12-09T07:16:56-05:00",
+  "generated_et_label": "2026-12-09 07:16:56 EST",
   "method": {
     "elements": "JPL SBDB Query API osculating heliocentric elements, full precision",
     "integrator": "REBOUND IAS15, first-order GR via REBOUNDx when available",
@@ -1572,6 +1572,45 @@
         "dv_kms": 1.0828649195104845e-06
       },
       "sbdb_orbit_id": "10",
+      "status": "ok"
+    },
+    {
+      "cd_tdb": "2026-Dec-09 19:38",
+      "cneos": {
+        "dist_au": 0.00486450518175453,
+        "dist_km": 727719.617199594,
+        "jd_tdb": 2461384.317772012,
+        "orbit_id": "1",
+        "v_rel_kms": 10.2843488750319
+      },
+      "condition_code": 9,
+      "data_arc_days": null,
+      "datetime_et": "2026-12-09 14:36",
+      "des": "2026 XY3",
+      "error": null,
+      "fullname": "(2026 XY3)",
+      "iso_et": "2026-12-09T14:36:26-05:00",
+      "predicted": {
+        "dist_au": 0.004864505182996567,
+        "epoch_jd": 2461383.5,
+        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
+        "grid_seconds": 51.83999240398407,
+        "jd_tdb": 2461384.317772012,
+        "v_rel_kms": 10.284348878068064
+      },
+      "reasons": [
+        "within_0.01_au",
+        "closest_200"
+      ],
+      "residual": {
+        "ddist_au": 1.2420377226707302e-12,
+        "ddist_km": 0.00018580619864061833,
+        "dt_days": 0.0,
+        "dt_minutes": 0.0,
+        "dt_seconds": 0.0,
+        "dv_kms": 3.0361633207576233e-09
+      },
+      "sbdb_orbit_id": "JPL 1",
       "status": "ok"
     },
     {
@@ -4995,44 +5034,6 @@
         "dv_kms": 3.117536122232423e-05
       },
       "sbdb_orbit_id": "JPL 10",
-      "status": "ok"
-    },
-    {
-      "cd_tdb": "2026-Dec-09 09:20",
-      "cneos": {
-        "dist_au": 0.0110379579518403,
-        "dist_km": 1651255.0064714418,
-        "jd_tdb": 2461383.888859131,
-        "orbit_id": "2",
-        "v_rel_kms": 13.0498029269436
-      },
-      "condition_code": 7,
-      "data_arc_days": 1.0,
-      "datetime_et": "2026-12-09 04:19",
-      "des": "2026 XO2",
-      "error": null,
-      "fullname": "(2026 XO2)",
-      "iso_et": "2026-12-09T04:18:48-05:00",
-      "predicted": {
-        "dist_au": 0.011037894694103764,
-        "epoch_jd": 2461200.5,
-        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
-        "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2461383.888859131,
-        "v_rel_kms": 13.049801281248351
-      },
-      "reasons": [
-        "closest_200"
-      ],
-      "residual": {
-        "ddist_au": -6.325773653677313e-08,
-        "ddist_km": -9.463222691202853,
-        "dt_days": 0.0,
-        "dt_minutes": 0.0,
-        "dt_seconds": 0.0,
-        "dv_kms": -1.6456952494081634e-06
-      },
-      "sbdb_orbit_id": "JPL 2",
       "status": "ok"
     },
     {
@@ -12911,44 +12912,6 @@
       "status": "ok"
     },
     {
-      "cd_tdb": "2026-Dec-08 18:43",
-      "cneos": {
-        "dist_au": 0.036618276610999,
-        "dist_km": 5478016.209709062,
-        "jd_tdb": 2461383.279955962,
-        "orbit_id": "91",
-        "v_rel_kms": 10.416022112619
-      },
-      "condition_code": 0,
-      "data_arc_days": 3809.0,
-      "datetime_et": "2026-12-08 13:42",
-      "des": "2016 NV",
-      "error": null,
-      "fullname": "(2016 NV)",
-      "iso_et": "2026-12-08T13:41:59-05:00",
-      "predicted": {
-        "dist_au": 0.03661838593157603,
-        "epoch_jd": 2461200.5,
-        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
-        "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2461383.279955962,
-        "v_rel_kms": 10.4160238385315
-      },
-      "reasons": [
-        "condition_code_0"
-      ],
-      "residual": {
-        "ddist_au": 1.0932057702833786e-07,
-        "ddist_km": 16.354125547134675,
-        "dt_days": 0.0,
-        "dt_minutes": 0.0,
-        "dt_seconds": 0.0,
-        "dv_kms": 1.7259124991397812e-06
-      },
-      "sbdb_orbit_id": "JPL 91",
-      "status": "ok"
-    },
-    {
       "cd_tdb": "2035-Oct-13 07:42",
       "cneos": {
         "dist_au": 0.0366322675629047,
@@ -18162,19 +18125,19 @@
     "close_au": 0.01,
     "include_condition_code_0": true,
     "n_closest": 200,
-    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43527 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
+    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43544 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
   },
   "summary": {
     "abs_ddist_au_max": 3.9211255429718976e-05,
-    "abs_ddist_au_median": 4.003546680061282e-07,
+    "abs_ddist_au_median": 4.0067621030759337e-07,
     "abs_ddist_km_max": 5865.920319759772,
-    "abs_ddist_km_median": 59.89220585852219,
+    "abs_ddist_km_median": 59.94030790216136,
     "abs_dt_minutes_max": 18.14400002360344,
     "abs_dt_minutes_median": 0.0,
     "errors": [],
     "n_error": 0,
-    "n_ok": 474,
-    "n_selected": 474,
+    "n_ok": 473,
+    "n_selected": 473,
     "skipped": false,
     "worst_ddist": {
       "datetime_et": "2033-10-25 17:49",
