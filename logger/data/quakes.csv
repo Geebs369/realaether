@@ -342,3 +342,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-09T17:32:00Z,1796837520,4.6,mb,106.6,25.201,95.096,"79 km SE of Phek, India",us6000uhau,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhau
 2026-12-09T17:56:56Z,1796839016,4.6,mb,17.0,51.469,177.024,"Rat Islands, Aleutian Islands, Alaska",us6000uhb2,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb2
 2026-12-09T18:01:23Z,1796839283,5.0,mb,64.4,-8.591,111.498,"61 km SSW of Trenggalek, Indonesia",us6000uhb3,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb3
+2026-12-09T20:21:12Z,1796847672,4.6,mb,10.0,-16.742,167.058,"80 km SSW of Lakatoro, Vanuatu",us6000uhc0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhc0
+2026-12-09T21:41:45Z,1796852505,5.1,mww,101.7,-5.88,150.075,"37 km S of Kimbe, Papua New Guinea",us6000uhct,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhct
