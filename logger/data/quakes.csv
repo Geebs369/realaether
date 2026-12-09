@@ -338,3 +338,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-09T14:26:08Z,1796826368,4.5,mb,510.0,-25.333,179.93,south of the Fiji Islands,us6000uh9k,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh9k
 2026-12-09T14:49:05Z,1796827745,5.9,mww,10.0,-48.876,123.712,western Indian-Antarctic Ridge,us6000uh7x,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x
 2026-12-09T16:07:04Z,1796832424,4.5,mb,117.5,-31.255,-69.199,"22 km ENE of Calingasta, Argentina",us6000uh99,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh99
+2026-12-09T16:47:26Z,1796834846,4.5,mb,86.9,-22.368,171.076,southeast of the Loyalty Islands,us6000uhaa,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhaa
+2026-12-09T18:01:23Z,1796839283,5.0,mb,64.4,-8.591,111.498,"61 km SSW of Trenggalek, Indonesia",us6000uhb3,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb3
