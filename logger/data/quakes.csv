@@ -336,3 +336,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-09T11:10:11Z,1796814611,4.5,mb,145.0,38.442,75.314,"121 km ENE of Murghob, Tajikistan",us6000uh78,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh78
 2026-12-09T12:03:12Z,1796817792,4.5,mb,38.1,-6.379,104.523,"133 km SW of Bandar Lampung, Indonesia",us6000uh7f,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7f
 2026-12-09T14:49:05Z,1796827745,5.9,mww,10.0,-48.876,123.712,western Indian-Antarctic Ridge,us6000uh7x,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x
+2026-12-09T16:07:04Z,1796832424,4.5,mb,117.5,-31.255,-69.199,"22 km ENE of Calingasta, Argentina",us6000uh99,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh99
