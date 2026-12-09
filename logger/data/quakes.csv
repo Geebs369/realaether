@@ -328,4 +328,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-08T14:06:51Z,1796738811,4.5,mb,51.1,49.342,155.95,"148 km S of Severo-Kuril’sk, Russia",us6000ugz7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugz7
 2026-12-08T20:10:09Z,1796760609,4.6,mb,159.5,0.063,123.637,"82 km SE of Gorontalo, Indonesia",us6000uh1e,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh1e
 2026-12-08T20:51:16Z,1796763076,4.7,mb,10.0,-2.708,68.659,Carlsberg Ridge,us6000uh2x,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2x
-2026-12-08T22:13:51Z,1796768031,5.4,mww,10.0,51.568,176.415,"262 km SE of Attu Station, Alaska",us6000uh2w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w
+2026-12-08T22:13:50Z,1796768030,5.4,mww,10.0,51.485,176.454,"270 km SE of Attu Station, Alaska",us6000uh2w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w
+2026-12-09T04:04:00Z,1796789040,4.6,mb,108.5,10.954,-62.375,"42 km NNW of Güiria, Venezuela",us6000uh5u,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh5u
