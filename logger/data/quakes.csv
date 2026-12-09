@@ -330,3 +330,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-08T20:51:16Z,1796763076,4.7,mb,10.0,-2.708,68.659,Carlsberg Ridge,us6000uh2x,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2x
 2026-12-08T22:13:50Z,1796768030,5.4,mww,10.0,51.485,176.454,"270 km SE of Attu Station, Alaska",us6000uh2w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w
 2026-12-09T04:04:00Z,1796789040,4.6,mb,108.5,10.954,-62.375,"42 km NNW of Güiria, Venezuela",us6000uh5u,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh5u
+2026-12-09T09:08:54Z,1796807334,5.1,mww,24.3,-6.929,146.902,"25 km SSW of Lae, Papua New Guinea",us6000uh6v,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh6v
