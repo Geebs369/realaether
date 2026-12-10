@@ -344,5 +344,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-09T18:01:23Z,1796839283,5.0,mb,64.4,-8.591,111.498,"61 km SSW of Trenggalek, Indonesia",us6000uhb3,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb3
 2026-12-09T20:21:12Z,1796847672,4.6,mb,10.0,-16.742,167.058,"80 km SSW of Lakatoro, Vanuatu",us6000uhc0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhc0
 2026-12-09T21:41:44Z,1796852504,5.1,mww,99.1,-5.825,150.089,"30 km S of Kimbe, Papua New Guinea",us6000uhct,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhct
+2026-12-09T22:28:35Z,1796855315,4.5,mb,10.0,4.995,-77.913,"60 km W of Pizarro, Colombia",us6000uhd0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhd0
 2026-12-09T23:45:49Z,1796859949,5.0,mb,10.0,-30.199,-177.492,"Kermadec Islands, New Zealand",us6000uhdh,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdh
 2026-12-10T00:17:23Z,1796861843,4.5,mb,10.0,35.405,23.742,"12 km SE of Kíssamos, Greece",us6000uhdn,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdn
