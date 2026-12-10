@@ -347,3 +347,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-09T22:28:35Z,1796855315,4.5,mb,10.0,4.995,-77.913,"60 km W of Pizarro, Colombia",us6000uhd0,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhd0
 2026-12-09T23:45:49Z,1796859949,5.0,mb,10.0,-30.199,-177.492,"Kermadec Islands, New Zealand",us6000uhdh,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdh
 2026-12-10T00:17:23Z,1796861843,4.5,mb,10.0,35.405,23.742,"12 km SE of Kíssamos, Greece",us6000uhdn,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdn
+2026-12-10T02:07:37Z,1796868457,5.1,mb,273.0,-15.495,-174.828,"121 km WNW of Hihifo, Tonga",us6000uhe5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhe5
