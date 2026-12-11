@@ -357,3 +357,9 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-10T16:56:47Z,1796921807,4.7,mb,192.3,-24.002,-66.683,"44 km WNW of San Antonio de los Cobres, Argentina",us6000uhhs,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhs
 2026-12-10T18:01:12Z,1796925672,4.7,mb,10.0,33.824,82.421,"296 km S of Aqqan, China",us6000uhj2,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhj2
 2026-12-10T21:21:23Z,1796937683,4.6,mb,10.0,10.697,-66.695,"19 km ENE of Caraballeda, Venezuela",us6000uhkr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhkr
+2026-12-11T01:44:32Z,1796953472,4.5,mb,10.0,46.233,153.209,Kuril Islands,us7000u5i7,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5i7
+2026-12-11T02:17:07Z,1796955427,5.0,mb,35.0,-7.038,155.35,"81 km S of Panguna, Papua New Guinea",us7000u5ic,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ic
+2026-12-11T03:11:20Z,1796958680,4.6,mb,601.7,-23.856,179.38,south of the Fiji Islands,us7000u5im,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5im
+2026-12-11T05:00:44Z,1796965244,5.2,ml,5.0,65.228,-149.4,"8 km NNW of Minto, Alaska",aka2026yltogv,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv
+2026-12-11T05:46:54Z,1796968014,4.8,mb,10.0,28.466,94.529,"16 km ESE of Shi Yomi, India",us7000u5je,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5je
+2026-12-11T07:40:24Z,1796974824,4.8,mb,55.5,38.486,142.054,"53 km E of Onagawa Chō, Japan",us7000u5k4,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5k4
