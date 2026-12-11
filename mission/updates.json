@@ -2,6 +2,18 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-12-11",
+      "tag": "site",
+      "title": "Sun → Earth effects log",
+      "text": "Added a Sun → Earth effects log under Live Space Weather: 90 days of solar activity and the atmospheric responses it can be traced to, updated four times a day.",
+      "links": [
+        {
+          "href": "../#sun-earth-log",
+          "label": "Open the log"
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "tag": "site",
       "title": "Sun → Earth page",

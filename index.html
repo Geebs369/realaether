@@ -227,6 +227,7 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
     <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"RealAether","alternateName":["AetherWeather","Real Trails"],"url":"https://geebs369.github.io/realaether/","description":"Live space weather, a near-Earth object tracker, a precession clock, and a solar-wind / volcano / earthquake log.","author":{"name":"Built by 3Th3R3al1 and Geebs"}}
     </script>
+<style>@media(min-width:1024px){#space{order:1}#meteors{order:2}#sun-earth-log{order:3}#earth{order:4}}</style>
 </head>
 <body class="ra-bg text-white min-h-screen">
     <a class="skip-link" href="#main">Skip to dashboard</a>
@@ -458,6 +459,34 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
                     </div>
                 </div>
             </section>
+
+            <section id="sun-earth-log" class="lg:col-span-12 hud-frame bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 data-card min-w-0" aria-labelledby="se-heading">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-2">
+                    <h3 id="se-heading" class="text-2xl font-semibold flex items-center gap-x-3"><span aria-hidden="true">🌍</span> Sun → Earth Effects Log</h3>
+                    <div id="se-updated" class="text-xs text-white/60 font-mono"></div>
+                </div>
+                <p class="text-sm text-white/70 mb-1">Solar activity over the last 90 days and the responses it left in Earth's atmosphere.</p>
+                <p class="text-sm text-white/50 mb-4">Day-to-day surface weather can't be pinned to single solar events; the markers show traceable atmospheric responses.</p>
+                <p id="se-counts" class="text-sm text-white/80 mb-4"></p>
+                <p class="hud-label mb-2">Solar drivers</p>
+                <div class="relative h-60 sm:h-64 mb-6"><canvas id="se-drivers" aria-label="Kp, F10.7, flares, CME arrivals and proton events, last 90 days" role="img"></canvas></div>
+                <p class="hud-label mb-2">Earth responses</p>
+                <div class="relative h-60 sm:h-72 mb-6"><canvas id="se-resp" aria-label="Cosmic rays, ionosphere, thermosphere and Arctic Oscillation with effect markers" role="img"></canvas></div>
+                <p class="hud-label mb-2">Marked effects</p>
+                <div id="se-effects" class="text-sm max-h-72 overflow-y-auto mb-4">Loading...</div>
+                <details class="text-sm text-white/70 mb-3">
+                    <summary class="cursor-pointer text-cyan-400">How an effect is marked</summary>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li><b>Cosmic-ray drop (Forbush decrease), direct:</b> Oulu neutron counts (3-hour mean) fall 2% or more below the 24 hours before a CME arrival or Kp 5+ storm, within 48 hours.</li>
+                        <li><b>Thermosphere heating, direct:</b> TIMED/SABER cooling power (TCI) rises 5% or more above the 3 days before, within 3 days of a CME arrival or storm.</li>
+                        <li><b>Ionospheric storm, direct:</b> global electron content (GloTEC daily mean) moves 10% or more from its 15-day median on a Kp 5+ storm day or the day after.</li>
+                        <li><b>Polar vortex / jet shift, possible:</b> the 7-day Arctic Oscillation moves 1.5 or more from its prior 30-day mean 7 to 42 days after a Kp 7+ storm or proton event. Labelled possible, never caused.</li>
+                        <li>Flares, proton events and F10.7 are shown as drivers; they get a marker only through a measured response above.</li>
+                    </ul>
+                </details>
+                <p id="se-feeds" class="text-[11px] text-white/50 font-hud"></p>
+            </section>
+
 
             <section id="meteors" class="lg:col-span-7 hud-frame bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 data-card min-w-0" aria-labelledby="meteors-heading">
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
@@ -1465,5 +1494,6 @@ body.ra-bg::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22h
             setInterval(fetchISS, 45000);
         });
     </script>
+<script src="./space-weather/sun-earth.js" defer></script>
 </body>
 </html>
