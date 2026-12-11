@@ -328,8 +328,9 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-08T14:06:51Z,1796738811,4.5,mb,51.1,49.342,155.95,"148 km S of Severo-Kuril’sk, Russia",us6000ugz7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugz7
 2026-12-08T20:10:09Z,1796760609,4.6,mb,159.5,0.063,123.637,"82 km SE of Gorontalo, Indonesia",us6000uh1e,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh1e
 2026-12-08T20:51:16Z,1796763076,4.7,mb,10.0,-2.708,68.659,Carlsberg Ridge,us6000uh2x,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2x
-2026-12-08T22:13:50Z,1796768030,5.4,mww,10.0,51.485,176.454,"270 km SE of Attu Station, Alaska",us6000uh2w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w
+2026-12-08T22:13:50Z,1796768030,5.1,mww,10.0,51.485,176.451,"269 km SE of Attu Station, Alaska",us6000uh2w,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w
 2026-12-09T04:04:00Z,1796789040,4.6,mb,108.5,10.954,-62.375,"42 km NNW of Güiria, Venezuela",us6000uh5u,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh5u
+2026-12-09T07:08:28Z,1796800108,4.5,mb,10.0,50.363,90.603,"11 km E of Mugur-Aksy, Russia",us6000uh6e,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh6e
 2026-12-09T09:08:54Z,1796807334,5.1,mww,24.3,-6.929,146.902,"25 km SSW of Lae, Papua New Guinea",us6000uh6v,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh6v
 2026-12-09T09:54:55Z,1796810095,4.6,mb,35.0,-6.071,131.425,"154 km WSW of Tual, Indonesia",us6000uh70,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh70
 2026-12-09T11:07:18Z,1796814438,5.3,mb,544.1,3.824,122.909,"268 km SSE of Tabiauan, Philippines",us6000uh77,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh77
@@ -348,3 +349,11 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-09T23:45:49Z,1796859949,5.0,mb,10.0,-30.199,-177.492,"Kermadec Islands, New Zealand",us6000uhdh,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdh
 2026-12-10T00:17:23Z,1796861843,4.5,mb,10.0,35.405,23.742,"12 km SE of Kíssamos, Greece",us6000uhdn,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdn
 2026-12-10T02:07:37Z,1796868457,5.1,mb,273.0,-15.495,-174.828,"121 km WNW of Hihifo, Tonga",us6000uhe5,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhe5
+2026-12-10T05:09:48Z,1796879388,4.9,mww,10.0,-13.823,165.372,"227 km NW of Port-Olry, Vanuatu",us6000uhet,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhet
+2026-12-10T07:39:42Z,1796888382,4.9,mb,10.0,51.573,176.534,"269 km ESE of Attu Station, Alaska",us6000uhf7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhf7
+2026-12-10T11:04:38Z,1796900678,4.5,mb,505.0,-18.897,-178.083,"289 km ESE of Levuka, Fiji",us6000uhgd,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgd
+2026-12-10T13:16:31Z,1796908591,4.9,mb,10.0,-3.368,-77.591,"110 km E of Gualaquiza, Ecuador",us6000uhgr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgr
+2026-12-10T16:22:13Z,1796919733,5.1,mb,10.0,-7.956,130.29,"Pulau Pulau Tanimbar, Indonesia",us6000uhhj,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhj
+2026-12-10T16:56:47Z,1796921807,4.7,mb,192.3,-24.002,-66.683,"44 km WNW of San Antonio de los Cobres, Argentina",us6000uhhs,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhs
+2026-12-10T18:01:12Z,1796925672,4.7,mb,10.0,33.824,82.421,"296 km S of Aqqan, China",us6000uhj2,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhj2
+2026-12-10T21:21:23Z,1796937683,4.6,mb,10.0,10.697,-66.695,"19 km ENE of Caraballeda, Venezuela",us6000uhkr,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhkr
