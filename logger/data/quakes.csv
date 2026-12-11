@@ -367,3 +367,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-11T13:20:00Z,1796995200,5.1,mb,10.0,51.635,179.936,"238 km W of Adak, Alaska",us7000u5lg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg
 2026-12-11T15:53:29Z,1797004409,5.0,mww,29.6,37.241,142.186,"104 km E of Tomioka, Japan",us7000u5ly,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ly
 2026-12-11T16:24:55Z,1797006295,4.9,mb,88.8,4.373,125.827,"120 km SSE of Sarangani, Philippines",us7000u5m4,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5m4
+2026-12-11T19:02:14Z,1797015734,4.7,mb,35.0,-20.854,169.231,"145 km S of Isangel, Vanuatu",us7000u5p8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5p8
