@@ -2,6 +2,12 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-12-10",
+      "tag": "site",
+      "title": "Sun → Earth page",
+      "text": "Added Sun → Earth: what space weather really does, plus an honest quake forecast test (no better than chance)."
+    },
+    {
       "date": "2026-12-08",
       "tag": "site",
       "title": "Site trimmed and moved to one Pi",

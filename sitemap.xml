@@ -49,6 +49,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://geebs369.github.io/realaether/space-weather/</loc>
+    <lastmod>2026-12-08T02:32:13Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://geebs369.github.io/realaether/timeline/</loc>
     <lastmod>2026-12-08T02:32:13Z</lastmod>
     <changefreq>monthly</changefreq>
