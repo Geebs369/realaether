@@ -69,7 +69,7 @@
   }).catch(e => { $('sp-foot').textContent = 'Could not load the 20-year results: ' + e; });
 
   // ---------- live events and the prospective scorecard ----------
-  if ($('ev-table')) fetch('data/space_events.json').then(r => r.json()).then(s => {
+  if ($('ev-table') || $('pr-stats')) fetch('data/space_events.json').then(r => r.json()).then(s => {
     const now = Date.now() / 1000, lo = now - 30 * 86400;
     // latest model run per CME for predicted arrivals
     const pred = {};
@@ -81,15 +81,15 @@
       (s.sep || []).map(e => [e.t, 'Solar proton event', e.note, e.link, 'NASA DONKI']),
       (s.storms || []).map(e => [e.t, 'Geomagnetic storm', (e.kp_max != null ? 'Kp ' + e.kp_max : '') + (e.note ? ' · ' + e.note : ''), e.link, 'NASA DONKI']),
     ).filter(r => r[0] >= lo).sort((a, b) => b[0] - a[0]);
-    $('ev-table').querySelector('tbody').innerHTML = rows.map(r => `<tr><td>${fmt(r[0])}${r[0] > now ? ' <span style="opacity:.6">(ahead)</span>' : ''}</td><td>${r[1]}</td><td>${esc(r[2])}</td>
+    if ($('ev-table')) $('ev-table').querySelector('tbody').innerHTML = rows.map(r => `<tr><td>${fmt(r[0])}${r[0] > now ? ' <span style="opacity:.6">(ahead)</span>' : ''}</td><td>${r[1]}</td><td>${esc(r[2])}</td>
       <td>${r[3] ? `<a href="${esc(r[3])}" target="_blank" rel="noopener">${esc(r[4])}</a>` : esc(r[4])}</td></tr>`).join('')
       || '<tr><td colspan="4">No CME arrivals, X-class flares, proton events or storms in the last 30 days.</td></tr>';
     const lf = s.last_fetch || {}, newest = Math.max(0, ...Object.values(lf));
-    $('ev-note').textContent = `Checked ${newest ? fmt(newest) + ' ET' : '—'}. NASA DONKI lists are re-read about every 4 hours and NOAA flares hourly, so a new event can take a few hours to appear here.`;
+    if ($('ev-note')) $('ev-note').textContent = `Checked ${newest ? fmt(newest) + ' ET' : '—'}. NASA DONKI lists are re-read about every 4 hours and NOAA flares hourly, so a new event can take a few hours to appear here.`;
 
     const c = s.scorecard || {};
     const t6 = (c.targets || {}).m6 || {}, t7 = (c.targets || {}).m7 || {};
-    $('pr-stats').innerHTML = c.status === 'running' ? [
+    if ($('pr-stats')) $('pr-stats').innerHTML = c.status === 'running' ? [
       stat(c.days, 'Days scored so far'),
       stat(c.watches, 'Watches issued'),
       stat(pc(c.alarm_time_fraction || 0), 'Share of time on watch'),
@@ -97,11 +97,11 @@
       stat(t6.expected_hits ?? 0, 'M6+ expected by chance'),
       stat(`${t7.hits || 0} / ${t7.targets || 0}`, 'M7+ inside a watch'),
     ].join('') : stat('—', 'Scoring starts Nov 30, 2026 00:00 ET');
-    $('pr-note').textContent = c.status === 'running'
+    if ($('pr-note')) $('pr-note').textContent = c.status === 'running'
       ? `Scored live since ${fmt(c.start)} ET with the same rule (live spikes from this logger, shock arrivals from NASA DONKI; declustered quakes from the USGS feed). ${c.watches_complete} watch(es) finished, ${c.watches_without_m6} with no M6+. Early numbers swing a lot; it takes years of watches before this means anything.`
       : 'The live score has not started yet.';
     const per = (c.periods || []).slice().reverse();
-    $('pr-table').querySelector('tbody').innerHTML = per.map(v => `<tr><td>${fmt(v.start)}</td><td>${fmt(v.end)}</td><td>${esc(v.why.join(' + '))}</td><td class="num">${v.n_m6}</td><td class="num">${v.n_m7}</td><td>${v.status === 'open' ? '<span style="opacity:.6">open</span>' : 'done'}</td></tr>`).join('')
+    if ($('pr-table')) $('pr-table').querySelector('tbody').innerHTML = per.map(v => `<tr><td>${fmt(v.start)}</td><td>${fmt(v.end)}</td><td>${esc(v.why.join(' + '))}</td><td class="num">${v.n_m6}</td><td class="num">${v.n_m7}</td><td>${v.status === 'open' ? '<span style="opacity:.6">open</span>' : 'done'}</td></tr>`).join('')
       || '<tr><td colspan="6">No watches yet.</td></tr>';
-  }).catch(e => { $('ev-note').textContent = 'Live space-weather events are not available yet.'; });
+  }).catch(e => { if ($('ev-note')) $('ev-note').textContent = 'Live space-weather events are not available yet.'; });
 })();
