@@ -1,6 +1,6 @@
 {
-  "generated_et": "2026-12-10T19:49:02-05:00",
-  "generated_et_label": "2026-12-10 19:49:02 EST",
+  "generated_et": "2026-12-11T07:20:10-05:00",
+  "generated_et_label": "2026-12-11 07:20:10 EST",
   "method": {
     "elements": "JPL SBDB Query API osculating heliocentric elements, full precision",
     "integrator": "REBOUND IAS15, first-order GR via REBOUNDx when available",
@@ -518,45 +518,6 @@
         "dv_kms": -3.056957630409585e-05
       },
       "sbdb_orbit_id": "16",
-      "status": "ok"
-    },
-    {
-      "cd_tdb": "2026-Dec-11 12:14",
-      "cneos": {
-        "dist_au": 0.0024473011838213,
-        "dist_km": 366111.04606125574,
-        "jd_tdb": 2461386.009476923,
-        "orbit_id": "2",
-        "v_rel_kms": 19.4585209573733
-      },
-      "condition_code": 8,
-      "data_arc_days": 1.0,
-      "datetime_et": "2026-12-11 07:12",
-      "des": "2026 XE4",
-      "error": null,
-      "fullname": "(2026 XE4)",
-      "iso_et": "2026-12-11T07:12:29-05:00",
-      "predicted": {
-        "dist_au": 0.002447301162990823,
-        "epoch_jd": 2461383.5,
-        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
-        "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2461386.009476923,
-        "v_rel_kms": 19.458520968240187
-      },
-      "reasons": [
-        "within_0.01_au",
-        "closest_200"
-      ],
-      "residual": {
-        "ddist_au": -2.083047710016439e-11,
-        "ddist_km": -0.003116195019849703,
-        "dt_days": 0.0,
-        "dt_minutes": 0.0,
-        "dt_seconds": 0.0,
-        "dv_kms": 1.0866887834026784e-08
-      },
-      "sbdb_orbit_id": "JPL 2",
       "status": "ok"
     },
     {
@@ -7740,6 +7701,44 @@
         "dv_kms": 6.252955520480441e-05
       },
       "sbdb_orbit_id": "JPL 2",
+      "status": "ok"
+    },
+    {
+      "cd_tdb": "2031-Sep-01 00:46",
+      "cneos": {
+        "dist_au": 0.0149142308344821,
+        "dist_km": 2231137.1759668062,
+        "jd_tdb": 2463110.531783138,
+        "orbit_id": "5",
+        "v_rel_kms": 12.6462193102398
+      },
+      "condition_code": 4,
+      "data_arc_days": 3.0,
+      "datetime_et": "2031-08-31 20:45",
+      "des": "2025 DJ22",
+      "error": null,
+      "fullname": "(2025 DJ22)",
+      "iso_et": "2031-08-31T20:44:36-04:00",
+      "predicted": {
+        "dist_au": 0.014915814436806394,
+        "epoch_jd": 2461200.5,
+        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
+        "grid_seconds": 51.83999240398407,
+        "jd_tdb": 2463110.531783138,
+        "v_rel_kms": 12.646180537045886
+      },
+      "reasons": [
+        "closest_200"
+      ],
+      "residual": {
+        "ddist_au": 1.5836023242940533e-06,
+        "ddist_km": 236.90353574996124,
+        "dt_days": 0.0,
+        "dt_minutes": 0.0,
+        "dt_seconds": 0.0,
+        "dv_kms": -3.877319391420997e-05
+      },
+      "sbdb_orbit_id": "5",
       "status": "ok"
     },
     {
@@ -18124,13 +18123,13 @@
     "close_au": 0.01,
     "include_condition_code_0": true,
     "n_closest": 200,
-    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43556 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
+    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43568 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
   },
   "summary": {
     "abs_ddist_au_max": 3.9211255429718976e-05,
-    "abs_ddist_au_median": 4.0155529972690784e-07,
+    "abs_ddist_au_median": 4.041851619993042e-07,
     "abs_ddist_km_max": 5865.920319759772,
-    "abs_ddist_km_median": 60.0718178074457,
+    "abs_ddist_km_median": 60.46523960363046,
     "abs_dt_minutes_max": 18.14400002360344,
     "abs_dt_minutes_median": 0.0,
     "errors": [],
