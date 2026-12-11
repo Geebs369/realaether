@@ -8,7 +8,7 @@
   const TRIG = { spikes: 'Solar wind spikes', kp_storms: 'Geomagnetic storms (Kp ≥ 5)', bz_south: 'Strong southward IMF (Bz ≤ −10 nT)' };
   const SETS = { declustered: 'Declustered M4.5+', raw: 'All M4.5+ (raw)', m6: 'M6+ (raw)', energy_declustered: 'Energy, declustered' };
 
-  fetch('data/quake_baseline.json').then(r => r.json()).then(b => {
+  if ($('qb-stats')) fetch('data/quake_baseline.json').then(r => r.json()).then(b => {
     $('qb-period').textContent = b.period.start.slice(0, 4) + '–' + b.period.end.slice(0, 7);
     const P = b.results.spikes.declustered;
     $('qb-stats').innerHTML = [
@@ -60,7 +60,7 @@
     draw('spikes');
   }).catch(e => { $('qb-note').textContent = 'Could not load the 20-year test: ' + e; });
 
-  fetch('data/summary.json').then(r => r.json()).then(s => {
+  if ($('ql-stats')) fetch('data/summary.json').then(r => r.json()).then(s => {
     const q = s.quakes;
     if (!q) { $('ql-note').textContent = 'Earthquake logging starts with the next run.'; return; }
     const D = q.declustered, R = q.raw;
@@ -72,7 +72,7 @@
     ].join('');
     $('ql-note').textContent = D.spikes
       ? `Poisson p ≈ ${D.p_value} (declustered), ${R.p_value} (raw). The live record is short, so these numbers will move a lot; the 20-year test above is the one to read.`
-      : 'No solar wind spike with a complete 48-hour window yet in the live record, so there is nothing to tally. The 20-year test above already covers ' + 'thousands of spikes.';
+      : 'No solar wind spike with a complete 48-hour window yet in the live record, so there is nothing to tally. The 20-year test on the method page already covers ' + 'thousands of spikes.';
     const KIND = { speed_drop: 'speed drop', pdyn_drop: 'pressure drop', storm_end: 'storm-end lull' };
     const lullCol = (e) => {
       if (e.after_lull_h == null) return 'no';

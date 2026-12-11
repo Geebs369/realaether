@@ -104,7 +104,7 @@
     const ln = document.getElementById('lull-note');
     if (ln) {
       ln.textContent = (s.lulls || []).length
-        ? 'Flags use the 20-year mean rate for clusters and are only set once a window has finished. The live record is short, so these counts will move a lot; the 20-year downtick test further down the page is the one to read.'
+        ? 'Flags use the 20-year mean rate for clusters and are only set once a window has finished. The live record is short, so these counts will move a lot; the 20-year downtick test on the method page is the one to read.'
         : 'No lulls yet in the live solar-wind record (it only goes back a few days). Density for pressure drops starts once the feed has proton density; older back-filled hours have speed only.';
     }
     const r = s.rule;

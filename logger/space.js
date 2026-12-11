@@ -9,7 +9,7 @@
   const TL = { cme: 'CME arrival at Earth', xflare: 'X-class flare', sep: 'Proton event (S1+)' };
 
   // ---------- 20-year results (static file, rebuilt by hand when the test is re-run) ----------
-  fetch('data/quake_space.json').then(r => r.json()).then(b => {
+  if ($('sp-stats')) fetch('data/quake_space.json').then(r => r.json()).then(b => {
     const fam = b.family;
     const best = fam.reduce((a, x) => x.p_raw < a.p_raw ? x : a, fam[0]);
     const nT = (k) => Math.max(...fam.filter(x => x.trigger === k).map(x => x.n_triggers));
@@ -69,7 +69,7 @@
   }).catch(e => { $('sp-foot').textContent = 'Could not load the 20-year results: ' + e; });
 
   // ---------- live events and the prospective scorecard ----------
-  fetch('data/space_events.json').then(r => r.json()).then(s => {
+  if ($('ev-table')) fetch('data/space_events.json').then(r => r.json()).then(s => {
     const now = Date.now() / 1000, lo = now - 30 * 86400;
     // latest model run per CME for predicted arrivals
     const pred = {};

@@ -36,12 +36,8 @@
   </header>
 
   <main>
-    <section class="card span12">
-      <p class="proof-note"><b>Testing, not proof.</b> This page logs every solar wind speed spike, every solar-wind lull (a sharp drop, or the quiet after a geomagnetic storm),
-        and every U.S. volcano alert-level change, using rules fixed before looking at the results. A spike match only means the two happened within <span id="win">48</span> hours of each other.
-        A lull is flagged if a quake cluster, an M6+, or a raised volcano alert follows in the 0–48 hour or 2–7 day window after it — the same windows used in the 20-year test.
-        These events are common, so some matches happen by pure chance. The tallies below show how many matches chance alone would give.
-        Only a long record that beats chance by a wide margin would be worth a closer look, and even then it would not show cause.</p>
+    <section class="card span12" id="intro"><span id="win" hidden>48</span>
+      <p class="proof-note"><b>Testing, not proof.</b> We log solar-wind spikes, lulls and CME arrivals next to USGS volcano alert changes and M4.5+ earthquakes, and test whether they line up more often than chance would give. Rules were fixed before looking at results.</p>
     </section>
 
     <section class="card span8">
@@ -49,7 +45,6 @@
       <div class="chart-box"><canvas id="chart"></canvas></div>
       <p class="note">Line: hourly median solar wind speed (km/s). Gold diamonds: spike starts. Cyan diamonds: lull starts (speed or pressure drops, or a post-storm quiet). Triangles: volcano alert changes, colored by the new aviation color code (pointing up = raised, down = lowered). Red dots: M6+ earthquakes worldwide. Magenta stars: CME / shock arrivals at Earth (NASA DONKI). White crosses: X-class flares. Green squares: solar proton events. Times are Eastern (24-hour).</p>
     </section>
-
     <section class="card span4">
       <h2>Running tally</h2>
       <div class="stats" id="tally"></div>
@@ -57,20 +52,17 @@
       <h2 style="margin-top:16px">Elevated now (USGS)</h2>
       <div id="elevated" class="note">Loading…</div>
     </section>
-
     <section class="card span12">
       <h2>Volcano alert changes</h2>
       <div class="table-wrap"><table id="changes"><thead><tr><th>When (ET)</th><th>Volcano</th><th>Observatory</th><th>Change</th><th>Nearest spike</th><th>Match (±<span class="winh">48</span> h)</th><th>Lull in the 7 d before?</th><th>Notice</th></tr></thead><tbody></tbody></table></div>
     </section>
-
     <section class="card span12">
       <h2>Solar wind spikes</h2>
       <div class="table-wrap"><table id="spikes"><thead><tr><th>Start (ET)</th><th>Baseline</th><th>Speed</th><th>Rise</th><th>24 h peak</th><th>Rule</th></tr></thead><tbody></tbody></table></div>
     </section>
-
     <section class="card span12" id="lulls">
       <h2>Solar wind lulls</h2>
-      <p class="note">A lull is a sharp 24-hour drop in solar wind speed or dynamic pressure, or the first quiet (Kp ≤ 2) after a geomagnetic storm (Kp ≥ 5). The thresholds are the same ones used in the 20-year downtick test below, frozen in advance. A lull is <b>flagged</b> only after a window has fully elapsed, and only if a declustered M4.5+ quake cluster, an M6+, or a raised U.S. volcano alert falls in that window. Charge-then-release is a speed drop that followed three days of unusually fast wind.</p>
+      <p class="note">A lull is a sharp 24-hour drop in solar wind speed or pressure, or the first quiet after a geomagnetic storm. A lull is <b>flagged</b> if a quake cluster, an M6+ or a raised U.S. volcano alert follows in the 0–48 hour or 2–7 day window.</p>
       <div class="stats" id="lull-stats"></div>
       <p class="note" id="lull-note"></p>
       <div class="table-wrap"><table id="lull-table"><thead><tr>
@@ -78,209 +70,61 @@
         <th>0–48 h</th><th>Days 2–7</th>
       </tr></thead><tbody></tbody></table></div>
     </section>
-
     <section class="card span12" id="quakes">
       <h2>Earthquakes × solar wind</h2>
-      <p class="proof-note"><b>Do solar wind spikes come before more earthquakes? Our 20-year test says no.</b> This idea is popularized by space-weather commentator Stephen Burns, among others; here we test it.
-        Mainstream seismology has found no robust link between space weather and earthquakes (for example <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50211" rel="noopener">Love &amp; Thomas 2013, <i>Geophysical Research Letters</i></a>).
-        We test it anyway, in the open, with rules fixed before looking. Big quakes are followed by many aftershocks, so we count quakes two ways:
-        <b>raw</b> (every M4.5+ quake) and <b>declustered</b> (aftershocks and foreshocks removed with the standard Gardner–Knopoff windows).
-        The main test was chosen before running it: declustered M4.5+ quakes in the 48 hours after each solar wind spike.</p>
-      <h2 style="margin-top:16px">20-year test (<span id="qb-period">2006–2026</span>)</h2>
-      <div class="stats" id="qb-stats"></div>
-      <p class="note" id="qb-note"></p>
-      <div class="filters" id="qb-btns" style="margin:10px 0 6px"></div>
-      <div class="chart-box"><canvas id="qchart"></canvas></div>
-      <p class="note">Superposed epoch view: the average number of declustered M4.5+ quakes worldwide per day, lined up on day 0 = the trigger (spike or storm start).
-        Shaded band: the range (2.5–97.5%) you get by sliding the same triggers to random times 1,000 times. A real effect would show as a bump above the band just after day 0.</p>
-      <div class="table-wrap"><table id="qb-table"><thead><tr><th>Trigger</th><th>Quakes counted</th><th>Triggers</th><th>Per 48 h after trigger</th><th>Random-time average</th><th>Ratio</th><th>p (one-sided)</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="qb-foot"></p>
-      <h2 style="margin-top:16px">20-year test: downticks and lulls (<span id="dt-period">2006–2026</span>)</h2>
-      <p class="proof-note"><b>Do drops, or the quiet after a storm, come before more earthquakes?</b> The idea is a weather analogy: energy builds up, then a lull or release might trigger events. We tested four pre-set triggers (a 24-hour speed drop of at least 100 km/s, a sharp dynamic-pressure drop, the first Kp ≤ 2 after a Kp ≥ 5 storm, and a speed drop after three fast days) in two windows (0–48 hours and days 2–7). Eight tests, Bonferroni bar p &lt; 0.00625. The main numbers are in the table; none passed the bar.</p>
-      <div class="stats" id="dt-stats"></div>
-      <p class="note" id="dt-note"></p>
-      <div class="filters" id="dt-btns" style="margin:10px 0 6px"></div>
-      <div class="chart-box"><canvas id="dchart"></canvas></div>
-      <p class="note">Same superposed-epoch view as above, now lined up on downticks and storm-end lulls (spikes are included so you can compare). A real effect would show as a bump above the band just after day 0, or in days 2–7.</p>
-      <div class="table-wrap"><table id="dt-table"><thead><tr><th>Trigger</th><th>Window</th><th>Triggers</th><th>Declustered M4.5+ after</th><th>Random-time average</th><th>Ratio</th><th>p (one-sided)</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="dt-foot"></p>
-      <h2 style="margin-top:16px" id="m7">20-year test: the largest quakes (M7+)</h2>
-      <p class="proof-note"><b>Do the biggest earthquakes follow solar-wind spikes? No.</b> The claim is often stated for the largest quakes only, so we repeated the test on the 274 declustered M7+ mainshocks from 2006 to November 2026.
-        In the 48 hours after 1,805 spikes we counted 137 M7+ mainshocks against 129 expected by chance (ratio 1.06, p = 0.29); in days 2–7, 422 against 451 (ratio 0.94, p = 0.87).
-        Storm onsets (ratio 0.95 and 0.91) and storm-end lulls (0.91 and 0.91) show no excess either; none of the six tests reaches even p &lt; 0.05 before correction.
-        About a third of M7+ mainshocks (33.6%) had a spike in the 48 hours before, but 31.7% would by chance alone (p = 0.27). With only 274 events this rules out a strong effect, not a tiny one.
-        <a href="methods.html#m7">Method</a> · <a href="data/quake_m7.json">quake_m7.json</a></p>
       <h2 style="margin-top:16px">Live record (since this logger started)</h2>
       <div class="stats" id="ql-stats"></div>
       <p class="note" id="ql-note"></p>
       <h2 style="margin-top:16px">Recent M6+ earthquakes</h2>
       <div class="table-wrap"><table id="qbig"><thead><tr><th>When (ET)</th><th>Magnitude</th><th>Depth</th><th>Where</th><th>Spike in the 48 h before?</th><th>Lull in the 7 d before?</th><th>USGS</th></tr></thead><tbody></tbody></table></div>
-      <p class="note"><b>No AI is used here.</b> This test is plain statistics on public catalogs, and every number can be checked from the raw data below.</p>
     </section>
 
     <section class="card span12" id="space">
-      <h2>CMEs, X-class flares and proton storms</h2>
-      <p class="proof-note"><b>Do coronal mass ejections (CMEs), big solar flares or solar proton storms come before more earthquakes? Our 20-year test says no.</b>
-        CMEs drive the strongest geomagnetic storms, so they are the obvious next thing to check after solar-wind spikes. We tested three kinds of event against declustered M4.5+ and M7+ quakes,
-        in the same two windows as everywhere else on this page (0–48 hours and days 2–7 after the event): CME arrivals at Earth (the Richardson &amp; Cane near-Earth ICME list, 2006 to July 2026),
-        GOES X-class flares, and NOAA proton events (≥ 10 pfu at &gt;10 MeV). The twelve tests were fixed before running them, with one multiple-test correction across all twelve.</p>
-      <div class="stats" id="sp-stats" style="margin-top:12px"></div>
-      <div class="table-wrap"><table id="sp-table"><thead><tr><th>Event</th><th>Quakes</th><th>Window</th><th>Events</th><th>Quakes after</th><th>Expected by chance</th><th>Ratio</th><th>p (raw)</th><th>p (corrected)</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="sp-foot"></p>
-
-      <h2 style="margin-top:16px">Recent events (last 30 days)</h2>
+      <h2>Recent events (last 30 days)</h2>
       <p class="note">Observed CME-driven shock arrivals at Earth, X-class flares, proton events and storms, plus NASA model forecasts of CME arrivals in the next few days. Arrivals appear as stars on the timeline chart above.</p>
       <div class="table-wrap"><table id="ev-table"><thead><tr><th>When (ET)</th><th>Event</th><th>Details</th><th>Source</th></tr></thead><tbody><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
       <p class="note" id="ev-note"></p>
-
-      <h2 style="margin-top:16px">Positive control: the tides</h2>
-      <p class="proof-note"><b>Can this method see an effect we already expect? Here, no.</b> The Sun and Moon flex the crust a little, strongest near new and full moon, and some studies find a small rise in quakes at high tidal stress.
-        If our setup were sensitive, it should see that. We split every hour since 2006 into quarters by tidal strength (a Sun + Moon tide proxy) and checked whether quakes favor the strongest quarter.</p>
-      <div class="stats" id="tide-stats" style="margin-top:12px"></div>
-      <p class="note" id="tide-note"></p>
-
-      <h2 style="margin-top:16px">Quake-watch scorecard: testing the claim, not a forecast</h2>
-      <p class="proof-note"><b>Not an earthquake forecast. See the <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a> for real earthquake hazard information.</b>
-        People who say solar activity predicts quakes are making a forecast claim, so we score it like one. The rule is set in advance: after every solar-wind spike or CME arrival, call a 48-hour "quake watch."
-        A rule with real skill would catch more big quakes than its share of time on watch. A rule with no skill catches about the same share.</p>
-      <div class="stats" id="sc-stats" style="margin-top:12px"></div>
-      <p class="note" id="sc-note"></p>
-      <div class="chart-box"><canvas id="molchan"></canvas></div>
-      <p class="note">Molchan diagram: each point is the same rule with a different watch length (6 hours to 7 days; the larger dot is the pre-set 48 hours). The dashed line is pure chance.
-        Points well below the line would mean skill. Points on the line mean the rule does no better than a coin weighted by the time on watch.</p>
-      <h2 style="margin-top:16px">Live score (from Nov 30, 2026)</h2>
-      <div class="stats" id="pr-stats"></div>
-      <p class="note" id="pr-note"></p>
-      <div class="table-wrap"><table id="pr-table"><thead><tr><th>Watch start (ET)</th><th>Ends (ET)</th><th>Why</th><th>M6+</th><th>M7+</th><th>Status</th></tr></thead><tbody></tbody></table></div>
-      <p class="note"><a href="methods.html#space">Method</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a></p>
     </section>
 
-    <section class="card span12" id="solar-time">
-      <h2>More 20-year tests: time of day, and a 27-day rhythm</h2>
-      <p class="proof-note"><b>Do quakes favor the day side, or follow the Sun's 27-day rotation? No.</b> We took the 147,752 M4.5+ quakes of 2006 to 2025 from the USGS catalog and removed aftershocks with the Gardner–Knopoff windows, leaving 45,562 mainshocks. Each was tagged with its local solar time and whether the Sun was above the horizon there. Hours with solar wind of 500 km/s or more ("spike", 8,889 quakes) were compared with hours under 400 km/s ("quiet", 23,009 quakes). The null shifted the solar-wind record by whole multiples of 27 days 1,000 times, which keeps the Sun's rotation pattern intact. Sanity check: 49.4% of quakes happen with the Sun up (day/night ratio 0.977), so the catalog shows no big day/night detection bias.</p>
-      <div class="stats" id="c-stats" style="margin-top:12px">
-        <div class="stat"><b>0.495 vs 0.495</b><span>Day-side share, spike vs quiet (p = 0.98)</span></div>
-        <div class="stat"><b>−0.39° vs −0.54°</b><span>Mean Sun elevation (p = 0.76)</span></div>
-        <div class="stat"><b>D = 0.011</b><span>Local solar time histogram, KS test (p = 0.47)</span></div>
-      </div>
-      <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Quakes</th><th>Count</th><th>27.3-day Schuster p</th><th>Rank among 2,001 periods</th><th>13.6-day p</th><th>Rank</th></tr></thead><tbody>
-        <tr><td>M4.5+</td><td>45,562</td><td>0.037</td><td>0.06</td><td>0.18</td><td>0.21</td></tr>
-        <tr><td>M6+</td><td>1,863</td><td>0.25</td><td>0.26</td><td>0.20</td><td>0.20</td></tr>
-        <tr><td>M7+</td><td>261</td><td>0.45</td><td>0.45</td><td>0.42</td><td>0.42</td></tr>
-      </tbody></table></div>
-      <p class="note">Schuster test for a repeating rhythm at the Sun's 27.27-day rotation period and its half. "Rank" is the share of 2,001 periods between 10 and 60 days that looked as strong or stronger, so a rank of 0.06 means about 1 in 16 arbitrary periods does as well. The M4.5+ 27-day result is nominally p = 0.037 but is not significant once you count how many periods we could have picked, and the test overstates significance when some clustering survives declustering. It also fades for bigger quakes, the opposite of a real trigger. "Spike" here is our own definition (hourly speed of 500 km/s or more) and may differ from the spike rule used elsewhere on this page. <b>Verdict: no detectable solar-wind link.</b></p>
-      <img src="data/quakes_solarwind.png" alt="Left: histogram of local solar time of declustered quakes during solar-wind spikes and quiet periods, nearly identical. Right: Schuster periodogram for M4.5+, M6+ and M7+ quakes between 10 and 60 days with the 13.6 and 27.3 day periods marked." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)">
-    </section>
-
-    <section class="card span12" id="small-quakes">
-      <h2>Smaller quakes, smaller solar-wind inputs?</h2>
-      <p class="proof-note"><b>Do weaker solar-wind inputs go with smaller quakes, and stronger ones with bigger quakes? Not in this test.</b> If the idea were true, quake rates should rise or fall in a steady way as solar-wind speed goes up, and the pattern should differ by magnitude. We counted declustered quakes per day (Gardner–Knopoff) in five solar-wind speed bins (2006 to 2025), separately for California and Japan, by magnitude band. We started each region's catalog at its completeness magnitude (found by maximum curvature plus 0.2): M2.8 for California and M4.6 for Japan, so the smallest California band starts at 2.8, not 2.5. The trend is judged by a slope against the speed bin, with a null that shifts the solar-wind record in 27-day blocks.</p>
-      <div class="filters" id="se-btns" style="margin:10px 0 6px"></div>
-      <div class="table-wrap" style="max-height:none"><table id="se-table"><thead></thead><tbody></tbody></table></div>
-      <p class="note" id="se-note"></p>
-      <img src="data/smallquakes_rate_vs_speed.png" alt="Quake rate relative to the average in each solar wind speed bin, for California in three magnitude bands and for Japan in one band. The lines wander without a consistent trend." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>Result:</b> no slope is significant (smallest p = 0.096, California M2.8–3.5), and the slopes do not step up or down with magnitude. The small upward bump in the smallest California band comes almost entirely from the fastest bin, over 650 km/s. Japan is shown only for M4.6+ because its catalog from this source is not complete at smaller sizes (JMA data was not used). <b>No dose-response seen.</b> Data: <a href="data/smallquakes_binned.json">smallquakes_binned.json</a></p>
-    </section>
-
-    <section class="card span12" id="moon">
-      <h2>The Moon: lunar phase, tides, quakes and eruptions</h2>
-      <p class="proof-note"><b>Do quakes or eruptions favor a lunar phase or the fortnightly spring-neap tide cycle? Not in our data.</b> Earth tides flex the crust a little, strongest near new and full moon (spring tides). A few studies report a small tidal effect on shallow thrust quakes (Cochran et al. 2004) and a tendency for the largest quakes to start at high tidal stress (Ide et al. 2016). We checked the lunar phase of declustered global quakes from 2006 to 2025 (M4.5+, M6+ and M7+, from the USGS catalog), of Global CMT shallow (under 40 km) thrust, normal and strike-slip quakes of Mw 5.5+ (2006 to 2020, aftershocks removed), and of 702 volcanic eruption starts (Smithsonian Global Volcanism Program, 2006 to 2025). The Schuster test asks whether events pile up at one phase of the cycle. We tested the 29.5-day lunar cycle and the 14.8-day spring-neap cycle, and also counted events within 2 days of new or full moon against the 27.1% expected by chance. This checks lunar phase only. It does not compute the actual tidal stress at each fault.</p>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table id="mn-table"><thead><tr><th>Events</th><th>Count</th><th>Lunar-cycle p</th><th>Fitted swing</th><th>Spring-neap p</th><th>Fitted swing</th><th>Within 2 d of new/full</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="mn-note"></p>
-      <div class="filters" id="mn-btns" style="margin:10px 0 6px"></div>
-      <div class="chart-box"><canvas id="mn-phase"></canvas></div>
-      <p class="note">Event rate in each 30° slice of the lunar cycle, relative to the average (1.0). A real lunar effect would show as a steady hump; random scatter shows as wiggles around the line.</p>
-      <h2 style="margin-top:16px">Moon now, and the eruption track for 2025</h2>
-      <div class="stats" id="mn-now"></div>
-      <div class="chart-box" style="margin-top:10px"><canvas id="mn-track"></canvas></div>
-      <p class="note">The line is the spring-neap tide cycle through 2025 (top = spring tide, near new or full moon; bottom = neap tide, near the quarters). Gold dots are eruption starts reported to the Global Volcanism Program, placed on the line where each began. This is a separate panel because the live timeline above only covers a few days, too short to show a lunar cycle. Moon position is computed in your browser with a low-precision series (about 0.3° accuracy).</p>
-      <h2 style="margin-top:16px">The Moon day by day, next to the nightly quake log</h2>
+    <section class="card span12" id="moon-daily">
+      <h2>The Moon day by day, next to the nightly quake log</h2>
       <div class="stats" id="mt-stats"></div>
       <div class="chart-box" style="margin-top:10px"><canvas id="mt-track"></canvas></div>
       <p class="note" id="mt-note"></p>
-      <img src="data/moon_quakes_volcanoes.png" alt="Left: relative event rate by lunar phase for M4.5+ quakes, M7+ quakes, shallow thrust quakes and volcanic eruption starts, all near 1.0. Right: fitted modulation amplitudes compared with the chance bound." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>Result:</b> every effect is within chance except one nominal flag. The M7+ lunar-cycle test gives p = 0.024, but that is one of about 24 tests, so about one such result is expected by luck, and the same M7+ quakes are not more common near spring tides (22% against 27% expected). Shallow thrust quakes show a swing of 6.9% in the lunar cycle (p = 0.39), smaller than the 12% a sample this size could hide, so this test cannot rule out a small effect. The all-quake and volcano swings are 1 to 9% (p = 0.18 to 0.93 across the other tests). <b>Verdict: no detectable lunar or tidal effect in this phase test; a small tidal effect of a few percent, like the published ones, is below what these counts can resolve.</b> Credits: earthquakes, USGS ComCat (public domain); focal mechanisms, Global CMT Project (Dziewonski, Ekström and Nettles); eruptions, Global Volcanism Program, Smithsonian Institution (volcano.si.edu). <a href="data/moon_phase.json">moon_phase.json</a></p>
+    </section>
+
+    <section class="card span12" id="tested">
+      <h2>What we've tested so far</h2>
+      <div class="table-wrap" style="max-height:none"><table id="tested-table"><thead><tr><th>Test</th><th>Verdict</th></tr></thead><tbody>
+        <tr><td>Solar-wind spikes and storms vs quakes, 20-year test (2006–2026)</td><td>Chance</td></tr>
+        <tr><td>Solar-wind drops and lulls vs quakes</td><td>Chance</td></tr>
+        <tr><td>Largest quakes (M7+) after spikes</td><td>Chance</td></tr>
+        <tr><td>CMEs, X-class flares and proton storms vs quakes</td><td>Chance</td></tr>
+        <tr><td>Quake-watch scoring of the forecast claim</td><td>No skill</td></tr>
+        <tr><td>Time of day and the Sun's 27-day rhythm</td><td>Chance</td></tr>
+        <tr><td>Smaller quakes vs solar-wind speed</td><td>No dose-response</td></tr>
+        <tr><td>Quiet space weather before big quakes (lull test)</td><td>Chance</td></tr>
+        <tr><td>Lunar phase and spring-neap tides</td><td>Chance, except a weak M7+ hint (p = 0.024, one of about 24 tests)</td></tr>
+        <tr><td>Do big quakes cluster in time?</td><td>Small excess at 1–3 days, likely leftover aftershocks; random over months to years</td></tr>
+        <tr><td>Solar cycle vs quakes and eruptions (1900–2026)</td><td>Chance</td></tr>
+        <tr><td>Forecast model, space weather vs quakes (2010–2026)</td><td>No better than chance. <a href="../space-weather/">See Sun → Earth →</a></td></tr>
+      </tbody></table></div>
+      <p class="note">Full numbers, charts and methods: <a href="methods.html#details">method and detailed results →</a></p>
     </section>
 
     <section class="card span12" id="nightly-scorecard">
       <h2>Nightly space-weather scorecard</h2>
-      <p class="proof-note"><b>Not a forecast.</b> A computer at our home lab scores the claim every night. A "trigger day" is a day with observed solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival at Earth. We then ask how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after trigger days compared with other days. This panel is a <b>static snapshot</b> of that record and only updates when we refresh the site.</p>
-      <div class="stats" id="ns-stats" style="margin-top:12px"></div>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table id="ns-table"><thead><tr><th>Window</th><th>Days scored</th><th>Hits</th><th>False alarms</th><th>Misses</th><th>Quiet, no quake</th><th>Quake after trigger</th><th>Quake after other days</th><th>Fisher p</th></tr></thead><tbody></tbody></table></div>
-      <p class="note" id="ns-note"></p>
-      <p class="note">Data: NOAA SWPC (real-time solar wind, forecasts), NASA OMNI2 (solar wind history), GFZ Potsdam (Kp), NASA DONKI (CME shock arrivals), USGS ComCat (earthquakes, public domain). <a href="data/scorecard.json">scorecard.json</a></p>
-    </section>
-
-    <section class="card span12" id="lull-test">
-      <h2>The lull test: do big quakes follow quiet space weather?</h2>
-      <p class="proof-note"><b>The idea:</b> the largest quakes tend to arrive right after a lull, a stretch of unusually calm space weather. <b>We tested it, and the answer is no.</b> For 2,808 independent M6.5+ earthquakes from 1932 to 2026 (aftershocks removed with the standard Gardner-Knopoff method, USGS catalog), we measured the space weather in the 3 days before each one and in the 4 days before that: the Kp geomagnetic index (GFZ Potsdam, since 1932), solar-wind speed (NASA OMNI2, since 1963) and CME counts (SOHO/LASCO catalog, since 1996). Then we asked how often random dates look as quiet. To keep it fair, the random dates are the real quake calendar slid to a random starting point 20,000 times, so storm clustering and the sunspot cycle are preserved. <b>Testing, not proof.</b></p>
-      <div class="stats" style="margin-top:12px">
-        <div class="stat"><b>2,808</b><span>M6.5+ mainshocks, 1932 to 2026</span></div>
-        <div class="stat"><b>-1.2%</b><span>Mean Kp in the 3 days before, against random dates (p = 0.42)</span></div>
-        <div class="stat"><b>-1.7%</b><span>Peak Kp in the 3 days before (p = 0.07)</span></div>
-        <div class="stat"><b>0 of 24</b><span>tests that pass the multiple-comparisons bar (p under 0.002)</span></div>
-      </div>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table><thead><tr><th>What was measured before each quake</th><th>Quakes</th><th>Before quakes</th><th>Random dates</th><th>z</th><th>p</th></tr></thead><tbody>
-        <tr><td>Mean Kp, 0-3 days before</td><td>2,808</td><td>2.145</td><td>2.172</td><td>-0.87</td><td>0.42</td></tr>
-        <tr><td>Mean Kp, 3-7 days before</td><td>2,808</td><td>2.171</td><td>2.172</td><td>-0.02</td><td>0.99</td></tr>
-        <tr><td>Peak Kp, 0-3 days before</td><td>2,808</td><td>4.19</td><td>4.27</td><td>-1.77</td><td>0.07</td></tr>
-        <tr><td>Peak Kp, 3-7 days before</td><td>2,808</td><td>4.53</td><td>4.54</td><td>-0.23</td><td>0.84</td></tr>
-        <tr><td>Kp relative to that year's normal, 3-7 days before</td><td>2,808</td><td>+0.034</td><td>0.000</td><td>+2.22</td><td>0.027 (busier, not quieter)</td></tr>
-        <tr><td>Quakes preceded by a bottom-10% quiet Kp window, 0-3 days</td><td>2,808</td><td>10.9%</td><td>10.0%</td><td>+1.11</td><td>0.29</td></tr>
-        <tr><td>Mean solar-wind speed, 0-3 days (km/s)</td><td>2,001</td><td>430.6</td><td>434.0</td><td>-1.39</td><td>0.16</td></tr>
-        <tr><td>Mean solar-wind speed, 3-7 days (km/s)</td><td>2,001</td><td>434.9</td><td>433.9</td><td>+0.43</td><td>0.67</td></tr>
-        <tr><td>CMEs, 0-3 days</td><td>1,046</td><td>11.8</td><td>11.7</td><td>+0.17</td><td>0.87</td></tr>
-        <tr><td>CMEs, 3-7 days</td><td>1,046</td><td>15.3</td><td>15.6</td><td>-1.23</td><td>0.22</td></tr>
-        <tr><td>Wide, fast CMEs, 0-3 days</td><td>1,046</td><td>0.60</td><td>0.62</td><td>-0.53</td><td>0.59</td></tr>
-      </tbody></table></div>
-      <img src="data/lull_test.png" alt="Four panels: Kp around M6.5+ quakes with the random-date band, the observed mean Kp against its null distribution, the share of days followed by an M6.5+ quake after quiet, locally quiet and stormy days, and the z-score of every test." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>The flip side.</b> Is an M6.5+ more likely in the 7 days after a quiet day (daily Kp in the bottom 10%)? It is followed by one 44.4% of the time, against 42.0% for other days (rate ratio 1.06). A plain Fisher exact test on those counts gives p = 0.009, which looks interesting, but it treats overlapping 7-day windows as independent. With the same shifted-calendar null used above, p = 0.30. Measured against each year's own normal, the numbers are 42.7% against 42.2% (p = 0.65). There is no flip-side signal either.</p>
-      <p class="note"><b>Result:</b> before big quakes the space weather looks like the space weather before random dates, in Kp, solar wind and CME counts alike. The largest swing in the "lull" direction is 1.7% lower peak Kp (p = 0.07), and the only nominal p-value under 0.05 (0.027) points the other way. <b>We ran 24 tests (22 window tests and 2 for the flip side), so we require p under 0.002; nothing comes close.</b> With about 30 declustered M6.5+ per year, any 7-day window already has a 42% chance of containing one, so this test would miss an effect smaller than roughly 10% in the rate. This does not rule out a tiny effect, and it says nothing about mechanism. Credits: GFZ Potsdam (Kp), NASA OMNI2 and the SOHO/LASCO CME catalog (NASA/CUA/NRL, CDAW), USGS ComCat (public domain). CME counts come from the LASCO catalog because NASA DONKI's free access key limits bulk requests too tightly. <a href="data/lull.json">lull.json</a></p>
-    </section>
-
-    <section class="card span12" id="clustering">
-      <h2>Do big quakes cluster in time?</h2>
-      <p class="proof-note"><b>The idea:</b> big earthquakes come in bursts, beyond ordinary aftershocks. <b>Our test: a small excess at the one-to-three-day scale and nothing over months and years.</b> We took the declustered global catalog from 1950 to 2026 (2,360 M6.5+ and 858 M7+ mainshocks, USGS) and compared the gaps between quakes with a random (Poisson) process. If quakes were perfectly random, the spread of gaps would match a coefficient of variation (CV) of 1.00. We also counted close pairs (Ripley-style K), checked burstiness over windows from a week to two years (Allan factor), and ran the same checks on the raw catalog with aftershocks left in. <b>Testing, not proof.</b></p>
-      <div class="stats" style="margin-top:12px">
-        <div class="stat"><b>1.06</b><span>Gap spread (CV) for M6.5+ mainshocks; 1.00 is random</span></div>
-        <div class="stat"><b>About 60</b><span>extra M6.5+ pairs within one day of each other, beyond about 200 expected</span></div>
-        <div class="stat"><b>1.16</b><span>Same CV with aftershocks left in</span></div>
-        <div class="stat"><b>None</b><span>excess in month-to-two-year windows</span></div>
-      </div>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table><thead><tr><th>Catalog, 1950-2026</th><th>Quakes</th><th>Gap spread (CV)</th><th>p vs random</th><th>Pairs within 1 day vs random</th><th>Pairs within 30 days</th></tr></thead><tbody>
-        <tr><td>M6.5+ mainshocks (declustered)</td><td>2,360</td><td>1.06</td><td>0.004</td><td>1.31x (p 0.0002)</td><td>1.08x</td></tr>
-        <tr><td>M7+ mainshocks (declustered)</td><td>858</td><td>1.09</td><td>0.007</td><td>1.34x (p 0.055)</td><td>1.06x</td></tr>
-        <tr><td>M6.5+ raw, aftershocks in</td><td>3,157</td><td>1.16</td><td>0.0002</td><td>2.30x</td><td>1.34x</td></tr>
-      </tbody></table></div>
-      <img src="data/clustering.png" alt="Four panels: declustered M6.5+ mainshocks per year against a Poisson range, Allan factor by window length, excess close pairs by separation, and the gap-spread coefficient of variation against its random range." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>Result:</b> the declustered catalog still has a small excess of quakes that follow each other within a day or two (CV 1.06, p = 0.004). The raw catalog is far more clustered, as expected, because aftershocks are in it. At windows of 30 days to two years the declustered catalog looks random: the Allan factor stays between 0.94 and 1.05, apart from a single nominal 1.67 at one year (p = 0.027, which does not survive the roughly 50 tests we ran). A "declustering-aware" random catalog, put through the same filter, gives CV 0.996, so the filter does not create this signal. <b>Our reading:</b> the residual one-to-three-day excess is most likely leftover aftershocks and neighboring triggered events that the Gardner-Knopoff distance windows (about 60 km at M6.5) miss, not evidence of long-range bursts. Nothing here forecasts the next big quake. Credits: USGS ComCat (public domain). <a href="data/clustering.json">clustering.json</a></p>
-    </section>
-
-    <section class="card span12" id="solar-cycle">
-      <h2>The solar cycle: quakes and eruptions by sunspot phase</h2>
-      <p class="proof-note"><b>The idea:</b> big quakes and eruptions follow the 11-year sunspot cycle. <b>We tested it, and found nothing.</b> We split 1900 to 2026 (twelve sunspot cycles, SILSO monthly sunspot number) into solar minimum, rising, maximum and declining phases and counted M7+ earthquakes (1,401 declustered, USGS) and VEI 3+ volcanic eruption starts (373, Smithsonian Global Volcanism Program) in each. <b>Testing, not proof.</b></p>
-      <div class="stats" style="margin-top:12px">
-        <div class="stat"><b>10.8 to 11.7</b><span>M7+ quakes per year, in every phase of the cycle</span></div>
-        <div class="stat"><b>2.6 to 3.2</b><span>VEI 3+ eruption starts per year across phases</span></div>
-        <div class="stat"><b>+0.04 / -0.01</b><span>Correlation of yearly M7+ quakes / eruptions with sunspot number</span></div>
-        <div class="stat"><b>Declining</b><span>Solar Cycle 25: peak about 161 in Oct 2024, now about 85 and falling</span></div>
-      </div>
-      <div class="table-wrap" style="max-height:none;margin-top:12px"><table><thead><tr><th>Events per year</th><th>Solar minimum</th><th>Rising</th><th>Solar maximum</th><th>Declining</th><th>Chance of this much spread</th></tr></thead><tbody>
-        <tr><td>M7+ quakes (declustered)</td><td>11.1</td><td>11.1</td><td>11.7</td><td>10.8</td><td>p = 0.87</td></tr>
-        <tr><td>M7+ quakes (raw, aftershocks in)</td><td>12.9</td><td>12.8</td><td>13.5</td><td>12.4</td><td>p = 0.88</td></tr>
-        <tr><td>VEI 3+ eruption starts</td><td>2.58</td><td>2.86</td><td>3.21</td><td>3.05</td><td>p = 0.79</td></tr>
-      </tbody></table></div>
-      <img src="data/solar_cycle.png" alt="Top: smoothed sunspot number 1900 to 2026 shaded by cycle phase with M7+ quakes marked. Bottom: M7+ quake and eruption rates by phase, and correlation against a shifted-date null." style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px">
-      <p class="note"><b>Result:</b> the quake rate is flat across the cycle (the swing between the quietest and busiest phase is 5%, p = 0.68). Eruption starts run 24% higher at solar maximum than at solar minimum, but that is within chance (p = 0.18) and the eruption record also gets more complete over time. Year-by-year correlations with sunspot number are near zero: M7+ quakes rho = +0.04 (p = 0.80), eruptions rho = -0.01 (p = 0.95), or -0.12 (p = 0.26) with the slow record-keeping trend removed; a second null built from randomized sunspot series agrees. We ran 9 tests, so a result would need p under 0.006. Phases are defined by the smoothed sunspot number, with minimum and maximum meaning one year either side of the turning point. <b>On the current cycle:</b> Solar Cycle 25 began in December 2019 and peaked in October 2024, so it is in its declining phase now, not at its peak. Twelve cycles cannot rule out an effect of a few percent. Credits: SILSO / Royal Observatory of Belgium (sunspots), USGS ComCat (public domain), Global Volcanism Program, Smithsonian Institution (volcano.si.edu). <a href="data/solar_cycle.json">solar_cycle.json</a></p>
+      <p class="note" id="ns-line">Loading…</p>
+      <div hidden aria-hidden="true"><div id="ns-stats"></div><table id="ns-table"><tbody></tbody></table><p id="ns-note"></p></div>
     </section>
 
     <section class="card span12" id="method">
-      <h2>Method</h2>
-      <p class="note">Spike rule, match window and chance calculation are fixed in advance. <a href="methods.html">See full method →</a></p>
-      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a> · <a href="data/scorecard.json">scorecard.json</a> · <a href="data/lull.json">lull.json</a> · <a href="data/clustering.json">clustering.json</a> · <a href="data/solar_cycle.json">solar_cycle.json</a></p>
+      <h2>Method and data</h2>
+      <p class="note">Rules, thresholds and chance calculations are fixed in advance. <a href="methods.html">See full method and detailed results →</a></p>
       <p class="note" id="gen"></p>
     </section>
   </main>
+
 
   <footer>
     <div class="credit">Built by 3Th3R3al1 and Geebs</div>
@@ -303,12 +147,12 @@
       <p class="support-note">RealAether is self-funded citizen science. Donations cover hardware, electricity, internet, and computing time, and every purchase is posted publicly. Donations are not tax-deductible.</p>
     </div>
   </footer>
+  
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script src="app.js"></script>
   <script src="quakes.js"></script>
   <script src="space.js"></script>
   <script src="studies.js"></script>
-  <script src="moon.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pct = (x) => (x == null ? 'n/a' : (100 * x).toFixed(0) + '%');
-  fetch('data/smallquakes_binned.json').then((r) => r.json()).then((d) => {
+  if (document.getElementById('se-btns')) fetch('data/smallquakes_binned.json').then((r) => r.json()).then((d) => {
     const btns = document.getElementById('se-btns'), thead = document.querySelector('#se-table thead'), tbody = document.querySelector('#se-table tbody');
     const names = Object.keys(d.regions);
     function show(name) {
@@ -58,7 +58,15 @@
             y: { min: 0, max: 130, title: { display: true, text: 'illumination % / tidal index', color: '#8d8aa0' }, ticks: tick, grid },
             q: { position: 'right', min: 0, suggestedMax: 6, title: { display: true, text: 'M6+ quakes per day', color: '#8d8aa0' }, ticks: { ...tick, precision: 0 }, grid: { display: false } } },
           plugins: { legend: { labels: { color: '#e6e3d6' } }, tooltip: { callbacks: { label: (it) => it.raw && it.raw.name ? `${it.raw.name}: alert ${it.raw.dir}` : `${it.dataset.label}: ${it.raw && it.raw.y != null ? it.raw.y : ''}` } } } } });
-      document.getElementById('mt-note').textContent = `Each night the home-lab scorecard now also logs the Moon: illumination, age, Earth-Moon distance (perigee and apogee days marked), and a tidal index that combines the Moon and the Sun, scaled so 100 is a spring tide at average distance and about 37 is a neap tide. Over this ${days.length}-day record, M6+ quakes per day were ${avg(spring).toFixed(2)} on strong-tide days (${spring.length} days) and ${avg(other).toFixed(2)} on the others (${other.length} days). That is far too short to say anything; the long-run phase test above is the one to read. White stars mark USGS volcano alert-level changes. Moon values are computed with a low-precision series (about 0.3 degrees) at 12:00 UTC each day.`;
+      document.getElementById('mt-note').textContent = `Each night the home-lab scorecard now also logs the Moon: illumination, age, Earth-Moon distance (perigee and apogee days marked), and a tidal index that combines the Moon and the Sun, scaled so 100 is a spring tide at average distance and about 37 is a neap tide. Over this ${days.length}-day record, M6+ quakes per day were ${avg(spring).toFixed(2)} on strong-tide days (${spring.length} days) and ${avg(other).toFixed(2)} on the others (${other.length} days). That is far too short to say anything; the long-run phase test on the method page is the one to read. White stars mark USGS volcano alert-level changes. Moon values are computed with a low-precision series (about 0.3 degrees) at 12:00 UTC each day.`;
     }).catch(() => { const n = document.getElementById('mt-note'); if (n) n.textContent = 'Lunar track could not be loaded.'; });
   })();
+
+  // Compact one-line nightly scorecard on the log page
+  if (document.getElementById('ns-line')) fetch('data/scorecard.json').then((r) => r.json()).then((d) => {
+    const a = d.scores['48h'], b = d.scores['2-7d_M6.5+'], p = (x) => (x == null ? 'n/a' : (100 * x).toFixed(0) + '%');
+    document.getElementById('ns-line').innerHTML = `Scored ${esc(d.span[0])} to ${esc(d.span[1])} (${d.days.length} days), updated nightly. ` +
+      `M6+ within 48 h: ${p(a.hit_rate_trigger)} of trigger days vs ${p(a.rate_nontrigger)} of other days (p = ${a.fisher_p.toFixed(2)}). ` +
+      `M6.5+ in days 2–7: ${p(b.hit_rate_trigger)} vs ${p(b.rate_nontrigger)} (p = ${b.fisher_p.toFixed(2)}). So far, consistent with chance. <b>Not a forecast.</b> <a href="methods.html#nightly-scorecard">Details</a>`;
+  }).catch(() => { document.getElementById('ns-line').textContent = 'Scorecard snapshot could not be loaded.'; });
 })();
