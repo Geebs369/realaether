@@ -363,3 +363,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-11T05:00:44Z,1796965244,5.2,ml,5.0,65.228,-149.4,"8 km NNW of Minto, Alaska",aka2026yltogv,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv
 2026-12-11T05:46:54Z,1796968014,4.8,mb,10.0,28.466,94.529,"16 km ESE of Shi Yomi, India",us7000u5je,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5je
 2026-12-11T07:40:24Z,1796974824,4.8,mb,55.5,38.486,142.054,"53 km E of Onagawa Chō, Japan",us7000u5k4,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5k4
+2026-12-11T12:58:22Z,1796993902,5.0,mb,89.0,41.664,141.998,"77 km ENE of Mutsu, Japan",us7000u5ld,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ld
+2026-12-11T13:20:00Z,1796995200,5.1,mb,10.0,51.635,179.936,"238 km W of Adak, Alaska",us7000u5lg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg
