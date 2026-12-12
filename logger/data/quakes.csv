@@ -380,3 +380,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-12T13:44:20Z,1797083060,4.8,mww,10.0,58.861,-30.891,Reykjanes Ridge,us7000u5uz,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5uz
 2026-12-12T14:02:35Z,1797084155,4.8,mww,10.0,58.908,-31.224,Reykjanes Ridge,us7000u5v3,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5v3
 2026-12-12T15:35:22Z,1797089722,4.9,mb,272.1,-19.63,-176.236,"196 km NNW of Houma, Tonga",us7000u5vj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vj
+2026-12-12T16:16:23Z,1797092183,4.5,mb,389.0,-6.954,126.96,"173 km N of Lospalos, Timor Leste",us7000u5vq,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vq
