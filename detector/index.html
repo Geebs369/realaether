@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmic-Ray Detector · RealAether</title>
+  <link rel="canonical" href="https://geebs369.github.io/realaether/detector/">
+  <meta name="description" content="A home cosmic-ray detector: a camera sensor sealed in the dark catches particle hits, corrected for temperature and air pressure and compared against a professional neutron monitor. Built by 3Th3R3al1 and Geebs.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RealAether">
+  <meta property="og:title" content="Cosmic-Ray Detector — RealAether">
+  <meta property="og:description" content="A dark camera sensor catching cosmic-ray hits, corrected for temperature and air pressure, checked against a professional neutron monitor.">
+  <meta property="og:url" content="https://geebs369.github.io/realaether/detector/">
+  <meta property="og:image" content="https://geebs369.github.io/realaether/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+<style>
+.cd{--card:#11161d;--line:#27303a;--fg:#e6edf3;--mut:#9aa7b4;--cy:#58a6ff;--gold:#e3b341;--gr:#3fb950;--pu:#bc8cff;color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.cd *{box-sizing:border-box}.cd-wrap{max-width:1000px;margin:0 auto;padding:8px 14px 0}
+.cd-hero{text-align:center;margin-bottom:26px}.cd-eye{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--pu);font-weight:700}
+.cd h2.cd-title{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0 14px;font-weight:800;background:linear-gradient(90deg,#bc8cff,#58a6ff 55%,#3fb950);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd-intro{max-width:720px;margin:0 auto;color:var(--mut);font-size:17px}
+.cd-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 30px}
+.cd-chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.cd-chip b{display:block;font-size:26px;line-height:1.1;color:var(--c,var(--cy))}.cd-chip span{font-size:13px;color:var(--mut)}
+.cd-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--cy));border-radius:16px;padding:20px 20px 16px;margin:0 0 22px}
+.cd-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--cy));font-weight:700}.cd h3{margin:4px 0 12px;font-size:22px;line-height:1.25}
+.cd-fine{font-size:12.5px;color:var(--mut);margin:8px 0 0}.cd svg{width:100%;height:auto;display:block}
+.cd-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:6px}.cd-legend i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.cd-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}.cd-gal figure{margin:0;text-align:center;font-size:11px;color:var(--mut)}
+.cd-gal canvas{width:100%;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line);background:#000}
+.cd ol{padding-left:20px;margin:6px 0}.cd li{margin:4px 0}.cd details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}.cd summary{cursor:pointer;font-weight:700}.cd details ul{color:var(--mut);font-size:14px}.cd a{color:var(--cy)}
+.cd-status{display:inline-block;background:rgba(188,140,255,.12);border:1px solid var(--pu);color:var(--pu);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body class="ra-bg">
+  <header>
+    <h1>Cosmic-Ray Detector
+      <small>RealAether · Forged in the Aether · Particles from space, caught in a dark camera sensor · Built by 3Th3R3al1 and Geebs</small>
+    </h1>
+    <nav>
+      <a href="../">← Weather</a>
+      <a href="../impact/">NEO</a>
+      <a href="../timeline/">Timeline</a>
+      <a href="../logger/">Quake Log</a>
+      <a href="./" aria-current="page">Detector</a>
+      <a href="../precession/">Precession</a>
+      <a href="../mission/">Mission</a>
+      <a href="../space-weather/">Sun → Earth</a>
+      <a href="../guestbook/">Guestbook</a><a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
+    </nav>
+  </header>
+  <main>
+<section class="cd"><div class="cd-wrap">
+<div class="cd-hero"><div class="cd-eye">Citizen science · live from Boiling Springs, SC</div>
+<h2 class="cd-title">Catching Cosmic Rays in the Dark</h2>
+<p class="cd-intro">Every second, particles from exploding stars and the Sun rain through the air and through us. A camera sensor sealed in total darkness should see nothing, so when a pixel suddenly lights up, something passed through it. We count those hits, correct them for heat and air pressure, and check them against a professional neutron monitor.</p>
+<p><span class="cd-status" id="cd-status">Collecting baseline</span></p></div>
+<div class="cd-chips">
+  <div class="cd-chip" style="--c:#bc8cff"><b id="c-rate">—</b><span>hits per hour<br>(clean, last 24 h)</span></div>
+  <div class="cd-chip" style="--c:#58a6ff"><b id="c-hits">—</b><span>clean hits logged<br>last 30 days</span></div>
+  <div class="cd-chip" style="--c:#3fb950"><b id="c-live">—</b><span>hours of live<br>sensor time</span></div>
+  <div class="cd-chip" style="--c:#e3b341"><b id="c-temp">—</b><span>sensor temperature<br>right now</span></div>
+</div>
+<article class="cd-card" style="--c:#58a6ff"><div class="cd-k">The record</div><h3>Our hit rate next to the Oulu neutron monitor</h3>
+<div id="cd-chart" role="img" aria-label="Hourly hit rate, pressure-corrected rate, Oulu neutron monitor and air pressure"></div>
+<div class="cd-legend"><span><i style="background:#bc8cff"></i>Our rate, pressure-corrected</span><span><i style="background:#3fb950"></i>Oulu neutron monitor</span><span><i style="background:#e3b341"></i>Air pressure</span></div>
+<p class="cd-fine" id="cd-chart-note">Each line is scaled to its own range so the shapes can be compared. Hours with less than 10 minutes of clean data are left out.</p></article>
+<article class="cd-card" style="--c:#bc8cff"><div class="cd-k">Recent hits</div><h3>What a hit looks like</h3>
+<div class="cd-gal" id="cd-gal"><p class="cd-fine">Waiting for the first upload.</p></div>
+<p class="cd-fine">Each tile is 21 × 21 pixels around a hit. Round dots are mostly gamma rays and electrons; long streaks are usually muons crossing the sensor at an angle.</p></article>
+<article class="cd-card" style="--c:#3fb950"><div class="cd-k">How it works</div><h3>Making one small sensor trustworthy</h3>
+<ol><li><b>Locked camera.</b> Exposure, gain and frame timing are fixed, so nothing drifts on its own. We read raw sensor data, not a processed photo.</li>
+<li><b>Daily noise map.</b> Every morning the sensor is re-mapped and "hot" pixels that light up on their own are masked out. A pixel that fires twice in a day is masked too, since a real particle almost never hits the same spot again.</li>
+<li><b>Logged covariates.</b> Sensor and processor temperature, noise level, power quality, air pressure, outdoor temperature and humidity are recorded alongside every hit.</li>
+<li><b>Quality flags.</b> Light leaks, noise jumps, power throttling and restarts are flagged and removed, and rates use only live sensor time.</li>
+<li><b>Pressure correction.</b> Thicker air stops more particles. Rates are corrected to a standard pressure (<span id="cd-beta">−0.13% per hPa</span>).</li>
+<li><b>Reference check.</b> Oulu, Finland, runs one of the world's longest-running neutron monitors. If both rise and fall together, especially during a solar storm, we're seeing the real thing.</li></ol></article>
+<details><summary>Honest limits &amp; sources</summary><ul>
+<li>A phone-sized sensor catches only a handful of real particles per hour, so trends need weeks of data. Single hours are noisy by nature.</li>
+<li>Natural radioactivity in walls and the ground adds hits that have nothing to do with space. That's why we compare changes over time, not the raw count.</li>
+<li>Neutron monitors see higher-energy particles than this sensor, so the match will be loose at best. Big solar storms (Forbush decreases) are the best test.</li>
+<li>Neutron monitor: Oulu via <a href="https://www.nmdb.eu/">NMDB</a> · Weather: <a href="https://open-meteo.com/">Open-Meteo</a></li></ul></details>
+<p class="cd-fine" id="cd-updated" style="text-align:center;margin-top:18px"></p>
+</div></section>
+    <div class="support">
+      <a class="donate" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support the Research</a>
+      <p class="support-note">RealAether is self-funded citizen science. Donations cover hardware, electricity, internet, and computing time, and every purchase is posted publicly on <a href="../mission/">Mission &amp; Updates</a>. Donations are not tax-deductible.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="credit">Built by 3Th3R3al1 and Geebs</div>
+    Code MIT · Data &amp; charts CC BY 4.0, credit "RealAether (Geebs369)" ·
+    <a href="https://github.com/Geebs369/realaether">GitHub</a> ·
+    <a href="../">AetherWeather</a> · <a href="../space-weather/">Sun → Earth</a> · <a href="../timeline/">Timeline</a> · <a href="../precession/">Precession Clock</a> · <a href="../logger/">Wind × Volcano &amp; Quake Log</a> · <a href="./">Cosmic-Ray Detector</a> · <a href="../mission/">Mission &amp; Updates</a> · <a href="../guestbook/">Guestbook</a>
+  </footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
+  const H=d.hours||[]; const last24=H.slice(-24); const live=last24.reduce((a,r)=>a+r.live,0), n=last24.reduce((a,r)=>a+r.n,0);
+  $('c-rate').textContent=live?(n/live*3600).toFixed(1):'—'; $('c-hits').textContent=(d.hits||0).toLocaleString(); $('c-live').textContent=d.live_hours??'—';
+  const T=H.length?H[H.length-1].T:null; $('c-temp').textContent=T!=null?Math.round(T*9/5+32)+'°F':'—';
+  $('cd-beta').textContent=(d.beta>0?'+':'')+d.beta+'% per hPa, '+(d.beta_src==='fitted'?'fitted to our data':'a typical value until we have a week of data');
+  if((d.live_hours||0)>=24*14) $('cd-status').textContent='Live · '+Math.round(d.live_hours/24)+' days of data';
+  else $('cd-status').textContent='Collecting baseline · '+(d.live_hours||0)+' h so far';
+  const up=d.last_frame?new Date(d.last_frame*1000):null;
+  $('cd-updated').textContent=up?('Last sensor frame: '+up.toLocaleString([], {dateStyle:'medium',timeStyle:'short',hour12:false})):'';
+  if(H.length>2){
+    const W=900,Hh=260,pad=8,xs=i=>pad+i*(W-2*pad)/(H.length-1);
+    const line=(k,col,inv)=>{const v=H.map(r=>r[k]).filter(x=>x!=null);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),s=hi-lo||1;
+      let p='';H.forEach((r,i)=>{if(r[k]==null)return;let y=(r[k]-lo)/s;if(inv)y=1-y;p+=(p?'L':'M')+xs(i).toFixed(1)+','+(Hh-pad-y*(Hh-2*pad)).toFixed(1);});
+      return '<path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" opacity=".9"/>';};
+    $('cd-chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>'+line('p','#e3b341')+line('nm','#3fb950')+line('rate_pc','#bc8cff')+'</svg>';
+  } else $('cd-chart').innerHTML='<p class="cd-fine">The chart appears after the first few hours of data.</p>';
+  const g=d.gallery||[]; if(g.length){ const box=$('cd-gal'); box.innerHTML='';
+    g.forEach(h=>{const f=document.createElement('figure'),c=document.createElement('canvas');c.width=c.height=d.crop;const x=c.getContext('2d'),im=x.createImageData(d.crop,d.crop);
+      const mx=Math.max(8,...h.px);h.px.forEach((v,i)=>{const t=Math.sqrt(Math.max(0,v)/mx);im.data[i*4]=255*Math.min(1,t*1.4);im.data[i*4+1]=255*t*t;im.data[i*4+2]=255*Math.min(1,t*.6+t*t);im.data[i*4+3]=255;});
+      x.putImageData(im,0,0);f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=h.kind+' · '+h.npix+' px';f.appendChild(cap);box.appendChild(f);});}
+}).catch(()=>{$('cd-chart').innerHTML='<p class="cd-fine">Data is not available right now.</p>';});
+})();
+<\/script>
+</body>
+</html>
