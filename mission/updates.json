@@ -4,14 +4,20 @@
     {
       "date": "2026-12-11",
       "tag": "project",
-      "title": "Auger cosmic-ray direction test (in progress)",
-      "text": "Using Pierre Auger Observatory open data (the 10% public sample, 2004–2018; 3,111 events at 8 EeV and above, 155 at 32 EeV and above), we tested whether the highest-energy arrival directions line up along any lattice or symmetric pattern. The first pass found no pattern (global p = 0.33), and the dipole is not significant at this sample size. We are now re-running the test with the arrivals traced back through models of the Milky Way's magnetic field (JF12, UF23) for protons, helium and CNO, plus looser, jittered patterns, all with a look-elsewhere correction. Results to follow."
+      "title": "Auger cosmic-ray direction test: no hidden grid",
+      "text": "Using Pierre Auger Observatory open data (the 10% public sample, 2004–2018), we tested whether the highest-energy cosmic rays line up with a hidden cubic grid. The arrivals were searched as they reach Earth and after being traced back through three models of the Milky Way's magnetic field (JF12, Planck-tuned JF12 and UF23) for protons, helium and CNO. After all corrections, the cubic-grid search gives p = 0.77. Another 87 looser pattern checks give a family-wide p = 0.24. Mild clustering at the top energies matches known hot spots such as Centaurus A rather than a grid. A faint or heavily smeared grid is still below what the 10% sample can see.",
+      "links": [
+        {
+          "href": "../detector/#auger",
+          "label": "See the Auger results"
+        }
+      ]
     },
     {
       "date": "2026-12-11",
       "tag": "project",
       "title": "Cosmic-ray detector rebuilt and back online",
-      "text": "The cosmic-ray detector is rebuilt and back online, with a new page. One covered camera sensor takes 1-second raw exposures, and every frame is logged with sensor temperature, noise and quality flags, alongside hourly air pressure and the Oulu neutron monitor for comparison. The sensor is recalibrated daily. Hits are saved as small image crops and labeled spot or track. One overlaid chart compares our hourly rate, the pressure-corrected rate, Oulu and air pressure. Hit classification on the accelerator returns once enough hits pile up.",
+      "text": "The cosmic-ray detector is rebuilt and back online, with a new page. One covered camera sensor takes 1-second raw exposures, and every frame is logged with sensor temperature, noise and quality flags, alongside hourly air pressure and the Oulu neutron monitor for comparison. The sensor is recalibrated daily. Hits are saved as small image crops and labeled spot or track. One overlaid chart compares our hourly rate, the pressure-corrected rate, Oulu and air pressure. Hit classification on the accelerator returns once enough hits pile up. A track-direction chart now shows which way the streak-shaped hits cross the sensor.",
       "links": [
         {
           "href": "../detector/",
