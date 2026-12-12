@@ -370,3 +370,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-11T19:02:14Z,1797015734,4.7,mb,35.0,-20.854,169.231,"145 km S of Isangel, Vanuatu",us7000u5p8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5p8
 2026-12-12T01:20:31Z,1797038431,5.0,mb,35.0,2.74,126.757,"178 km NW of Tobelo, Indonesia",us7000u5s0,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5s0
 2026-12-12T03:25:35Z,1797045935,4.6,mb,10.0,-9.706,107.961,"247 km SSW of Cilacap, Indonesia",us7000u5sj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5sj
+2026-12-12T07:59:20Z,1797062360,4.8,mww,81.9,15.835,-94.057,"29 km SW of San Luqueño, Mexico",us7000u5th,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5th
