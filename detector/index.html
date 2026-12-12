@@ -65,6 +65,11 @@
 <div id="cd-chart" role="img" aria-label="Hourly hit rate, pressure-corrected rate, Oulu neutron monitor and air pressure"></div>
 <div class="cd-legend"><span><i style="background:#58a6ff"></i>Our hourly rate</span><span><i style="background:#bc8cff"></i>Our rate, pressure-corrected</span><span><i style="background:#3fb950"></i>Oulu neutron monitor</span><span><i style="background:#e3b341"></i>Air pressure</span></div>
 <p class="cd-fine" id="cd-chart-note">Each line is scaled to its own range so the shapes can be compared. Hours with less than 10 minutes of clean data are left out.</p></article>
+<article class="cd-card" style="--c:#bc8cff"><div class="cd-k">Track directions</div><h3>Which way do the tracks point?</h3>
+<div id="cd-rose" role="img" aria-label="Rose chart of the directions track-shaped hits crossed the sensor"></div>
+<div class="cd-legend"><span><i style="background:#bc8cff"></i>Tracks per 15° slice</span><span><i style="background:#e3b341"></i>Even spread, after pixel-grid bias</span></div>
+<p class="cd-fine" id="cd-rose-stats"></p>
+<p class="cd-fine">Each bar counts the streak-shaped hits that crossed the sensor at that angle; because a track has no head or tail, the chart is mirrored top to bottom. Most muons arrive from nearly overhead, so the sensor records only the angle of each path projected onto the chip, not its full direction in the sky. The square pixel grid nudges short tracks toward 0°, 45° and 90°, so the gold outline shows what an even spread would look like after that effect, and it needs a day or more of hits before it means much.</p></article>
 <article class="cd-card" style="--c:#bc8cff"><div class="cd-k">Recent hits</div><h3>What a hit looks like</h3>
 <div class="cd-gal" id="cd-gal"><p class="cd-fine">Waiting for the first upload.</p></div>
 <p class="cd-fine">Each tile is 21 × 21 pixels around a hit. Round dots are mostly gamma rays and electrons; long streaks are usually muons crossing the sensor at an angle.</p></article>
@@ -116,6 +121,28 @@ fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
     g.forEach(h=>{const f=document.createElement('figure'),c=document.createElement('canvas');c.width=c.height=d.crop;const x=c.getContext('2d'),im=x.createImageData(d.crop,d.crop);
       const mx=Math.max(8,...h.px);h.px.forEach((v,i)=>{const t=Math.sqrt(Math.max(0,v)/mx);im.data[i*4]=255*Math.min(1,t*1.4);im.data[i*4+1]=255*t*t;im.data[i*4+2]=255*Math.min(1,t*.6+t*t);im.data[i*4+3]=255;});
       x.putImageData(im,0,0);f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=h.kind+' · '+h.npix+' px';f.appendChild(cap);box.appendChild(f);});}
+  const D=d.directions;
+  if(D&&D.counts){
+    const n=D.n||0, nb=D.bins||12, step=180/nb, cx=230, cy=215, R=170;
+    const cnt=[]; for(let k=0;k<2*nb;k++) cnt.push(D.counts[k%nb]||0);
+    const ef=(D.grid_expected_frac||[]).map(f=>f*n); const exp=[]; for(let k=0;k<2*nb;k++) exp.push(ef.length===nb?ef[k%nb]:n/nb);
+    const mx=Math.max(1,...cnt,...exp)*1.1;
+    const pt=(deg,r)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a), cy+r*Math.sin(a)];};
+    let s='<svg viewBox="0 0 460 430">';
+    [0.25,0.5,0.75,1].forEach(f=>{s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R*f/1.1).toFixed(1)+'" fill="none" stroke="#27303a"/>';});
+    for(let k=0;k<2*nb;k++){const [x,y]=pt(k*step,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#27303a"/>';}
+    const wedge=(k,v,fill,op)=>{if(v<=0)return'';const r=R*v/mx,a0=k*step+1.2,a1=(k+1)*step-1.2;const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);
+      return '<path d="M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+r.toFixed(1)+','+r.toFixed(1)+' 0 0 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z" fill="'+fill+'" opacity="'+op+'"/>';};
+    for(let k=0;k<2*nb;k++) s+=wedge(k,cnt[k],'#bc8cff',n<(D.min_tracks||30)?'.45':'.85');
+    if(n>0&&ef.length===nb){let p='';for(let k=0;k<=2*nb;k++){const kk=k%(2*nb);const [xa,ya]=pt(kk*step,R*exp[kk]/mx),[xb,yb]=pt((kk+1)*step,R*exp[kk]/mx);p+=(k?'L':'M')+xa.toFixed(1)+','+ya.toFixed(1)+' L'+xb.toFixed(1)+','+yb.toFixed(1);}
+      s+='<path d="'+p+' Z" fill="none" stroke="#e3b341" stroke-width="2" stroke-dasharray="5 4"/>';}
+    const lab=(deg,t,dx,dy,an)=>{const [x,y]=pt(deg,R+16);return '<text x="'+(x+dx).toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" fill="#9aa7b4" font-size="13" text-anchor="'+an+'">'+t+'</text>';};
+    s+=lab(0,'0° across',6,4,'start')+lab(90,'90° down',0,6,'middle')+lab(180,'180°',-6,4,'end')+lab(270,'270°',0,-2,'middle');
+    if(n<(D.min_tracks||30)) s+='<text x="'+cx+'" y="26" fill="#e3b341" font-size="16" font-weight="700" text-anchor="middle">Collecting data · '+n+' of '+(D.min_tracks||30)+' tracks</text>';
+    s+='</svg>';
+    $('cd-rose').innerHTML=s;
+    const pv=D.rayleigh_p; $('cd-rose-stats').textContent=n+' tracks so far · uniformity test: '+(pv==null?'not enough tracks yet':'p = '+(pv<0.001?'<0.001':pv.toFixed(2)))+(n<(D.min_tracks||30)?' (too few tracks to judge yet)':'')+(D.grid_p!=null&&n>=(D.min_tracks||30)?' · compared with the pixel-grid expectation: p = '+(D.grid_p<0.001?'<0.001':D.grid_p.toFixed(2)):'')+'. p below 0.05 would suggest a preferred direction.';
+  } else $('cd-rose').innerHTML='<p class="cd-fine">Collecting data. The direction chart appears with the next upload.</p>';
 }).catch(()=>{$('cd-chart').innerHTML='<p class="cd-fine">Data is not available right now.</p>';});
 })();
 <\/script>
