@@ -374,3 +374,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-12T07:59:20Z,1797062360,4.8,mww,81.9,15.835,-94.057,"29 km SW of San Luqueño, Mexico",us7000u5th,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5th
 2026-12-12T08:17:36Z,1797063456,4.6,mb,46.6,2.708,126.719,"179 km NW of Tobelo, Indonesia",us7000u5tm,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5tm
 2026-12-12T09:27:47Z,1797067667,4.9,mb,207.3,5.515,125.499,"12 km ESE of Bukid, Philippines",us7000u5u2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u2
+2026-12-12T11:17:20Z,1797074240,5.2,mb,10.0,-10.854,41.443,"129 km ENE of Mocímboa, Mozambique",us7000u5u9,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u9
+2026-12-12T11:20:40Z,1797074440,5.4,mb,51.3,2.803,126.569,"199 km NW of Tobelo, Indonesia",us7000u5ua,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua
