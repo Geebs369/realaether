@@ -138,7 +138,7 @@ fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
       s+='<path d="'+p+' Z" fill="none" stroke="#e3b341" stroke-width="2" stroke-dasharray="5 4"/>';}
     const lab=(deg,t,dx,dy,an)=>{const [x,y]=pt(deg,R+16);return '<text x="'+(x+dx).toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" fill="#9aa7b4" font-size="13" text-anchor="'+an+'">'+t+'</text>';};
     s+=lab(0,'0° across',4,4,'start')+lab(90,'90° down',0,6,'middle')+lab(180,'180°',-6,4,'end')+lab(270,'270°',0,-2,'middle');
-    if(n<(D.min_tracks||30)) s+='<text x="'+cx+'" y="26" fill="#e3b341" font-size="16" font-weight="700" text-anchor="middle">Collecting data · '+n+' of '+(D.min_tracks||30)+' tracks</text>';
+    if(n<(D.min_tracks||30)) s+='<text x="'+cx+'" y="26" fill="#e3b341" font-size="16" font-weight="700" text-anchor="middle">Collecting data: '+n+' of '+(D.min_tracks||30)+' tracks</text>';
     s+='</svg>';
     $('cd-rose').innerHTML=s;
     const pv=D.rayleigh_p; $('cd-rose-stats').textContent=n+' tracks so far · uniformity test: '+(pv==null?'not enough tracks yet':'p = '+(pv<0.001?'<0.001':pv.toFixed(2)))+(n<(D.min_tracks||30)?' (too few tracks to judge yet)':'')+(D.grid_p!=null&&n>=(D.min_tracks||30)?' · compared with the pixel-grid expectation: p = '+(D.grid_p<0.001?'<0.001':D.grid_p.toFixed(2)):'')+'. p below 0.05 would suggest a preferred direction.';
