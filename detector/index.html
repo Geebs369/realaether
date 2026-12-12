@@ -63,7 +63,7 @@
 </div>
 <article class="cd-card" style="--c:#58a6ff"><div class="cd-k">The record</div><h3>Our hit rate next to the Oulu neutron monitor</h3>
 <div id="cd-chart" role="img" aria-label="Hourly hit rate, pressure-corrected rate, Oulu neutron monitor and air pressure"></div>
-<div class="cd-legend"><span><i style="background:#bc8cff"></i>Our rate, pressure-corrected</span><span><i style="background:#3fb950"></i>Oulu neutron monitor</span><span><i style="background:#e3b341"></i>Air pressure</span></div>
+<div class="cd-legend"><span><i style="background:#58a6ff"></i>Our hourly rate</span><span><i style="background:#bc8cff"></i>Our rate, pressure-corrected</span><span><i style="background:#3fb950"></i>Oulu neutron monitor</span><span><i style="background:#e3b341"></i>Air pressure</span></div>
 <p class="cd-fine" id="cd-chart-note">Each line is scaled to its own range so the shapes can be compared. Hours with less than 10 minutes of clean data are left out.</p></article>
 <article class="cd-card" style="--c:#bc8cff"><div class="cd-k">Recent hits</div><h3>What a hit looks like</h3>
 <div class="cd-gal" id="cd-gal"><p class="cd-fine">Waiting for the first upload.</p></div>
@@ -105,13 +105,13 @@ fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
   else $('cd-status').textContent='Collecting baseline · '+(d.live_hours||0)+' h so far';
   const up=d.last_frame?new Date(d.last_frame*1000):null;
   $('cd-updated').textContent=up?('Last sensor frame: '+up.toLocaleString([], {dateStyle:'medium',timeStyle:'short',hour12:false})):'';
-  if(H.length>2){
+  if(H.length>=2){
     const W=900,Hh=260,pad=8,xs=i=>pad+i*(W-2*pad)/(H.length-1);
     const line=(k,col,inv)=>{const v=H.map(r=>r[k]).filter(x=>x!=null);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),s=hi-lo||1;
       let p='';H.forEach((r,i)=>{if(r[k]==null)return;let y=(r[k]-lo)/s;if(inv)y=1-y;p+=(p?'L':'M')+xs(i).toFixed(1)+','+(Hh-pad-y*(Hh-2*pad)).toFixed(1);});
       return '<path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" opacity=".9"/>';};
-    $('cd-chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>'+line('p','#e3b341')+line('nm','#3fb950')+line('rate_pc','#bc8cff')+'</svg>';
-  } else $('cd-chart').innerHTML='<p class="cd-fine">The chart appears after the first few hours of data.</p>';
+    $('cd-chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>'+line('p','#e3b341')+line('nm','#3fb950')+line('rate','#58a6ff')+line('rate_pc','#bc8cff')+'</svg>';
+  } else $('cd-chart').innerHTML='<p class="cd-fine">The chart starts drawing after the second hour of data.</p>';
   const g=d.gallery||[]; if(g.length){ const box=$('cd-gal'); box.innerHTML='';
     g.forEach(h=>{const f=document.createElement('figure'),c=document.createElement('canvas');c.width=c.height=d.crop;const x=c.getContext('2d'),im=x.createImageData(d.crop,d.crop);
       const mx=Math.max(8,...h.px);h.px.forEach((v,i)=>{const t=Math.sqrt(Math.max(0,v)/mx);im.data[i*4]=255*Math.min(1,t*1.4);im.data[i*4+1]=255*t*t;im.data[i*4+2]=255*Math.min(1,t*.6+t*t);im.data[i*4+3]=255;});
