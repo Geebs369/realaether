@@ -4,7 +4,7 @@ start_utc,start_unix,kind,speed_kms,dV_24h,density_pcc,pdyn_nPa,dP_24h,charge_me
 2026-11-29T14:00:00Z,1795960800,speed_drop,409.1,-112.1,2.07,0.579,,341.0,no,,dV_24h<=-100,yes,24,4,0,yes,complete,yes,59,2,0,yes,complete
 2026-12-05T04:00:00Z,1796443200,pdyn_drop,480.4,-89.4,1.19,0.459,-1.45,,no,,dP_24h<=-1.4212nPa,yes,23,1,0,yes,complete,yes,50,0,1,yes,complete
 2026-12-05T06:00:00Z,1796450400,speed_drop,435.8,-150.0,1.23,0.39,,389.4,no,,dV_24h<=-100,yes,24,0,0,yes,complete,yes,48,0,1,yes,complete
-2026-12-05T19:00:00Z,1796497200,pdyn_drop,421.8,-108.8,0.6,0.178,-1.543,,no,,dP_24h<=-1.4212nPa,yes,22,0,0,yes,complete,no,48,0,1,,in_progress
-2026-12-05T19:00:00Z,1796497200,speed_drop,421.8,-108.8,0.6,0.178,,428.3,no,,dV_24h<=-100,yes,22,0,0,yes,complete,no,48,0,1,,in_progress
-2026-12-06T11:00:00Z,1796554800,speed_drop,371.1,-119.3,0.29,0.067,,464.4,no,,dV_24h<=-100,yes,21,0,0,yes,complete,no,43,0,1,,in_progress
-2026-12-08T18:00:00Z,1796752800,speed_drop,445.9,-121.2,1.03,0.342,,461.5,no,,dV_24h<=-100,yes,24,0,1,yes,complete,no,17,0,0,,in_progress
+2026-12-05T19:00:00Z,1796497200,pdyn_drop,421.8,-108.8,0.6,0.178,-1.543,,no,,dP_24h<=-1.4212nPa,yes,22,0,0,yes,complete,no,49,0,1,,in_progress
+2026-12-05T19:00:00Z,1796497200,speed_drop,421.8,-108.8,0.6,0.178,,428.3,no,,dV_24h<=-100,yes,22,0,0,yes,complete,no,49,0,1,,in_progress
+2026-12-06T11:00:00Z,1796554800,speed_drop,371.1,-119.3,0.29,0.067,,464.4,no,,dV_24h<=-100,yes,21,0,0,yes,complete,no,44,0,1,,in_progress
+2026-12-08T18:00:00Z,1796752800,speed_drop,445.9,-121.2,1.03,0.342,,461.5,no,,dV_24h<=-100,yes,24,0,1,yes,complete,no,18,0,0,,in_progress

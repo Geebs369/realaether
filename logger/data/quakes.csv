@@ -376,3 +376,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-12T09:27:47Z,1797067667,4.9,mb,207.3,5.515,125.499,"12 km ESE of Bukid, Philippines",us7000u5u2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u2
 2026-12-12T11:17:20Z,1797074240,5.2,mb,10.0,-10.854,41.443,"129 km ENE of Mocímboa, Mozambique",us7000u5u9,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u9
 2026-12-12T11:20:40Z,1797074440,5.4,mb,51.3,2.803,126.569,"199 km NW of Tobelo, Indonesia",us7000u5ua,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua
+2026-12-12T13:09:09Z,1797080949,5.1,mww,10.0,58.96,-30.947,Reykjanes Ridge,us7000u5ur,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ur
