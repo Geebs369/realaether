@@ -30,6 +30,7 @@
 .cd-gal canvas{width:100%;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line);background:#000}
 .cd ol{padding-left:20px;margin:6px 0}.cd li{margin:4px 0}.cd details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}.cd summary{cursor:pointer;font-weight:700}.cd details ul{color:var(--mut);font-size:14px}.cd a{color:var(--cy)}
 .cd-status{display:inline-block;background:rgba(188,140,255,.12);border:1px solid var(--pu);color:var(--pu);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.cd-legend i.cd-dash{width:0;height:12px;border-left:2px dashed #ff9f9f;background:none;margin-right:7px}
 .cd-fig{margin:14px 0 6px}.cd-fig img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}.cd-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}.cd-card p{margin:0 0 10px}
 </style>
 </head>
@@ -64,8 +65,9 @@
 </div>
 <article class="cd-card" style="--c:#58a6ff"><div class="cd-k">The record</div><h3>Our hit rate next to the Oulu neutron monitor</h3>
 <div id="cd-chart" role="img" aria-label="Hourly hit rate, pressure-corrected rate, Oulu neutron monitor and air pressure"></div>
-<div class="cd-legend"><span><i style="background:#58a6ff"></i>Our hourly rate</span><span><i style="background:#bc8cff"></i>Our rate, pressure-corrected</span><span><i style="background:#3fb950"></i>Oulu neutron monitor</span><span><i style="background:#e3b341"></i>Air pressure</span></div>
-<p class="cd-fine" id="cd-chart-note">Each line is scaled to its own range so the shapes can be compared. Hours with less than 10 minutes of clean data are left out.</p></article>
+<div class="cd-legend"><span><i style="background:#58a6ff"></i>Our hourly rate</span><span><i style="background:#bc8cff"></i>Our rate, pressure-corrected</span><span><i style="background:#3fb950"></i>Oulu neutron monitor</span><span><i style="background:#e3b341"></i>Air pressure</span><span><i style="background:#ff7b72"></i>Solar wind speed</span><span id="cd-cme-leg"><i class="cd-dash"></i>CME arrivals: none yet</span></div>
+<p class="cd-fine" id="cd-chart-note">Each line is scaled to its own range so the shapes can be compared. Hours with less than 10 minutes of clean data are left out. Dashed vertical lines mark when a CME-driven shock reached Earth.</p>
+<p class="cd-fine">Solar storms and CMEs can sweep cosmic rays away from Earth for a day or two (a Forbush decrease), so a dip in our rate in the day or two after an arrival would be a real signal.</p></article>
 <article class="cd-card" style="--c:#bc8cff"><div class="cd-k">Track directions</div><h3>Which way do the tracks point?</h3>
 <div id="cd-rose" role="img" aria-label="Rose chart of the directions track-shaped hits crossed the sensor"></div>
 <div class="cd-legend"><span><i style="background:#bc8cff"></i>Tracks per 15° slice</span><span><i style="background:#e3b341"></i>Even spread, after pixel-grid bias</span></div>
@@ -108,7 +110,7 @@
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
+Promise.all([fetch('data/detector.json?'+Date.now()).then(r=>r.json()),fetch('data/space_weather.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,sw])=>{
   const H=d.hours||[]; const last24=H.slice(-24); const live=last24.reduce((a,r)=>a+r.live,0), n=last24.reduce((a,r)=>a+r.n,0);
   $('c-rate').textContent=live?(n/live*3600).toFixed(1):'—'; $('c-hits').textContent=(d.hits||0).toLocaleString(); $('c-live').textContent=d.live_hours??'—';
   const T=H.length?H[H.length-1].T:null; $('c-temp').textContent=T!=null?Math.round(T*9/5+32)+'°F':'—';
@@ -122,7 +124,17 @@ fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
     const line=(k,col,inv)=>{const v=H.map(r=>r[k]).filter(x=>x!=null);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),s=hi-lo||1;
       let p='';H.forEach((r,i)=>{if(r[k]==null)return;let y=(r[k]-lo)/s;if(inv)y=1-y;p+=(p?'L':'M')+xs(i).toFixed(1)+','+(Hh-pad-y*(Hh-2*pad)).toFixed(1);});
       return '<path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" opacity=".9"/>';};
-    $('cd-chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>'+line('p','#e3b341')+line('nm','#3fb950')+line('rate','#58a6ff')+line('rate_pc','#bc8cff')+'</svg>';
+    const t0=Date.parse(H[0].h+':00Z')/1000, tN=Date.parse(H[H.length-1].h+':00Z')/1000;
+    let wind='';
+    if(sw&&sw.wind_hours){const wm={};sw.wind_hours.forEach(w=>{wm[w[0]]=w[1];});const v=H.map(r=>{const t=Date.parse(r.h+':00Z')/1000;return wm[t]!=null?wm[t]:null;});
+      const ok=v.filter(x=>x!=null);if(ok.length>=2){const lo=Math.min(...ok),hi=Math.max(...ok),sc=hi-lo||1;let p='';v.forEach((x,i)=>{if(x==null)return;p+=(p?'L':'M')+xs(i).toFixed(1)+','+(Hh-pad-(x-lo)/sc*(Hh-2*pad)).toFixed(1);});
+      wind='<path d="'+p+'" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linejoin="round" opacity=".9"/>';}}
+    let marks='',nm_=0;
+    if(sw&&sw.cme_arrivals){sw.cme_arrivals.forEach(c=>{if(c.t<t0||c.t>=tN+3600)return;nm_++;const x=xs((c.t-t0)/3600);
+      marks+='<line x1="'+x.toFixed(1)+'" y1="'+pad+'" x2="'+x.toFixed(1)+'" y2="'+(Hh-pad)+'" stroke="#ff9f9f" stroke-width="1.5" stroke-dasharray="5 4"/>';
+      const right=x>W*0.8;marks+='<text x="'+(x+(right?-5:5)).toFixed(1)+'" y="'+(pad+12)+'" fill="#ff9f9f" font-size="12" text-anchor="'+(right?'end':'start')+'">'+(c.label||'CME arrival')+'</text>';});}
+    if($('cd-cme-leg')) $('cd-cme-leg').innerHTML='<i class="cd-dash"></i>'+(nm_?(nm_+' CME arrival'+(nm_>1?'s':'')+' marked'):'CME arrivals: none yet');
+    $('cd-chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>'+marks+line('p','#e3b341')+line('nm','#3fb950')+wind+line('rate','#58a6ff')+line('rate_pc','#bc8cff')+'</svg>';
   } else $('cd-chart').innerHTML='<p class="cd-fine">The chart starts drawing after the second hour of data.</p>';
   const g=d.gallery||[]; if(g.length){ const box=$('cd-gal'); box.innerHTML='';
     g.forEach(h=>{const f=document.createElement('figure'),c=document.createElement('canvas');c.width=c.height=d.crop;const x=c.getContext('2d'),im=x.createImageData(d.crop,d.crop);
