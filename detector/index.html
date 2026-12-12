@@ -137,7 +137,7 @@ fetch('data/detector.json?'+Date.now()).then(r=>r.json()).then(d=>{
     if(n>0&&ef.length===nb){let p='';for(let k=0;k<=2*nb;k++){const kk=k%(2*nb);const [xa,ya]=pt(kk*step,R*exp[kk]/mx),[xb,yb]=pt((kk+1)*step,R*exp[kk]/mx);p+=(k?'L':'M')+xa.toFixed(1)+','+ya.toFixed(1)+' L'+xb.toFixed(1)+','+yb.toFixed(1);}
       s+='<path d="'+p+' Z" fill="none" stroke="#e3b341" stroke-width="2" stroke-dasharray="5 4"/>';}
     const lab=(deg,t,dx,dy,an)=>{const [x,y]=pt(deg,R+16);return '<text x="'+(x+dx).toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" fill="#9aa7b4" font-size="13" text-anchor="'+an+'">'+t+'</text>';};
-    s+=lab(0,'0° across',4,4,'start')+lab(90,'90° down',0,6,'middle')+lab(180,'180°',-6,4,'end')+lab(270,'270°',0,-2,'middle');
+    s+=lab(0,'0° across',4,4,'start')+lab(90,'90° down',0,6,'middle')+lab(180,'180°',-6,4,'end');
     if(n<(D.min_tracks||30)) s+='<text x="'+cx+'" y="26" fill="#e3b341" font-size="16" font-weight="700" text-anchor="middle">Collecting data: '+n+' of '+(D.min_tracks||30)+' tracks</text>';
     s+='</svg>';
     $('cd-rose').innerHTML=s;
