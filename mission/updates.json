@@ -3,6 +3,24 @@
   "updates": [
     {
       "date": "2026-12-11",
+      "tag": "project",
+      "title": "Auger cosmic-ray direction test (in progress)",
+      "text": "Using Pierre Auger Observatory open data (the 10% public sample, 2004–2018; 3,111 events at 8 EeV and above, 155 at 32 EeV and above), we tested whether the highest-energy arrival directions line up along any lattice or symmetric pattern. The first pass found no pattern (global p = 0.33), and the dipole is not significant at this sample size. We are now re-running the test with the arrivals traced back through models of the Milky Way's magnetic field (JF12, UF23) for protons, helium and CNO, plus looser, jittered patterns, all with a look-elsewhere correction. Results to follow."
+    },
+    {
+      "date": "2026-12-11",
+      "tag": "project",
+      "title": "Cosmic-ray detector rebuilt and back online",
+      "text": "The cosmic-ray detector is rebuilt and back online, with a new page. One covered camera sensor takes 1-second raw exposures, and every frame is logged with sensor temperature, noise and quality flags, alongside hourly air pressure and the Oulu neutron monitor for comparison. The sensor is recalibrated daily. Hits are saved as small image crops and labeled spot or track. One overlaid chart compares our hourly rate, the pressure-corrected rate, Oulu and air pressure. Hit classification on the accelerator returns once enough hits pile up.",
+      "links": [
+        {
+          "href": "../detector/",
+          "label": "Open the detector"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
       "tag": "site",
       "title": "Sun → Earth effects log",
       "text": "Added a Sun → Earth effects log under Live Space Weather: 90 days of solar activity and the atmospheric responses it can be traced to, updated four times a day.",
