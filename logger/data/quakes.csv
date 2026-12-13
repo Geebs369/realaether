@@ -401,3 +401,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-13T16:53:55Z,1797180835,4.7,mb,66.1,39.461,141.713,"19 km WNW of Ōtsuchi, Japan",us7000u611,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u611
 2026-12-13T17:13:02Z,1797181982,4.8,mb,232.8,-21.274,-176.743,"150 km W of Houma, Tonga",us7000u612,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u612
 2026-12-13T18:15:12Z,1797185712,5.1,mb,10.0,-6.188,151.28,"144 km ESE of Kimbe, Papua New Guinea",us7000u616,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u616
+2026-12-13T19:45:44Z,1797191144,5.4,mww,10.0,51.745,176.663,"266 km ESE of Attu Station, Alaska",us7000u61d,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61d
