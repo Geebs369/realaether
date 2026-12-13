@@ -387,3 +387,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-12T20:37:54Z,1797107874,4.9,mb,124.7,-6.418,155.125,"41 km WSW of Panguna, Papua New Guinea",us7000u5wj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wj
 2026-12-12T21:22:29Z,1797110549,4.8,mb,48.7,52.339,-170.532,"131 km WSW of Nikolski, Alaska",us7000u5wn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wn
 2026-12-12T21:52:03Z,1797112323,5.3,mb,513.8,-25.312,179.795,south of the Fiji Islands,us7000u5ws,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ws
+2026-12-13T00:32:25Z,1797121945,4.5,mb,138.4,-21.152,-68.601,"36 km WNW of Ollagüe, Chile",us7000u5x9,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5x9
+2026-12-13T01:15:54Z,1797124554,5.0,mb,150.1,21.783,143.99,Mariana Islands region,us7000u5xh,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5xh
