@@ -36,12 +36,6 @@
 </style>
 </head>
 <body class="ra-bg">
-<!-- MAINT-BANNER (temporary; remove everything between these two markers to clear it) -->
-  <div role="status" style="position:relative;z-index:2;max-width:1000px;margin:12px auto 4px;padding:14px 18px;text-align:center;background:rgba(212,175,55,.10);border:1px solid #d4af37;border-radius:14px;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
-    <div style="font-size:clamp(20px,3.5vw,28px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f3d36b">Maintenance in Progress</div>
-    <div style="margin-top:4px;color:#e6edf3;font-size:15px">The detector is offline for a hardware upgrade. Live data will resume soon.</div>
-  </div>
-  <!-- /MAINT-BANNER -->
   <header>
     <h1>Cosmic-Ray Detector
       <small>RealAether · Forged in the Aether · Particles from space, caught in a dark camera sensor · Built by 3Th3R3al1 and Geebs</small>
@@ -108,6 +102,11 @@
 <li><b>Quality flags.</b> Light leaks, noise jumps, power throttling and restarts are flagged and removed, and rates use only live sensor time.</li>
 <li><b>Pressure correction.</b> Thicker air stops more particles. Rates are corrected to a standard pressure (<span id="cd-beta">−0.13% per hPa</span>).</li>
 <li><b>Reference check.</b> Oulu, Finland, runs one of the world's longest-running neutron monitors. If both rise and fall together, especially during a solar storm, we're seeing the real thing.</li></ol></article>
+<article class="cd-card" id="hardware" style="--c:#d4af37"><div class="cd-k">Hardware</div><h3>What the detector is built from</h3>
+<ul><li><b>Computer.</b> A Raspberry Pi 5.</li>
+<li><b>Classifier.</b> A Hailo-10H AI accelerator runs the hit classifier on the device itself.</li>
+<li><b>Camera.</b> Raspberry Pi Camera Module 3, wide version (Sony IMX708, 11.9 MP, 1.4 µm pixels). The detector reads raw 2304 × 1296 10-bit frames at 1 s exposures and gain 8.</li>
+<li><b>Light seal.</b> The lens is covered by a printed black TPU cap, with foil underneath.</li></ul></article>
 <details><summary>Honest limits &amp; sources</summary><ul>
 <li>A phone-sized sensor catches only a handful of real particles per hour, so trends need weeks of data. Single hours are noisy by nature.</li>
 <li>Natural radioactivity in walls and the ground adds hits that have nothing to do with space. That's why we compare changes over time, not the raw count.</li>
