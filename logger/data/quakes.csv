@@ -396,3 +396,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-13T08:55:31Z,1797152131,5.0,mb,10.0,13.09,146.794,"212 km ESE of Yigo Village, Guam",us7000u5zg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zg
 2026-12-13T10:34:46Z,1797158086,4.5,mb,10.0,13.856,-92.98,"110 km SW of Brisas Barra de Suchiate, Mexico",us7000u5zs,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zs
 2026-12-13T12:41:11Z,1797165671,4.6,mb,58.1,-30.668,-71.44,"24 km WSW of Ovalle, Chile",us7000u609,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u609
+2026-12-13T13:06:26Z,1797167186,4.5,mb,304.5,-6.551,128.169,"253 km NNE of Lospalos, Timor Leste",us7000u60h,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60h
