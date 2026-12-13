@@ -86,9 +86,19 @@
 <figure class="cd-fig"><a href="img/sky_raw_vs_backtracked.png"><img src="img/sky_raw_vs_backtracked.png" width="1192" height="666" loading="lazy" alt="Two sky maps of cosmic rays above 32 EeV: as they arrive at Earth, and traced back through the Milky Way's magnetic field, with the best-fit grid axes marked. Neither shows the events lining up with the axes."></a><figcaption>Cosmic rays above 32 EeV as they arrive at Earth (left) and traced back through the Milky Way's magnetic field (right), with the best-fit grid axes as stars.</figcaption></figure>
 <figure class="cd-fig"><a href="img/familywide_pvalues.png"><img src="img/familywide_pvalues.png" width="1217" height="505" loading="lazy" alt="Bar chart of family-wide chance probabilities: strict cubic grid at Earth 0.33, cubic grid traced back 0.77, loose pattern battery 0.24. All are far above the 0.05 line a real signal would need to beat."></a><figcaption>Family-wide chance probabilities for the three searches, each corrected for every pattern tried.</figcaption></figure>
 <p class="cd-fine">Data: <a href="https://opendata.auger.org/" target="_blank" rel="noopener">Pierre Auger Observatory open data</a>.</p></article>
+<article class="cd-card" id="hit-types" style="--c:#3fb950"><div class="cd-k">Hit types</div><h3>What kinds of particles are we catching?</h3>
+<div id="cd-cls"><p class="cd-fine">Waiting for classified hits.</p></div>
+<p class="cd-fine" id="cd-cls-note"></p>
+<h4>How hits are classified</h4>
+<p>A small neural network, trained on this detector's own hit images, sorts every clean hit into one of four types. It is compiled for and runs on a Hailo-10H AI accelerator attached to the detector's computer, taking about 1 ms per hit.</p>
+<ul><li><b>Muon</b>: a straight track left by a cosmic-ray muon passing through the sensor.</li>
+<li><b>Electron</b>: a curly or bent track, typical of an electron scattering as it slows down.</li>
+<li><b>Spot</b>: a compact blob, often a gamma ray or a low-energy particle.</li>
+<li><b>Noise</b>: a sensor artifact rather than a particle.</li></ul>
+<p class="cd-fine">The network learned from hit images classified by eye, and many hits are only a few pixels across, so treat these types as a best estimate, not a measurement.</p></article>
 <article class="cd-card" style="--c:#bc8cff"><div class="cd-k">Recent hits</div><h3>What a hit looks like</h3>
 <div class="cd-gal" id="cd-gal"><p class="cd-fine">Waiting for the first upload.</p></div>
-<p class="cd-fine">Each tile is 21 × 21 pixels around a hit. Round dots are mostly gamma rays and electrons; long streaks are usually muons crossing the sensor at an angle.</p></article>
+<p class="cd-fine">Each tile is 21 × 21 pixels around a hit, tagged with the classifier's call and its confidence. Long streaks are usually muons crossing the sensor at an angle.</p></article>
 <article class="cd-card" style="--c:#3fb950"><div class="cd-k">How it works</div><h3>Making one small sensor trustworthy</h3>
 <ol><li><b>Locked camera.</b> Exposure, gain and frame timing are fixed, so nothing drifts on its own. We read raw sensor data, not a processed photo.</li>
 <li><b>Daily noise map.</b> Every morning the sensor is re-mapped and "hot" pixels that light up on their own are masked out. A pixel that fires twice in a day is masked too, since a real particle almost never hits the same spot again.</li>
@@ -143,10 +153,17 @@ Promise.all([fetch('data/detector.json?'+Date.now()).then(r=>r.json()),fetch('da
     if($('cd-cme-leg')) $('cd-cme-leg').innerHTML='<i class="cd-dash"></i>'+(nm_?(nm_+' CME arrival'+(nm_>1?'s':'')+' marked'):'CME arrivals: none yet');
     $('cd-chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>'+marks+line('p','#e3b341')+line('nm','#3fb950')+line('rate','#58a6ff')+line('rate_pc','#bc8cff')+wind+'</svg>';
   } else $('cd-chart').innerHTML='<p class="cd-fine">The chart starts drawing after the second hour of data.</p>';
+  const CN={'muon':'Muon','track-curly':'Electron','spot':'Spot','noise':'Noise'}, CC={'muon':'#58a6ff','track-curly':'#bc8cff','spot':'#e3b341','noise':'#8b949e'};
+  const C=d.classes;
+  if(C&&C.all&&C.order){const a=C.all.counts,tot=C.order.reduce((t,k)=>t+(a[k]||0),0);
+    if(tot){let h='';C.order.forEach(k=>{const v=a[k]||0,p=100*v/tot;
+      h+='<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="width:84px;flex:none;font-weight:700;color:'+CC[k]+'">'+CN[k]+'</span><div style="flex:1;background:#161b22;border-radius:6px;height:16px;overflow:hidden"><div style="width:'+p.toFixed(1)+'%;height:100%;background:'+CC[k]+'"></div></div><span style="width:96px;flex:none;text-align:right">'+v.toLocaleString()+' · '+Math.round(p)+'%</span></div>';});
+      $('cd-cls').innerHTML=h;const l=C.last24h&&C.last24h.counts;
+      $('cd-cls-note').textContent=tot.toLocaleString()+' clean hits classified so far'+(l?' · last 24 h: '+C.order.map(k=>CN[k]+' '+(l[k]||0)).join(', '):'')+'.';}}
   const g=d.gallery||[]; if(g.length){ const box=$('cd-gal'); box.innerHTML='';
     g.forEach(h=>{const f=document.createElement('figure'),c=document.createElement('canvas');c.width=c.height=d.crop;const x=c.getContext('2d'),im=x.createImageData(d.crop,d.crop);
       const mx=Math.max(8,...h.px);h.px.forEach((v,i)=>{const t=Math.sqrt(Math.max(0,v)/mx);im.data[i*4]=255*Math.min(1,t*1.4);im.data[i*4+1]=255*t*t;im.data[i*4+2]=255*Math.min(1,t*.6+t*t);im.data[i*4+3]=255;});
-      x.putImageData(im,0,0);f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=h.kind+' · '+h.npix+' px';f.appendChild(cap);box.appendChild(f);});}
+      x.putImageData(im,0,0);f.appendChild(c);const cap=document.createElement('figcaption');if(h.cls&&CN[h.cls]){cap.innerHTML='<span style="background:'+CC[h.cls]+';color:#0d1117;border-radius:4px;padding:0 5px;font-weight:700">'+CN[h.cls]+'</span> '+(h.cls_score!=null?Math.round(h.cls_score*100)+'% · ':'')+h.npix+' px';}else cap.textContent=h.kind+' · '+h.npix+' px';f.appendChild(cap);box.appendChild(f);});}
   const D=d.directions;
   if(D&&D.counts){
     const n=D.n||0, nb=D.bins||12, step=180/nb, cx=230, cy=215, R=170;
