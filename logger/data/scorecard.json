@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-13T07:32:10.998062+00:00",
+ "updated": "2026-12-14T07:31:10.964903+00:00",
  "span": [
   "2026-10-05",
-  "2026-12-12"
+  "2026-12-13"
  ],
  "lunar_note": "Moon columns evaluated at 12:00 UT: illumination %, age (days), distance (km), perigee/apogee day flag, declination (deg), tide_index = 100*|Moon + 0.46*Sun tidal vector|/1.46 (m/r^3 with spring-neap alignment).",
  "trigger_def": "vmax>=500 km/s or Kp>=5 or DONKI IPS (CME shock) at Earth",
@@ -11,23 +11,23 @@
    "hits": 17,
    "false_alarms": 8,
    "misses": 26,
-   "correct_negatives": 17,
-   "days": 68,
-   "base_rate": 0.6323529411764706,
+   "correct_negatives": 18,
+   "days": 69,
+   "base_rate": 0.6231884057971014,
    "hit_rate_trigger": 0.68,
-   "rate_nontrigger": 0.6046511627906976,
-   "fisher_p": 0.36154030349539457
+   "rate_nontrigger": 0.5909090909090909,
+   "fisher_p": 0.31913208346335287
   },
   "2-7d_M6.5+": {
    "hits": 16,
    "false_alarms": 8,
    "misses": 23,
-   "correct_negatives": 15,
-   "days": 62,
-   "base_rate": 0.6290322580645161,
+   "correct_negatives": 16,
+   "days": 63,
+   "base_rate": 0.6190476190476191,
    "hit_rate_trigger": 0.6666666666666666,
-   "rate_nontrigger": 0.6052631578947368,
-   "fisher_p": 0.4160484125150372
+   "rate_nontrigger": 0.5897435897435898,
+   "fisher_p": 0.36762509412870215
   }
  },
  "days": [
@@ -1080,7 +1080,7 @@
    "date": "2026-12-11",
    "vmax": 444.8,
    "kpmax": 3.0,
-   "m45": 11,
+   "m45": 13,
    "m6": 0,
    "m7": 0,
    "m65": 0,
@@ -1096,7 +1096,7 @@
    "date": "2026-12-12",
    "vmax": 439.3,
    "kpmax": 3.67,
-   "m45": 19,
+   "m45": 20,
    "m6": 0,
    "m7": 0,
    "m65": 0,
@@ -1107,6 +1107,23 @@
    "moon_dec_deg": -22.08,
    "tide_index": 73.9,
    "trigger": 0
+  },
+  {
+   "date": "2026-12-13",
+   "vmax": 358.8,
+   "kpmax": 2.0,
+   "m45": 19,
+   "m6": 0,
+   "m7": 0,
+   "cme": 1,
+   "m65": 0,
+   "moon_illum_pct": 16.7,
+   "moon_age_d": 3.96,
+   "moon_dist_km": 404340,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -18.1,
+   "tide_index": 64.1,
+   "trigger": 1
   }
  ]
 }
