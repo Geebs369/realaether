@@ -421,3 +421,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-14T11:06:45Z,1797246405,4.6,mb,10.0,-8.21,118.591,"31 km NNW of Bima, Indonesia",us7000u642,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u642
 2026-12-14T14:53:24Z,1797260004,5.2,mww,47.5,52.29,159.511,"103 km SE of Vilyuchinsk, Russia",us7000u64g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u64g
 2026-12-14T16:20:51Z,1797265251,4.6,mb,62.4,19.678,146.104,Mariana Islands region,us7000u64m,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u64m
+2026-12-14T20:42:22Z,1797280942,4.5,mb,10.0,44.188,152.755,east of the Kuril Islands,us7000u66t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u66t
