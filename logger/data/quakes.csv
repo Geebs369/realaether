@@ -414,5 +414,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-14T04:55:58Z,1797224158,5.1,mb,95.5,-7.576,156.015,"108 km WNW of Gizo, Solomon Islands",us7000u639,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639
 2026-12-14T06:41:29Z,1797230489,4.9,mb,10.0,-23.966,37.705,"236 km E of Inhambane, Mozambique",us7000u63f,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63f
 2026-12-14T07:01:52Z,1797231712,4.5,mb,142.7,28.341,128.092,"98 km NW of Amagi, Japan",us7000u63h,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63h
+2026-12-14T08:49:49Z,1797238189,4.6,mb,10.0,-30.632,-67.947,"45 km W of San Agustín de Valle Fértil, Argentina",us7000u63p,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63p
 2026-12-14T08:56:37Z,1797238597,4.8,mb,52.9,33.258,140.837,"211 km SSE of Tateyama, Japan",us7000u63r,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63r
 2026-12-14T09:00:38Z,1797238838,4.8,mb,10.0,0.386,67.231,Carlsberg Ridge,us7000u63t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63t
+2026-12-14T10:08:23Z,1797242903,5.7,mww,10.0,59.407,163.827,"46 km ENE of Ossora, Russia",us7000u63y,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63y
