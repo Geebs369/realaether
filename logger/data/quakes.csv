@@ -407,4 +407,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-13T19:45:44Z,1797191144,5.4,mww,10.0,51.745,176.663,"266 km ESE of Attu Station, Alaska",us7000u61d,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61d
 2026-12-13T21:13:21Z,1797196401,5.4,mww,10.0,35.899,105.405,"79 km ENE of Dingxi, China",us7000u61t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t
 2026-12-13T22:03:37Z,1797199417,4.6,mb,85.8,13.039,124.326,"21 km ENE of Bagacay, Philippines",us7000u61x,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61x
-2026-12-13T22:09:51Z,1797199791,5.2,mb,10.0,16.307,-96.432,"2 km WSW of San Cristóbal Amatlán, Mexico",us7000u61z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z
+2026-12-13T22:09:50Z,1797199790,5.2,mb,10.0,16.254,-96.471,"5 km ESE of Santa Catarina Roatina, Mexico",us7000u61z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z
