@@ -434,4 +434,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-15T08:08:11Z,1797322091,4.8,mb,27.7,59.254,163.916,"48 km E of Ossora, Russia",us7000u6ac,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ac
 2026-12-15T13:01:21Z,1797339681,4.7,mb,10.8,5.446,125.427,"6 km NW of Sarangani, Philippines",us7000u6bq,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bq
 2026-12-15T13:11:51Z,1797340311,4.9,mb,53.6,5.649,125.407,"3 km WNW of Nuing, Philippines",us7000u6br,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6br
-2026-12-15T14:11:57Z,1797343917,5.2,mb,116.3,-60.254,-27.255,South Sandwich Islands region,us7000u6bw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw
+2026-12-15T14:05:26Z,1797343526,4.9,mb,10.0,-6.289,102.296,"271 km SSW of Pagar Alam, Indonesia",us7000u6bu,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bu
+2026-12-15T14:11:57Z,1797343917,5.2,mb,113.7,-60.212,-27.319,South Sandwich Islands region,us7000u6bw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw
