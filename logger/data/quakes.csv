@@ -436,3 +436,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-15T13:11:51Z,1797340311,4.9,mb,53.6,5.649,125.407,"3 km WNW of Nuing, Philippines",us7000u6br,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6br
 2026-12-15T14:05:26Z,1797343526,4.9,mb,10.0,-6.289,102.296,"271 km SSW of Pagar Alam, Indonesia",us7000u6bu,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bu
 2026-12-15T14:11:57Z,1797343917,5.2,mb,113.7,-60.212,-27.319,South Sandwich Islands region,us7000u6bw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw
+2026-12-15T15:26:45Z,1797348405,4.5,mb,48.9,35.29,23.246,"40 km W of Palaióchora, Greece",us7000u6ca,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ca
+2026-12-15T17:50:56Z,1797357056,4.5,mb,556.1,-20.741,-62.957,"48 km SE of Boyuibe, Bolivia",us7000u6dj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dj
+2026-12-15T17:52:06Z,1797357126,4.8,mww,10.0,28.599,142.626,"Bonin Islands, Japan region",us7000u6dl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dl
