@@ -408,7 +408,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-13T19:45:44Z,1797191144,5.4,mww,10.0,51.745,176.663,"266 km ESE of Attu Station, Alaska",us7000u61d,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61d
 2026-12-13T21:13:20Z,1797196400,5.4,mww,10.0,35.844,105.368,"73 km ENE of Dingxi, China",us7000u61t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t
 2026-12-13T22:03:37Z,1797199417,4.6,mb,85.8,13.039,124.326,"21 km ENE of Bagacay, Philippines",us7000u61x,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61x
-2026-12-13T22:09:50Z,1797199790,5.2,mb,10.0,16.254,-96.471,"5 km ESE of Santa Catarina Roatina, Mexico",us7000u61z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z
+2026-12-13T22:09:50Z,1797199790,5.1,mww,10.0,16.248,-96.469,"5 km NE of San Andrés Paxtlán, Mexico",us7000u61z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z
 2026-12-14T02:09:23Z,1797214163,5.2,mb,10.0,-15.692,-173.125,"77 km ENE of Hihifo, Tonga",us7000u62m,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62m
 2026-12-14T03:07:57Z,1797217677,4.9,mb,10.0,-60.339,-25.096,South Sandwich Islands region,us7000u62v,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62v
 2026-12-14T04:55:58Z,1797224158,5.1,mb,95.5,-7.576,156.015,"108 km WNW of Gizo, Solomon Islands",us7000u639,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639
@@ -428,6 +428,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-15T02:19:59Z,1797301199,4.7,mww,10.0,26.175,129.684,"161 km ESE of Taira, Japan",us7000u693,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u693
 2026-12-15T02:25:40Z,1797301540,4.7,mb,77.8,5.406,125.333,"14 km W of Sarangani, Philippines",us7000u694,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u694
 2026-12-15T02:54:13Z,1797303253,4.8,mb,10.0,59.31,164.265,"68 km E of Ossora, Russia",us7000u699,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u699
+2026-12-15T05:15:06Z,1797311706,4.7,mb,39.5,1.299,126.378,"125 km WNW of Ternate, Indonesia",us7000u69t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u69t
 2026-12-15T06:21:57Z,1797315717,5.3,mww,10.0,59.38,163.955,"52 km ENE of Ossora, Russia",us7000u6a3,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6a3
 2026-12-15T06:43:48Z,1797317028,4.6,mb,235.3,-22.982,-66.608,"97 km WSW of Abra Pampa, Argentina",us7000u6a6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6a6
 2026-12-15T08:08:11Z,1797322091,4.8,mb,27.7,59.254,163.916,"48 km E of Ossora, Russia",us7000u6ac,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ac
