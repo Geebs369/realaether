@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-14T07:31:10.964903+00:00",
+ "updated": "2026-12-15T07:31:11.163334+00:00",
  "span": [
   "2026-10-05",
-  "2026-12-13"
+  "2026-12-14"
  ],
  "lunar_note": "Moon columns evaluated at 12:00 UT: illumination %, age (days), distance (km), perigee/apogee day flag, declination (deg), tide_index = 100*|Moon + 0.46*Sun tidal vector|/1.46 (m/r^3 with spring-neap alignment).",
  "trigger_def": "vmax>=500 km/s or Kp>=5 or DONKI IPS (CME shock) at Earth",
  "scores": {
   "48h": {
    "hits": 17,
-   "false_alarms": 8,
+   "false_alarms": 9,
    "misses": 26,
    "correct_negatives": 18,
-   "days": 69,
-   "base_rate": 0.6231884057971014,
-   "hit_rate_trigger": 0.68,
+   "days": 70,
+   "base_rate": 0.6142857142857143,
+   "hit_rate_trigger": 0.6538461538461539,
    "rate_nontrigger": 0.5909090909090909,
-   "fisher_p": 0.31913208346335287
+   "fisher_p": 0.3961400258707429
   },
   "2-7d_M6.5+": {
    "hits": 16,
-   "false_alarms": 8,
+   "false_alarms": 9,
    "misses": 23,
    "correct_negatives": 16,
-   "days": 63,
-   "base_rate": 0.6190476190476191,
-   "hit_rate_trigger": 0.6666666666666666,
+   "days": 64,
+   "base_rate": 0.609375,
+   "hit_rate_trigger": 0.64,
    "rate_nontrigger": 0.5897435897435898,
-   "fisher_p": 0.36762509412870215
+   "fisher_p": 0.44631298650649665
   }
  },
  "days": [
@@ -984,7 +984,7 @@
    "date": "2026-12-05",
    "vmax": 549.0,
    "kpmax": 3.33,
-   "m45": 18,
+   "m45": 19,
    "m6": 1,
    "m7": 0,
    "m65": 0,
@@ -1016,7 +1016,7 @@
    "date": "2026-12-07",
    "vmax": 571.6,
    "kpmax": 3.0,
-   "m45": 13,
+   "m45": 12,
    "m6": 0,
    "m7": 0,
    "m65": 0,
@@ -1064,7 +1064,7 @@
    "date": "2026-12-10",
    "vmax": 408.9,
    "kpmax": 2.33,
-   "m45": 10,
+   "m45": 11,
    "m6": 0,
    "m7": 0,
    "m65": 0,
@@ -1124,6 +1124,22 @@
    "moon_dec_deg": -18.1,
    "tide_index": 64.1,
    "trigger": 1
+  },
+  {
+   "date": "2026-12-14",
+   "vmax": 423.6,
+   "kpmax": 2.67,
+   "m45": 16,
+   "m6": 0,
+   "m7": 0,
+   "m65": 0,
+   "moon_illum_pct": 24.4,
+   "moon_age_d": 4.85,
+   "moon_dist_km": 401876,
+   "moon_pa_flag": "",
+   "moon_dec_deg": -13.54,
+   "tide_index": 52.9,
+   "trigger": 0
   }
  ]
 }
