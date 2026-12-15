@@ -424,6 +424,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-14T20:42:22Z,1797280942,4.5,mb,10.0,44.188,152.755,east of the Kuril Islands,us7000u66t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u66t
 2026-12-14T21:03:25Z,1797282205,4.8,mb,10.0,-28.63,74.141,Mid-Indian Ridge,us7000u66z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u66z
 2026-12-14T21:54:24Z,1797285264,4.6,mb,10.0,51.649,176.657,"271 km ESE of Attu Station, Alaska",us7000u67d,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u67d
+2026-12-14T23:16:15Z,1797290175,4.5,mb,576.1,-18.159,-177.917,"292 km E of Levuka, Fiji",us7000u67r,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u67r
 2026-12-15T02:19:59Z,1797301199,4.7,mww,10.0,26.175,129.684,"161 km ESE of Taira, Japan",us7000u693,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u693
 2026-12-15T02:25:40Z,1797301540,4.7,mb,77.8,5.406,125.333,"14 km W of Sarangani, Philippines",us7000u694,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u694
 2026-12-15T02:54:13Z,1797303253,4.8,mb,10.0,59.31,164.265,"68 km E of Ossora, Russia",us7000u699,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u699
