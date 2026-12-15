@@ -439,3 +439,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-15T15:26:45Z,1797348405,4.5,mb,48.9,35.29,23.246,"40 km W of Palaióchora, Greece",us7000u6ca,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ca
 2026-12-15T17:50:56Z,1797357056,4.5,mb,556.1,-20.741,-62.957,"48 km SE of Boyuibe, Bolivia",us7000u6dj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dj
 2026-12-15T17:52:06Z,1797357126,4.8,mww,10.0,28.599,142.626,"Bonin Islands, Japan region",us7000u6dl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dl
+2026-12-15T19:12:27Z,1797361947,5.3,mww,34.1,-15.924,167.218,"24 km NW of Norsup, Vanuatu",us7000u6e1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e1
