@@ -442,3 +442,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-15T18:54:11Z,1797360851,4.7,mb,10.0,39.688,74.165,"92 km SE of Gul’cha, Kyrgyzstan",us7000u6dw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dw
 2026-12-15T19:12:27Z,1797361947,5.3,mww,34.1,-15.924,167.218,"24 km NW of Norsup, Vanuatu",us7000u6e1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e1
 2026-12-15T19:23:08Z,1797362588,4.6,mb,78.9,2.641,127.135,"140 km NW of Tobelo, Indonesia",us7000u6e5,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e5
+2026-12-15T20:50:55Z,1797367855,4.6,mb,10.0,51.835,-170.815,"181 km SW of Nikolski, Alaska",us7000u6eh,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6eh
