@@ -443,5 +443,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-15T19:12:27Z,1797361947,5.3,mww,34.1,-15.924,167.218,"24 km NW of Norsup, Vanuatu",us7000u6e1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e1
 2026-12-15T19:23:08Z,1797362588,4.6,mb,78.9,2.641,127.135,"140 km NW of Tobelo, Indonesia",us7000u6e5,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e5
 2026-12-15T20:50:55Z,1797367855,4.6,mb,10.0,51.835,-170.815,"181 km SW of Nikolski, Alaska",us7000u6eh,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6eh
+2026-12-15T22:23:24Z,1797373404,4.5,mb,96.4,-10.709,166.031,"25 km E of Lata, Solomon Islands",us7000u6fb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fb
 2026-12-16T01:00:48Z,1797382848,5.7,mww,567.1,27.416,138.92,"Bonin Islands, Japan region",us7000u6fx,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx
 2026-12-16T02:03:39Z,1797386619,4.5,mb,532.1,-24.321,179.799,south of the Fiji Islands,us7000u6gh,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gh
+2026-12-16T02:43:53Z,1797389033,4.5,mb,35.0,-8.417,-80.234,"120 km WSW of Santiago de Cao, Peru",us7000u6gr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gr
