@@ -447,3 +447,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-16T01:00:48Z,1797382848,5.7,mww,567.1,27.416,138.92,"Bonin Islands, Japan region",us7000u6fx,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx
 2026-12-16T02:03:39Z,1797386619,4.5,mb,532.1,-24.321,179.799,south of the Fiji Islands,us7000u6gh,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gh
 2026-12-16T02:43:53Z,1797389033,4.5,mb,35.0,-8.417,-80.234,"120 km WSW of Santiago de Cao, Peru",us7000u6gr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6gr
+2026-12-16T04:53:17Z,1797396797,5.0,mb,10.0,40.072,-29.559,"150 km ENE of Santa Cruz das Flores, Portugal",us7000u6h6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6h6
