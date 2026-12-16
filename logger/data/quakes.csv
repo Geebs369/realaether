@@ -450,3 +450,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-16T04:53:17Z,1797396797,5.0,mb,10.0,40.072,-29.559,"150 km ENE of Santa Cruz das Flores, Portugal",us7000u6h6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6h6
 2026-12-16T05:59:49Z,1797400789,5.4,mww,47.6,14.994,-93.887,"91 km SW of El Palmarcito, Mexico",us7000u6hb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hb
 2026-12-16T08:09:02Z,1797408542,4.6,mb,106.6,-5.551,150.168,"3 km E of Kimbe, Papua New Guinea",us7000u6hu,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hu
+2026-12-16T09:47:06Z,1797414426,5.0,mb,82.0,48.47,154.326,"277 km SSW of Severo-Kuril’sk, Russia",us7000u6ia,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ia
+2026-12-16T10:45:38Z,1797417938,4.5,mwr,10.0,38.21,38.737,"22 km NNE of Sincik, Turkey",us7000u6ij,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ij
