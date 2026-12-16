@@ -452,3 +452,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-16T08:09:02Z,1797408542,4.6,mb,106.6,-5.551,150.168,"3 km E of Kimbe, Papua New Guinea",us7000u6hu,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hu
 2026-12-16T09:47:06Z,1797414426,5.0,mb,82.0,48.47,154.326,"277 km SSW of Severo-Kuril’sk, Russia",us7000u6ia,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ia
 2026-12-16T10:45:38Z,1797417938,4.5,mwr,10.0,38.21,38.737,"22 km NNE of Sincik, Turkey",us7000u6ij,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ij
+2026-12-16T10:53:59Z,1797418439,5.2,mww,10.0,-35.979,-100.741,southeast of Easter Island,us7000u6ik,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ik
