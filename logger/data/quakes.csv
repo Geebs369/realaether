@@ -458,5 +458,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-16T17:27:26Z,1797442046,4.8,mb,62.8,48.427,154.79,"268 km SSW of Severo-Kuril’sk, Russia",us7000u6k3,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6k3
 2026-12-16T20:49:27Z,1797454167,4.9,mb,10.0,59.596,163.988,"64 km NE of Ossora, Russia",us7000u6m1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6m1
 2026-12-16T21:05:28Z,1797455128,4.6,mb,10.0,59.508,163.954,"58 km ENE of Ossora, Russia",us7000u6md,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6md
-2026-12-16T21:13:03Z,1797455583,5.7,mww,158.6,52.302,178.175,"Rat Islands, Aleutian Islands, Alaska",us7000u6me,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me
+2026-12-16T21:13:02Z,1797455582,5.7,mww,146.0,52.354,178.2,"Rat Islands, Aleutian Islands, Alaska",us7000u6me,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me
 2026-12-16T23:36:59Z,1797464219,4.9,mb,10.0,59.459,163.946,"55 km ENE of Ossora, Russia",us7000u6nv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6nv
