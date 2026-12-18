@@ -476,3 +476,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T08:57:58Z,1797584278,4.9,mb,10.0,-12.354,165.71,"180 km S of Lata, Solomon Islands",us7000u71l,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71l
 2026-12-18T10:13:23Z,1797588803,4.8,mb,10.0,-20.815,177.273,"296 km S of Sigatoka, Fiji",us7000u71r,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71r
 2026-12-18T10:29:22Z,1797589762,4.5,mb,119.6,-23.183,-67.831,"48 km SE of San Pedro de Atacama, Chile",us7000u71v,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71v
+2026-12-18T12:54:45Z,1797598485,7.2,mwp,65.0,43.8,147.7,"78 km E of Shikotan, Russia",attq8rv9,https://earthquake.usgs.gov/earthquakes/eventpage/attq8rv9
