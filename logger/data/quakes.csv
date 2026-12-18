@@ -477,4 +477,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T10:13:23Z,1797588803,4.8,mb,10.0,-20.815,177.273,"296 km S of Sigatoka, Fiji",us7000u71r,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71r
 2026-12-18T10:29:22Z,1797589762,4.5,mb,119.6,-23.183,-67.831,"48 km SE of San Pedro de Atacama, Chile",us7000u71v,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71v
 2026-12-18T12:54:45Z,1797598485,7.2,mwp,65.0,43.8,147.7,"78 km E of Shikotan, Russia",attq8rv9,https://earthquake.usgs.gov/earthquakes/eventpage/attq8rv9
-2026-12-18T12:54:45Z,1797598485,7.1,mww,79.7,44.026,147.608,"75 km ENE of Shikotan, Russia",us7000u727,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727
+2026-12-18T12:54:45Z,1797598485,7.1,mww,79.7,44.026,147.608,"East of Hokkaido, Japan",us7000u727,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727
+2026-12-18T13:23:51Z,1797600231,4.9,mb,10.0,-2.796,147.765,"100 km SSE of Lorengau, Papua New Guinea",us7000u72g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u72g
