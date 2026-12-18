@@ -484,3 +484,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T18:03:22Z,1797617002,4.5,mb,193.3,0.256,121.986,"123 km WSW of Gorontalo, Indonesia",us7000u74t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u74t
 2026-12-18T19:42:55Z,1797622975,5.5,mww,10.0,0.68,-26.523,central Mid-Atlantic Ridge,us7000u75e,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e
 2026-12-18T22:11:23Z,1797631883,5.0,mww,86.1,14.553,-92.927,"57 km WSW of Puerto Madero, Mexico",us7000u76d,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76d
+2026-12-18T22:28:12Z,1797632892,5.6,mb,112.6,17.409,145.958,"244 km N of Saipan, Northern Mariana Islands",us7000u76p,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p
+2026-12-18T22:38:17Z,1797633497,5.1,mb,202.8,-23.193,-66.665,"100 km W of El Aguilar, Argentina",us7000u76t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t
