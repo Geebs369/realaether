@@ -480,3 +480,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T12:54:45Z,1797598485,7.1,mww,79.7,44.026,147.608,"East of Hokkaido, Japan",us7000u727,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727
 2026-12-18T13:23:51Z,1797600231,4.9,mb,10.0,-2.796,147.765,"100 km SSE of Lorengau, Papua New Guinea",us7000u72g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u72g
 2026-12-18T18:03:22Z,1797617002,4.5,mb,193.3,0.256,121.986,"123 km WSW of Gorontalo, Indonesia",us7000u74t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u74t
+2026-12-18T19:42:55Z,1797622975,5.5,mww,10.0,0.68,-26.523,central Mid-Atlantic Ridge,us7000u75e,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e
