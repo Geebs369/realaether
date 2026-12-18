@@ -474,3 +474,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T06:52:10Z,1797576730,4.6,mb,523.5,-24.316,-179.978,south of the Fiji Islands,us7000u6yw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yw
 2026-12-18T07:06:48Z,1797577608,5.9,mww,104.5,-9.487,121.398,"76 km SSW of Ende, Indonesia",us7000u6yx,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx
 2026-12-18T08:57:58Z,1797584278,4.9,mb,10.0,-12.354,165.71,"180 km S of Lata, Solomon Islands",us7000u71l,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71l
+2026-12-18T10:29:22Z,1797589762,4.5,mb,119.6,-23.183,-67.831,"48 km SE of San Pedro de Atacama, Chile",us7000u71v,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71v
