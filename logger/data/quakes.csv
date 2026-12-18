@@ -472,3 +472,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T03:45:23Z,1797565523,5.2,mww,10.0,59.365,163.956,"52 km ENE of Ossora, Russia",us7000u6ya,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ya
 2026-12-18T04:21:35Z,1797567695,4.8,mb,59.6,-10.264,161.043,"98 km WNW of Kirakira, Solomon Islands",us7000u6ye,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ye
 2026-12-18T06:52:10Z,1797576730,4.6,mb,523.5,-24.316,-179.978,south of the Fiji Islands,us7000u6yw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yw
+2026-12-18T07:06:48Z,1797577608,5.9,mww,104.5,-9.487,121.398,"76 km SSW of Ende, Indonesia",us7000u6yx,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx
