@@ -469,3 +469,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-17T18:57:20Z,1797533840,4.8,mb,103.6,-58.947,-25.636,South Sandwich Islands region,usd001616m,https://earthquake.usgs.gov/earthquakes/eventpage/usd001616m
 2026-12-18T01:40:56Z,1797558056,4.5,mb,10.0,-5.932,127.057,"277 km SSW of Ambon, Indonesia",us7000u6xp,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6xp
 2026-12-18T03:11:21Z,1797563481,5.2,mww,10.0,59.425,164.056,"59 km ENE of Ossora, Russia",us7000u6y7,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6y7
+2026-12-18T03:45:23Z,1797565523,5.2,mww,10.0,59.365,163.956,"52 km ENE of Ossora, Russia",us7000u6ya,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ya
