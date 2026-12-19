@@ -487,3 +487,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-18T22:28:12Z,1797632892,5.6,mb,112.6,17.409,145.958,"244 km N of Saipan, Northern Mariana Islands",us7000u76p,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p
 2026-12-18T22:38:17Z,1797633497,5.1,mb,202.8,-23.193,-66.665,"100 km W of El Aguilar, Argentina",us7000u76t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t
 2026-12-18T23:00:13Z,1797634813,5.0,mb,10.0,1.069,-26.43,central Mid-Atlantic Ridge,us7000u775,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u775
+2026-12-18T23:21:32Z,1797636092,4.9,mb,10.0,34.948,69.001,"17 km WSW of Charikar, Afghanistan",us7000u77a,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u77a
