@@ -496,3 +496,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-19T06:03:01Z,1797660181,5.7,mww,10.0,-5.059,130.419,"252 km SE of Masohi, Indonesia",us7000u78j,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j
 2026-12-19T08:22:59Z,1797668579,4.5,mb,10.0,-6.181,151.54,"170 km ESE of Kimbe, Papua New Guinea",us7000u79d,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u79d
 2026-12-19T08:30:45Z,1797669045,4.6,mb,127.9,36.276,26.695,"43 km SE of Astypálaia, Greece",us7000u79f,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u79f
+2026-12-19T14:13:58Z,1797689638,4.5,mb,210.6,36.46,70.894,"45 km S of Jurm, Afghanistan",us7000u7ac,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ac
+2026-12-19T14:43:33Z,1797691413,4.9,mb,525.2,-18.109,-177.9,"294 km E of Levuka, Fiji",us7000u7af,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7af
