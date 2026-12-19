@@ -492,4 +492,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-19T04:00:35Z,1797652835,4.6,mb,10.0,16.9,95.661,"16 km S of Nyaungdon, Burma (Myanmar)",us7000u789,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u789
 2026-12-19T04:12:31Z,1797653551,5.3,mww,35.0,13.894,-91.824,"45 km SSE of Champerico, Guatemala",us7000u78b,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78b
 2026-12-19T04:56:46Z,1797656206,5.5,mww,35.0,13.781,-91.913,"56 km S of Champerico, Guatemala",us7000u78e,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78e
+2026-12-19T05:42:53Z,1797658973,4.5,mb,35.0,13.948,-91.702,"44 km SSE of Champerico, Guatemala",us7000u78h,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78h
 2026-12-19T06:03:01Z,1797660181,5.7,mww,10.0,-5.059,130.419,"252 km SE of Masohi, Indonesia",us7000u78j,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j
