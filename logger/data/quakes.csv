@@ -510,3 +510,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-20T04:01:03Z,1797739263,4.9,mww,10.0,-31.247,58.495,Southwest Indian Ridge,us7000u7da,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7da
 2026-12-20T04:03:16Z,1797739396,4.7,mb,10.0,-31.17,58.518,Southwest Indian Ridge,us7000u7db,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7db
 2026-12-20T04:49:09Z,1797742149,4.6,mb,73.3,-5.368,130.377,"264 km W of Tual, Indonesia",us7000u7df,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7df
+2026-12-20T05:48:14Z,1797745694,4.9,mww,123.4,12.482,-87.114,"6 km E of Corinto, Nicaragua",us7000u7dn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7dn
