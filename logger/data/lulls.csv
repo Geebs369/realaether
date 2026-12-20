@@ -8,4 +8,4 @@ start_utc,start_unix,kind,speed_kms,dV_24h,density_pcc,pdyn_nPa,dP_24h,charge_me
 2026-12-05T19:00:00Z,1796497200,speed_drop,421.8,-108.8,0.6,0.178,,428.3,no,,dV_24h<=-100,yes,22,0,0,yes,complete,yes,55,0,1,yes,complete
 2026-12-06T11:00:00Z,1796554800,speed_drop,371.1,-119.3,0.29,0.067,,464.4,no,,dV_24h<=-100,yes,21,0,0,yes,complete,yes,63,0,1,yes,complete
 2026-12-08T18:00:00Z,1796752800,speed_drop,445.9,-121.2,1.03,0.342,,461.5,no,,dV_24h<=-100,yes,23,0,1,yes,complete,yes,66,0,0,yes,complete
-2026-12-13T03:00:00Z,1797130800,speed_drop,332.4,-106.9,1.11,0.205,,407.8,no,,dV_24h<=-100,yes,29,0,0,yes,complete,no,52,2,0,,in_progress
+2026-12-13T03:00:00Z,1797130800,speed_drop,332.4,-106.9,1.11,0.205,,407.8,no,,dV_24h<=-100,yes,29,0,0,yes,complete,no,53,2,0,,in_progress
