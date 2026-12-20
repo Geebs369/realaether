@@ -518,3 +518,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-20T10:40:22Z,1797763222,4.7,mb,143.9,-5.248,146.334,"60 km E of Madang, Papua New Guinea",us7000u7ep,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ep
 2026-12-20T13:09:25Z,1797772165,5.2,mww,10.0,-17.619,-172.6,"185 km NE of Neiafu, Tonga",us7000u7f6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7f6
 2026-12-20T14:37:03Z,1797777423,4.6,mb,10.0,28.286,57.233,"117 km SSE of Kūh Sefīd, Iran",us7000u7fl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7fl
+2026-12-20T14:41:03Z,1797777663,4.5,mb,203.3,-23.265,-66.669,"101 km W of El Aguilar, Argentina",us7000u7fm,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7fm
