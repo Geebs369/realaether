@@ -509,3 +509,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-20T03:54:51Z,1797738891,4.5,mb,10.0,32.056,48.291,"15 km SSE of Shūsh, Iran",us7000u7d7,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7d7
 2026-12-20T04:01:03Z,1797739263,4.9,mww,10.0,-31.247,58.495,Southwest Indian Ridge,us7000u7da,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7da
 2026-12-20T04:03:16Z,1797739396,4.7,mb,10.0,-31.17,58.518,Southwest Indian Ridge,us7000u7db,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7db
+2026-12-20T04:49:09Z,1797742149,4.6,mb,73.3,-5.368,130.377,"264 km W of Tual, Indonesia",us7000u7df,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7df
