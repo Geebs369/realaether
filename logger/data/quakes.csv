@@ -506,3 +506,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-19T22:17:53Z,1797718673,4.7,mb,35.0,-18.124,167.955,"57 km SW of Port-Vila, Vanuatu",us7000u7bx,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bx
 2026-12-20T00:32:44Z,1797726764,4.8,mww,10.0,19.867,-76.614,"43 km S of Guisa, Cuba",us7000u7cg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7cg
 2026-12-20T01:00:18Z,1797728418,5.8,mww,10.0,-60.929,-23.228,South Sandwich Islands region,us7000u7ci,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci
+2026-12-20T03:54:51Z,1797738891,4.5,mb,10.0,32.056,48.291,"15 km SSE of Shūsh, Iran",us7000u7d7,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7d7
+2026-12-20T04:01:03Z,1797739263,4.9,mww,10.0,-31.247,58.495,Southwest Indian Ridge,us7000u7da,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7da
+2026-12-20T04:03:16Z,1797739396,4.7,mb,10.0,-31.17,58.518,Southwest Indian Ridge,us7000u7db,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7db
