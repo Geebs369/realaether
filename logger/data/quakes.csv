@@ -526,3 +526,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-21T07:23:11Z,1797837791,5.0,mb,10.0,-27.714,-65.532,"8 km NE of La Cocha, Argentina",us7000u7kb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7kb
 2026-12-21T12:40:37Z,1797856837,5.3,mb,10.0,38.866,43.677,"32 km ESE of Erciş, Turkey",us7000u7lg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7lg
 2026-12-21T13:15:54Z,1797858954,4.5,mb,56.7,38.96,141.907,"20 km SE of Ōfunato, Japan",us7000u7lr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7lr
+2026-12-21T16:53:05Z,1797871985,4.9,mb,10.0,-11.102,34.373,"28 km W of Liuli, Tanzania",us7000u7n8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7n8
