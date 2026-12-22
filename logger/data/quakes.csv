@@ -539,3 +539,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-22T15:00:29Z,1797951629,4.5,mb,68.1,-6.553,149.303,"46 km SW of Kandrian, Papua New Guinea",us7000u7w9,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7w9
 2026-12-22T16:32:35Z,1797957155,4.8,mb,7.4,37.041,-3.854,"2 km WNW of Agrón, Spain",us7000u7x6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7x6
 2026-12-22T16:37:59Z,1797957479,4.6,mb,10.0,-1.349,67.602,Carlsberg Ridge,us7000u7x8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7x8
+2026-12-22T17:43:31Z,1797961411,5.4,mww,10.0,64.614,-17.791,"120 km S of Akureyri, Iceland",us7000u7xj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7xj
