@@ -533,3 +533,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-22T01:16:19Z,1797902179,4.9,mb,23.3,51.813,160.247,"176 km SE of Vilyuchinsk, Russia",us7000u7tf,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7tf
 2026-12-22T02:20:41Z,1797906041,4.5,mb,32.1,-38.897,-73.734,"53 km WSW of Carahue, Chile",us7000u7tr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7tr
 2026-12-22T03:46:50Z,1797911210,4.7,mb,10.0,-18.754,-173.463,"56 km ESE of Neiafu, Tonga",us7000u7u1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7u1
+2026-12-22T05:42:50Z,1797918170,4.9,mb,34.9,-38.912,-73.562,"41 km WSW of Carahue, Chile",us7000u7uc,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7uc
