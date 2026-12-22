@@ -22,7 +22,6 @@
     quakes: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
     tle: "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=tle",
     tleFallback: "https://tle.ivanstanojevic.me/api/tle/25544",
-    outlook27: "https://services.swpc.noaa.gov/text/27-day-outlook.txt",
     issNow: "https://api.wheretheiss.at/v1/satellites/25544",
     geo: "https://geocoding-api.open-meteo.com/v1/search"
   };
@@ -243,35 +242,19 @@
     var sfiAdj = sfi >= 180 ? 1.2 : sfi >= 150 ? 0.8 : sfi >= 120 ? 0.4 : sfi >= 90 ? 0 : sfi >= 70 ? -0.4 : -1;
     var kpAdj = kp >= 7 ? -2 : kp >= 5 ? -1.4 : kp >= 4 ? -0.6 : 0;
     var defs = [
-      { name: "80m - Ham", day: 1.2, night: 3.2 },
-      { name: "40m - Ham", day: 2.0, night: 3.6 },
-      { name: "20m - Ham", day: 3.2, night: 3.0 },
-      { name: "15m - Ham", day: sfi >= 90 ? 3.0 : 2.0, night: sfi >= 130 ? 2.0 : 0.8 },
-      /* 11m CB (26.965–27.405 MHz) sits between 15m and 10m: thresholds and base
-         scores are set halfway between the 15m and 10m rows, same adjustments. */
-      { name: "11m - CB", day: sfi >= 120 ? 3.1 : sfi >= 90 ? 2.5 : 1.4, night: sfi >= 160 ? 1.75 : sfi >= 145 ? 1.1 : 0.5 },
-      { name: "10m - Ham", day: sfi >= 120 ? 3.2 : sfi >= 90 ? 2.0 : 0.8, night: sfi >= 160 ? 1.5 : 0.2 }
+      { name: "80m", day: 1.2, night: 3.2 },
+      { name: "40m", day: 2.0, night: 3.6 },
+      { name: "20m", day: 3.2, night: 3.0 },
+      { name: "15m", day: sfi >= 90 ? 3.0 : 2.0, night: sfi >= 130 ? 2.0 : 0.8 },
+      { name: "10m", day: sfi >= 120 ? 3.2 : sfi >= 90 ? 2.0 : 0.8, night: sfi >= 160 ? 1.5 : 0.2 }
     ];
-    var out = defs.map(function (b) {
+    return defs.map(function (b) {
       var day = Math.max(0, Math.min(4, b.day + sfiAdj + kpAdj));
       var night = Math.max(0, Math.min(4, b.night + sfiAdj * 0.5 + kpAdj));
       if (flareRank(flareCls) >= 3.5) day = Math.max(0, day - 2); /* M5+ dayside absorption */
       if (flareRank(flareCls) >= 4) day = 0;
       return { name: b.name, day: day, night: night, dayL: bandLabel(day), nightL: bandLabel(night) };
     });
-    /* VHF/UHF are mostly line of sight and are not scored with the HF formula.
-       Only honest, modest notes from Kp: a geomagnetic storm (Kp >= 5) can bring
-       auroral propagation on 2m at higher latitudes; UHF aurora is rare, so 70cm
-       stays "line of sight". These rows are never labelled "closed". */
-    var aurora = kp >= 5;
-    var twoM = aurora ? "aurora possible" : "line of sight";
-    out.push({ name: "2m - VHF Ham", dayL: twoM, nightL: twoM, los: true });
-    out.push({ name: "70cm - UHF Ham / GMRS", dayL: "line of sight", nightL: "line of sight", los: true });
-    return out;
-  }
-
-  function pillClass(label) {
-    return String(label).replace(/\s+/g, "-");
   }
 
   function wrapLon(lon) {
@@ -400,94 +383,10 @@
     var html = '<span></span><span class="hd">Day</span><span class="hd">Night</span>';
     bands.forEach(function (b) {
       html += "<span>" + esc(b.name) + "</span>" +
-        '<span class="pill ' + pillClass(b.dayL) + '">' + esc(b.dayL) + "</span>" +
-        '<span class="pill ' + pillClass(b.nightL) + '">' + esc(b.nightL) + "</span>";
+        '<span class="pill ' + b.dayL + '">' + b.dayL + "</span>" +
+        '<span class="pill ' + b.nightL + '">' + b.nightL + "</span>";
     });
     into.innerHTML = html;
-  }
-
-
-  /* ---------- band forecast (next 5 days) ----------
-     The forecast source is isolated here so it can be swapped later (for example
-     for a different outlook) without touching the scoring or the display:
-       loadBandForecast() resolves to { source, issued, days: [{ date, sfi, kp, a }] }
-     with date as a UTC "YYYY-MM-DD" string. Everything downstream only uses that shape. */
-
-  var FC_MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-
-  function parseOutlook27(text) {
-    var rows = [];
-    var issued = null;
-    String(text || "").split(/\r?\n/).forEach(function (line) {
-      var im = /^:Issued:\s*(.+)$/.exec(line.trim());
-      if (im) issued = im[1].trim();
-      var m = /^(\d{4})\s+([A-Z][a-z]{2})\s+(\d{1,2})\s+(\d+)\s+(\d+)\s+(\d+(?:\.\d+)?)\s*$/.exec(line.trim());
-      if (!m || FC_MONTHS[m[2]] == null) return;
-      var dt = new Date(Date.UTC(+m[1], FC_MONTHS[m[2]], +m[3]));
-      rows.push({ date: dt.toISOString().slice(0, 10), sfi: num(m[4]), a: num(m[5]), kp: num(m[6]) });
-    });
-    return { issued: issued, rows: rows };
-  }
-
-  function nextForecastDays(rows, now, count) {
-    var today = (now || new Date()).toISOString().slice(0, 10);
-    return rows.filter(function (r) { return r.date > today; })
-      .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
-      .slice(0, count || 5);
-  }
-
-  function loadBandForecast() {
-    return fetchText(URLS.outlook27, 12000).then(function (text) {
-      var p = parseOutlook27(text);
-      if (!p.rows.length) throw new Error("outlook had no daily rows");
-      return { source: "NOAA SWPC 27-day outlook", issued: p.issued, days: nextForecastDays(p.rows, new Date(), 5) };
-    });
-  }
-
-  var FC_SHORT = { excellent: "E", good: "G", fair: "F", poor: "P", closed: "C", "line of sight": "L", "aurora possible": "A" };
-
-  function fcDayLabel(key) {
-    var p = key.split("-");
-    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-    var wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()];
-    return { wd: wd, dm: (d.getUTCMonth() + 1) + "/" + d.getUTCDate() };
-  }
-
-  function renderForecast(into, meta, fc, err) {
-    if (!into) return;
-    if (!fc || !fc.days || !fc.days.length) {
-      into.innerHTML = "";
-      if (meta) meta.textContent = "5-day forecast unavailable. Today’s conditions above are not affected.";
-      return;
-    }
-    var perDay = fc.days.map(function (d) {
-      /* No flare input for future days. */
-      return { d: d, bands: estimateBands(d.sfi, d.kp, null) };
-    });
-    var html = '<div class="fc-grid" style="grid-template-columns: minmax(max-content, 3.4fr) repeat(' + perDay.length + ', minmax(0, 1fr))">';
-    html += '<span class="fc-corner"><span>day</span><span>night</span></span>';
-    perDay.forEach(function (x) {
-      var l = fcDayLabel(x.d.date);
-      html += '<span class="fc-hd">' + l.wd + "<small>" + l.dm + "</small></span>";
-    });
-    perDay[0].bands.forEach(function (b, i) {
-      html += '<span class="fc-name">' + esc(b.name) + "</span>";
-      perDay.forEach(function (x) {
-        var bb = x.bands[i];
-        var l = fcDayLabel(x.d.date);
-        html += '<span class="fc-cell" title="' + esc(b.name + " · " + l.wd + " " + l.dm + " · day " + bb.dayL + ", night " + bb.nightL) + '">' +
-          '<span class="fc-half ' + pillClass(bb.dayL) + '">' + (FC_SHORT[bb.dayL] || "?") + "</span>" +
-          '<span class="fc-half ' + pillClass(bb.nightL) + '">' + (FC_SHORT[bb.nightL] || "?") + "</span></span>";
-      });
-    });
-    html += "</div>";
-    html += '<p class="fc-legend"><b>E</b>xcellent · <b>G</b>ood · <b>F</b>air · <b>P</b>oor · <b>C</b>losed · <b>L</b>ine of sight · <b>A</b>urora possible. ' +
-      "Each cell: top half = day, bottom half = night.</p>";
-    into.innerHTML = html;
-    if (meta) {
-      meta.textContent = "Forecast based on NOAA SWPC’s 27-day outlook" + (fc.issued ? " (issued " + fc.issued + ")" : "") +
-        ": each day’s predicted 10.7 cm flux and largest Kp, run through the same band estimate. Days are UTC dates. Outlooks are rough and can change.";
-    }
   }
 
   /* ---------- render ---------- */
@@ -625,8 +524,6 @@
       ". Estimate only — not a measured ionosonde or VOACAP forecast.";
     renderBands($("hf-grid"), bands);
     renderBands($("radio-grid"), bands);
-    renderForecast($("hf-forecast"), $("hf-fc-meta"), d.bandForecast, state.errors.bandForecast);
-    renderForecast($("radio-forecast"), $("radio-fc-meta"), d.bandForecast, state.errors.bandForecast);
     $("radio-sfi").textContent = sfi == null ? "—" : String(sfi);
     $("radio-kp").textContent = kpNow == null ? "—" : kpNow.toFixed(2);
     $("radio-flare").textContent = d.flareNow || d.flareLastClass || "—";
@@ -636,10 +533,10 @@
     var nextStorm = (d.kpForecast || []).find(function (r) { return kpValue(r) >= 5 && parseWhen(r.time_tag) > now; });
     if (nextStorm) watch.push("Forecast Kp " + kpValue(nextStorm).toFixed(2) + " at " + fmtTime(parseWhen(nextStorm.time_tag)) + ".");
     $("radio-watch").textContent = watch.length ? watch.join(" ") : "No flare blackout or Kp-storm watch right now.";
-    $("radio-blurb").textContent = "HF and CB ratings are a simple estimate from solar flux (SFI " +
+    $("radio-blurb").textContent = "HF ratings are a simple estimate from solar flux (SFI " +
       (sfi == null ? "—" : sfi) + ") and Kp, split by day and night" +
       (loc ? " at " + (loc.label || "your location") : " (using this device’s clock until a location is set)") +
-      ". They are not a substitute for real ionosonde data or a propagation forecast. 2m and 70cm are mostly line of sight and are not rated from solar flux; during a geomagnetic storm (Kp 5 or higher) 2m shows “aurora possible”.";
+      ". They are not a substitute for real ionosonde data or a propagation forecast.";
 
     /* Moon */
     var phase = window.Astro ? Astro.moonPhase(now) : null;
@@ -834,11 +731,8 @@
         settled("flaresRaw", fetchJson(URLS.flares, 15000)),
         settled("quakesRaw", fetchJson(URLS.quakes, 15000)),
         settled("issNow", fetchJson(URLS.issNow, 10000)),
-        settled("flybysRaw", loadFlybys()),
-        settled("bandForecast", loadBandForecast())
+        settled("flybysRaw", loadFlybys())
       ]);
-      if (state.data.bandForecast) state.lastBandForecast = state.data.bandForecast;
-      else if (state.lastBandForecast) state.data.bandForecast = state.lastBandForecast;
       parseKpBundle();
       var ws = last(asRows(state.data.windSpeedRaw || []));
       var wm = last(asRows(state.data.windMagRaw || []));
