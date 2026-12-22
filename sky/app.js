@@ -24,14 +24,16 @@
     tleFallback: "https://tle.ivanstanojevic.me/api/tle/25544",
     outlook27: "https://services.swpc.noaa.gov/text/27-day-outlook.txt",
     issNow: "https://api.wheretheiss.at/v1/satellites/25544",
-    geo: "https://geocoding-api.open-meteo.com/v1/search"
+    geo: "https://geocoding-api.open-meteo.com/v1/search",
+    protons: "https://services.swpc.noaa.gov/json/goes/primary/integral-protons-6-hour.json"
   };
 
   var SOURCES_HTML =
     'NOAA SWPC (Kp, solar wind summaries, 10.7 cm flux, GOES X-rays, OVATION) · ' +
     'RealAether NEO tracker (same-origin flybys) · ' +
     'Celestrak / satellite.js (ISS passes) · Where The ISS At (position fallback) · ' +
-    'USGS M4.5+ earthquakes · Open-Meteo geocoding · moon phase and twilight computed on-device.';
+    'USGS M4.5+ earthquakes · Open-Meteo geocoding and forecast model (temperature inversions) · ' +
+    'GOES proton flux (NOAA SWPC) · moon phase and twilight computed on-device.';
 
   var DEFAULT_ALERTS = { kp: 5, flare: "M", aurora: 25, quake: 6, iss: true, notify: false };
 
@@ -237,7 +239,7 @@
     return "closed";
   }
 
-  function estimateBands(sfi, kp, flareCls) {
+  function estimateBands(sfi, kp, flareCls, vhf) {
     sfi = sfi == null ? 70 : sfi;
     kp = kp == null ? 2 : kp;
     var sfiAdj = sfi >= 180 ? 1.2 : sfi >= 150 ? 0.8 : sfi >= 120 ? 0.4 : sfi >= 90 ? 0 : sfi >= 70 ? -0.4 : -1;
@@ -263,11 +265,21 @@
        Only honest, modest notes from Kp: a geomagnetic storm (Kp >= 5) can bring
        auroral propagation on 2m at higher latitudes; UHF aurora is rare, so 70cm
        stays "line of sight". These rows are never labelled "closed". */
+    /* vhf (optional) carries labels from vhfFactors(); without it, the original Kp-only rule applies. */
     var aurora = kp >= 5;
     var twoM = aurora ? "aurora possible" : "line of sight";
-    out.push({ name: "2m - VHF Ham", dayL: twoM, nightL: twoM, los: true });
-    out.push({ name: "70cm - UHF Ham / GMRS", dayL: "line of sight", nightL: "line of sight", los: true });
+    var v = vhf || { twoM: { dayL: twoM, nightL: twoM }, uhf: { dayL: "line of sight", nightL: "line of sight" } };
+    out.push({ name: "2m - VHF Ham", dayL: v.twoM.dayL, nightL: v.twoM.nightL, los: true });
+    out.push({ name: "70cm - UHF Ham / GMRS", dayL: v.uhf.dayL, nightL: v.uhf.nightL, los: true });
     return out;
+  }
+
+  /* Long two-word labels may break after the first word on narrow screens. */
+  function pillText(label) {
+    var t = String(label);
+    var i = t.indexOf(" ");
+    if (i < 0 || t.indexOf(" ", i + 1) >= 0) return esc(t);
+    return esc(t.slice(0, i + 1)) + "<wbr>" + esc(t.slice(i + 1));
   }
 
   function pillClass(label) {
@@ -394,14 +406,279 @@
     if (pct <= 5 || pct >= 95) el.style.boxShadow = "";
   }
 
+  /* ---------- 2m VHF and 70cm / GMRS factors ----------
+     2m and 70cm are mostly line of sight. These checks add a few well-known
+     effects that can help or hurt reception and transmission, using public data
+     the browser can fetch directly. They are rough estimates, never mark these
+     rows "closed", and fall back to the plain Kp rule when data is missing.
+       - Temperature inversion (Open-Meteo model profile): warm air over cooler
+         air bends VHF/UHF signals back down, so range can be longer than usual
+         ("ducting possible"). Needs a location.
+       - Geomagnetic storm (Kp): auroral absorption and aurora scatter on 2m,
+         mainly at higher latitudes. With a location, the threshold rises as
+         latitude falls; without one, the original Kp >= 5 rule is kept.
+       - Solar proton event (GOES >= 10 MeV protons >= 10 pfu): polar cap
+         absorption, which matters for paths over the polar regions.
+       - Strong X-ray flare (GOES M5 or stronger) while the Sun is up: solar
+         radio bursts sometimes raise the noise floor for antennas pointed near
+         the Sun. Only a rough proxy; shown as a note, not a pill. */
+
+  var DUCT_LEVELS = [1000, 975, 950, 925, 900, 850, 800, 750, 700, 650, 600];
+  var DUCT_MIN_C = 4;      /* warming with height, deg C, to call an inversion marked */
+  var DUCT_HALF_SHARE = 0.34; /* share of a forecast half-day that must be inverted */
+
+  function weatherUrl(loc) {
+    var vars = ["temperature_2m", "surface_pressure"];
+    DUCT_LEVELS.forEach(function (p) { vars.push("temperature_" + p + "hPa", "geopotential_height_" + p + "hPa"); });
+    return "https://api.open-meteo.com/v1/forecast?latitude=" + loc.lat.toFixed(3) +
+      "&longitude=" + loc.lon.toFixed(3) + "&hourly=" + vars.join(",") +
+      "&forecast_days=7&past_days=1&timezone=UTC";
+  }
+
+  function loadWeatherProfile(loc) {
+    if (!loc) return Promise.resolve(null);
+    return fetchJson(weatherUrl(loc), 15000).then(function (j) {
+      if (!j || !j.hourly || !Array.isArray(j.hourly.time)) throw new Error("weather profile missing");
+      j._key = loc.lat.toFixed(3) + "," + loc.lon.toFixed(3);
+      return j;
+    });
+  }
+
+  /* Largest warming with height (deg C) between 2 m and ~1.6 km above ground. */
+  function inversionAt(w, i) {
+    var h = w.hourly;
+    var t2 = num(h.temperature_2m && h.temperature_2m[i]);
+    if (t2 == null) return null;
+    var elev = num(w.elevation) || 0;
+    var pts = [{ z: 2, t: t2 }];
+    DUCT_LEVELS.forEach(function (p) {
+      var z = num(h["geopotential_height_" + p + "hPa"] && h["geopotential_height_" + p + "hPa"][i]);
+      var t = num(h["temperature_" + p + "hPa"] && h["temperature_" + p + "hPa"][i]);
+      if (z == null || t == null) return;
+      var agl = z - elev;
+      if (agl < 40 || agl > 1600) return; /* skip levels under the ground or too high */
+      pts.push({ z: agl, t: t });
+    });
+    if (pts.length < 2) return null;
+    pts.sort(function (a, b) { return a.z - b.z; });
+    var best = 0;
+    for (var a = 0; a < pts.length; a++) {
+      for (var b = a + 1; b < pts.length; b++) best = Math.max(best, pts[b].t - pts[a].t);
+    }
+    return best;
+  }
+
+  function weatherIndexAt(w, date) {
+    var times = w.hourly.time;
+    var best = -1, bestDiff = Infinity;
+    for (var i = 0; i < times.length; i++) {
+      var t = parseWhen(times[i]);
+      if (!t) continue;
+      var diff = Math.abs(t - date);
+      if (diff < bestDiff) { bestDiff = diff; best = i; }
+    }
+    return bestDiff <= 90 * 60 * 1000 ? best : -1;
+  }
+
+  function proton10(rows) {
+    if (!Array.isArray(rows)) return null;
+    for (var i = rows.length - 1; i >= 0; i--) {
+      if (rows[i] && rows[i].energy === ">=10 MeV") {
+        var t = parseWhen(rows[i].time_tag);
+        if (t && Date.now() - t.getTime() > 6 * 3600 * 1000) return null;
+        return num(rows[i].flux);
+      }
+    }
+    return null;
+  }
+
+  function sunUp(date, loc) {
+    if (loc && window.Astro && Astro.sunAlt) return Astro.sunAlt(date, loc.lat, loc.lon) > 0;
+    var hr = date.getHours();
+    return hr >= 6 && hr < 18;
+  }
+
+  /* Minimum Kp for "aurora possible" on 2m. Unset location keeps the old Kp >= 5 rule. */
+  function auroraKpMin(loc) {
+    if (!loc) return 5;
+    var a = Math.abs(loc.lat);
+    if (a >= 55) return 4;
+    if (a >= 45) return 5;
+    if (a >= 40) return 6;
+    if (a >= 35) return 7;
+    if (a >= 30) return 8;
+    return 9;
+  }
+
+  function polarRelevant(loc) {
+    return !loc || Math.abs(loc.lat) >= 55;
+  }
+
+  function vhfFactors(ctx) {
+    var loc = ctx.loc, kp = ctx.kp, now = ctx.now;
+    var kpMin = auroraKpMin(loc);
+    var aurora = kp != null && kp >= kpMin;
+    var stormHigh = kp != null && kp >= 7 && polarRelevant(loc);
+
+    var duct = null;
+    if (loc && ctx.weather && ctx.weather._key === loc.lat.toFixed(3) + "," + loc.lon.toFixed(3)) {
+      var idx = weatherIndexAt(ctx.weather, now);
+      if (idx >= 0) duct = inversionAt(ctx.weather, idx);
+    }
+    var ducting = duct != null && duct >= DUCT_MIN_C;
+
+    var p10 = ctx.proton10;
+    var protonStorm = p10 != null && p10 >= 10;
+
+    var day = sunUp(now, loc);
+    var flareStrong = flareRank(ctx.flareCls) >= 3.5 && day;
+
+    function pick(isTwoM) {
+      if (isTwoM && aurora) return "aurora possible";
+      if (stormHigh || (protonStorm && polarRelevant(loc))) return "storm effects";
+      if (ducting) return "ducting possible";
+      return "line of sight";
+    }
+    var L2 = pick(true), LU = pick(false);
+    return {
+      twoM: { dayL: L2, nightL: L2 },
+      uhf: { dayL: LU, nightL: LU },
+      aurora: aurora, kpMin: kpMin, stormHigh: stormHigh,
+      duct: duct, ducting: ducting, weatherOk: duct != null,
+      proton10: p10, protonStorm: protonStorm,
+      flareStrong: flareStrong, flareCls: ctx.flareCls, day: day, kp: kp
+    };
+  }
+
+  function renderVhfNotes(f, loc) {
+    ["hf-vhf-notes", "radio-vhf-notes"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      if (!f) { el.innerHTML = ""; return; }
+      var items = [];
+      if (f.aurora) {
+        items.push("Geomagnetic storm (Kp " + f.kp.toFixed(1) + "): aurora scatter can carry 2m signals well beyond the horizon" +
+          (loc && Math.abs(loc.lat) < 45 ? ", mostly from higher latitudes" : "") +
+          ". Signals bounced off the aurora sound distorted.");
+      }
+      if (f.stormHigh) {
+        items.push("Strong geomagnetic storm (Kp " + f.kp.toFixed(1) + "): auroral absorption can weaken 2m and 70cm signals on paths toward the polar regions.");
+      } else if (f.kp != null && f.kp >= 5 && polarRelevant(loc) && !f.aurora) {
+        items.push("Geomagnetic storm (Kp " + f.kp.toFixed(1) + "): paths toward the auroral zone may be weaker.");
+      }
+      if (f.protonStorm) {
+        items.push("Solar radiation storm (GOES ≥10 MeV protons " + (f.proton10 >= 100 ? Math.round(f.proton10) : f.proton10.toFixed(1)) +
+          " pfu): polar cap absorption can weaken signals on paths over the polar regions" +
+          (loc && Math.abs(loc.lat) < 55 ? "; local line-of-sight use is rarely affected" : "") + ".");
+      }
+      if (f.flareStrong) {
+        items.push("Strong solar flare in progress (" + esc(f.flareCls) + ") with the Sun up: solar radio bursts sometimes add noise when an antenna points near the Sun. Most local contacts are unaffected.");
+      }
+      if (f.ducting) {
+        items.push("Temperature inversion of about " + Math.round(f.duct) + "°C in the lowest 1.5 km: 2m and 70cm signals can travel farther than usual (tropospheric ducting).");
+      }
+      var html = '<p class="vhf-hd">2m &amp; 70cm / GMRS factors</p>';
+      if (items.length) {
+        html += "<ul>" + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+      } else {
+        html += '<p class="vhf-none">No interference or enhancement factors flagged right now.</p>';
+      }
+      var checked = ["temperature inversions" + (loc ? "" : " (set a location to check)"), "geomagnetic storms", "solar proton events", "strong flares"];
+      html += '<p class="vhf-src">Checked: ' + checked.join(", ") + ". Estimates from Open-Meteo model temperatures and NOAA SWPC data. " +
+        "Terrain, antenna height, and local radio noise matter more for everyday range." +
+        (loc ? "" : " " + '<button type="button" class="vhf-setloc" data-setloc>Set location</button>') + "</p>";
+      if (loc && !f.weatherOk) html += '<p class="vhf-src">Weather profile unavailable, so inversions are not checked right now.</p>';
+      el.innerHTML = html;
+    });
+  }
+
+  function localParts(date, loc) {
+    var tz = tzOf();
+    if (!tz && loc) {
+      /* No saved time zone: use mean solar time from longitude. */
+      var d = new Date(date.getTime() + Math.round(loc.lon / 15) * 3600 * 1000);
+      return { wd: d.getUTCDay(), hour: d.getUTCHours(), key: d.toISOString().slice(0, 10) };
+    }
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" });
+      var o = {};
+      f.formatToParts(date).forEach(function (p) { o[p.type] = p.value; });
+      var wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+      return { wd: wd, hour: (+o.hour) % 24, key: o.year + "-" + o.month + "-" + o.day };
+    } catch (e) {
+      return { wd: date.getDay(), hour: date.getHours(), key: date.toDateString() };
+    }
+  }
+
+  /* Forecast notes for 2m and 70cm. Nights are named by the local evening they start on,
+     so the early hours after midnight count toward the previous evening. */
+  function vhfForecastNotes(fc, loc, weather) {
+    if (!fc || !fc.days || !fc.days.length) return "";
+    var kpMin = auroraKpMin(loc);
+    var aur = [], parts = [];
+    fc.days.forEach(function (d) {
+      if (d.kp != null && d.kp >= kpMin) aur.push(fcDayLabel(d.date).wd);
+    });
+    if (aur.length) parts.push("2m aurora possible " + aur.join(", ") + " (forecast Kp " + kpMin + " or higher" +
+      (loc ? " for your latitude" : "") + ", UTC dates).");
+    var wOk = !!(loc && weather && weather._key === loc.lat.toFixed(3) + "," + loc.lon.toFixed(3));
+    if (!loc) {
+      parts.push({ html: esc("Set a location to check the forecast for temperature inversions (ducting).") +
+        " " + '<button type="button" class="vhf-setloc" data-setloc>Set location</button>' });
+    } else if (wOk) {
+      var first = fc.days[0].date, last = fc.days[fc.days.length - 1].date;
+      var buckets = {}, order = [];
+      weather.hourly.time.forEach(function (ts, i) {
+        var t = parseWhen(ts);
+        if (!t) return;
+        var lp = localParts(t, loc);
+        var night = !sunUp(t, loc);
+        var key = lp.key, wd = lp.wd;
+        if (night && lp.hour < 12) {
+          var prev = new Date(Date.UTC(+lp.key.slice(0, 4), +lp.key.slice(5, 7) - 1, +lp.key.slice(8, 10)) - 86400000);
+          key = prev.toISOString().slice(0, 10);
+          wd = prev.getUTCDay();
+        }
+        if (key < first || key > last) return;
+        var s = inversionAt(weather, i);
+        if (s == null) return;
+        var bk = key + (night ? "n" : "d");
+        if (!buckets[bk]) { buckets[bk] = { inv: 0, n: 0, label: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wd] + (night ? " night" : " day"), key: key, night: night }; order.push(bk); }
+        buckets[bk].n++;
+        if (s >= DUCT_MIN_C) buckets[bk].inv++;
+      });
+      var full = [], some = [], counted = 0;
+      order.sort().forEach(function (bk) {
+        var b = buckets[bk];
+        if (b.n < 3) return;
+        counted++;
+        var share = b.inv / b.n;
+        if (share >= DUCT_HALF_SHARE) full.push(b.label);
+        else if (b.inv >= 2) some.push(b.label);
+      });
+      if (counted) {
+        if (full.length || some.length) {
+          var txt = [];
+          if (full.length) txt.push("Ducting possible on 2m and 70cm: " + full.join(", "));
+          if (some.length) txt.push((full.length ? "and for part of " : "Ducting possible for part of ") + some.join(", "));
+          parts.push(txt.join(", ") + " (temperature inversion in the forecast profile; your local time).");
+        } else {
+          parts.push("No marked temperature inversions in the forecast, so no ducting is flagged.");
+        }
+      }
+    }
+    if (!parts.length) return "";
+    return '<p class="vhf-fc">' + parts.map(function (t) { return typeof t === "string" ? esc(t) : t.html; }).join(" ") + "</p>";
+  }
+
   function renderBands(into, bands) {
     if (!into) return;
     if (!bands) { into.innerHTML = ""; return; }
     var html = '<span></span><span class="hd">Day</span><span class="hd">Night</span>';
     bands.forEach(function (b) {
       html += "<span>" + esc(b.name) + "</span>" +
-        '<span class="pill ' + pillClass(b.dayL) + '">' + esc(b.dayL) + "</span>" +
-        '<span class="pill ' + pillClass(b.nightL) + '">' + esc(b.nightL) + "</span>";
+        '<span class="pill ' + pillClass(b.dayL) + '">' + pillText(b.dayL) + "</span>" +
+        '<span class="pill ' + pillClass(b.nightL) + '">' + pillText(b.nightL) + "</span>";
     });
     into.innerHTML = html;
   }
@@ -453,7 +730,7 @@
     return { wd: wd, dm: (d.getUTCMonth() + 1) + "/" + d.getUTCDate() };
   }
 
-  function renderForecast(into, meta, fc, err) {
+  function renderForecast(into, meta, fc, err, vhfNote) {
     if (!into) return;
     if (!fc || !fc.days || !fc.days.length) {
       into.innerHTML = "";
@@ -462,7 +739,9 @@
     }
     var perDay = fc.days.map(function (d) {
       /* No flare input for future days. */
-      return { d: d, bands: estimateBands(d.sfi, d.kp, null) };
+      /* 2m: same latitude-aware aurora threshold as today; 70cm stays line of sight. */
+      var a2 = d.kp != null && d.kp >= auroraKpMin(state.location) ? "aurora possible" : "line of sight";
+      return { d: d, bands: estimateBands(d.sfi, d.kp, null, { twoM: { dayL: a2, nightL: a2 }, uhf: { dayL: "line of sight", nightL: "line of sight" } }) };
     });
     var html = '<div class="fc-grid" style="grid-template-columns: minmax(max-content, 3.4fr) repeat(' + perDay.length + ', minmax(0, 1fr))">';
     html += '<span class="fc-corner"><span>day</span><span>night</span></span>';
@@ -483,6 +762,7 @@
     html += "</div>";
     html += '<p class="fc-legend"><b>E</b>xcellent · <b>G</b>ood · <b>F</b>air · <b>P</b>oor · <b>C</b>losed · <b>L</b>ine of sight · <b>A</b>urora possible. ' +
       "Each cell: top half = day, bottom half = night.</p>";
+    if (vhfNote) html += vhfNote;
     into.innerHTML = html;
     if (meta) {
       meta.textContent = "Forecast based on NOAA SWPC’s 27-day outlook" + (fc.issued ? " (issued " + fc.issued + ")" : "") +
@@ -616,7 +896,13 @@
 
     /* HF */
     var sfi = d.sfi;
-    var bands = estimateBands(sfi, kpNow != null ? kpNow : kp3, d.flareNow || d.flareLastClass);
+    var kpBand = kpNow != null ? kpNow : kp3;
+    var vhf = vhfFactors({
+      loc: loc, kp: kpBand, now: now, weather: d.weather,
+      proton10: proton10(d.protonsRaw), flareCls: d.flareNow
+    });
+    d.vhf = vhf;
+    var bands = estimateBands(sfi, kpBand, d.flareNow || d.flareLastClass, vhf);
     d.bands = bands;
     var dayNow = loc && window.Astro ? !Astro.isNight(now, loc.lat, loc.lon, -0.833) : (now.getHours() >= 6 && now.getHours() < 18);
     $("hf-meta").textContent = "SFI " + (sfi == null ? "—" : sfi) + " · Kp " +
@@ -625,8 +911,9 @@
       ". Estimate only — not a measured ionosonde or VOACAP forecast.";
     renderBands($("hf-grid"), bands);
     renderBands($("radio-grid"), bands);
-    renderForecast($("hf-forecast"), $("hf-fc-meta"), d.bandForecast, state.errors.bandForecast);
-    renderForecast($("radio-forecast"), $("radio-fc-meta"), d.bandForecast, state.errors.bandForecast);
+    renderVhfNotes(vhf, loc);
+    renderForecast($("hf-forecast"), $("hf-fc-meta"), d.bandForecast, state.errors.bandForecast, vhfForecastNotes(d.bandForecast, loc, d.weather));
+    renderForecast($("radio-forecast"), $("radio-fc-meta"), d.bandForecast, state.errors.bandForecast, vhfForecastNotes(d.bandForecast, loc, d.weather));
     $("radio-sfi").textContent = sfi == null ? "—" : String(sfi);
     $("radio-kp").textContent = kpNow == null ? "—" : kpNow.toFixed(2);
     $("radio-flare").textContent = d.flareNow || d.flareLastClass || "—";
@@ -639,7 +926,9 @@
     $("radio-blurb").textContent = "HF and CB ratings are a simple estimate from solar flux (SFI " +
       (sfi == null ? "—" : sfi) + ") and Kp, split by day and night" +
       (loc ? " at " + (loc.label || "your location") : " (using this device’s clock until a location is set)") +
-      ". They are not a substitute for real ionosonde data or a propagation forecast. 2m and 70cm are mostly line of sight and are not rated from solar flux; during a geomagnetic storm (Kp 5 or higher) 2m shows “aurora possible”.";
+      ". They are not a substitute for real ionosonde data or a propagation forecast. 2m and 70cm are mostly line of sight and are not rated from solar flux; during a geomagnetic storm 2m shows “aurora possible”" +
+      (loc ? " (Kp " + auroraKpMin(loc) + " or higher for your latitude)" : " (Kp 5 or higher)") +
+      ". The notes under each table list factors that can help or hurt 2m and 70cm / GMRS, such as temperature inversions, polar absorption, and strong flares.";
 
     /* Moon */
     var phase = window.Astro ? Astro.moonPhase(now) : null;
@@ -867,6 +1156,8 @@
       /* Heavier / optional second wave */
       await Promise.all([
         settled("xraysRaw", fetchJson(URLS.xrays, 20000)),
+        settled("protonsRaw", fetchJson(URLS.protons, 15000)),
+        state.location ? settled("weatherNew", loadWeatherProfile(state.location)) : Promise.resolve(null),
         settled("ovation", state.location ? fetchJson(URLS.ovation, 25000) : Promise.resolve(null)),
         (function () {
           return settled("tleText", fetchText(URLS.tle, 12000)).then(function (text) {
@@ -881,6 +1172,9 @@
           });
         })()
       ]);
+      if (state.data.weatherNew) { state.data.weather = state.data.weatherNew; state.weatherAt = Date.now(); }
+      else if (!state.location) state.data.weather = null;
+      delete state.data.weatherNew;
       var xr = state.data.xraysRaw || [];
       var longBand = xr.filter(function (r) { return r.energy === "0.1-0.8nm" && !r.electron_contaminaton; });
       if (!longBand.length) longBand = xr.filter(function (r) { return r.energy === "0.1-0.8nm"; });
@@ -996,6 +1290,10 @@
       });
     });
     on($("loc-chip"), "click", openLoc);
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-setloc]") : null;
+      if (b) openLoc();
+    });
     on($("close-loc"), "click", closeLoc);
     on($("loc-modal"), "click", function (e) { if (e.target.id === "loc-modal") closeLoc(); });
     on($("refresh-btn"), "click", refresh);
