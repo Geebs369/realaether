@@ -1,5 +1,5 @@
 /* Sky Companion service worker: app-shell cache, network-first for APIs. */
-const VERSION = "sky-companion-v5";
+const VERSION = "sky-companion-v6";
 const SHELL = [
   "./",
   "./index.html",
