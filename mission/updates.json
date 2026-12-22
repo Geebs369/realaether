@@ -2,6 +2,42 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-12-22",
+      "tag": "site",
+      "title": "Sky Companion band conditions expanded",
+      "text": "Sky Companion's band table now covers eight bands, each labeled with its radio service: 80m, 40m, 20m, 15m and 10m for ham radio, 11m for CB, 2m for VHF ham, and 70cm for UHF ham and GMRS. A \"Current (daily)\" section shows today's day and night estimate, and a \"Next 5 days\" section forecasts each band from NOAA's 27-day outlook. The 2m and 70cm bands are marked as line of sight rather than scored like HF, and 2m notes when a geomagnetic storm could allow aurora propagation.",
+      "links": [
+        {
+          "href": "../sky/",
+          "label": "Open Sky Companion"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "tag": "project",
+      "title": "Detector sorts its hits by type",
+      "text": "The cosmic-ray detector now sorts each clean hit into muon, electron, spot, noise or glitch, using a small classifier that runs on the detector's own Hailo-10H accelerator. A new Hit types card shows the mix, and each hit image carries its label and confidence. We also found that tracks running exactly vertical or horizontal on the sensor are about 2.7 times as common as an even spread predicts, and most of those fade the way the sensor is read out. We estimate that about 6 in 10 of them are readout glitches, so they now get their own Glitch type and count for less in the direction chart. On Dec 12, a fix to how the detector tracks its dark baseline got the page updating again.",
+      "links": [
+        {
+          "href": "../detector/",
+          "label": "Open the detector"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "tag": "project",
+      "title": "Solar wind and CME arrivals on the detector chart",
+      "text": "The detector's hourly chart now includes solar wind speed and marks when a CME-driven shock reached Earth. Solar storms can sweep cosmic rays away for a day or two, so a dip in our rate after an arrival would be a real signal.",
+      "links": [
+        {
+          "href": "../detector/",
+          "label": "Open the detector"
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "tag": "project",
       "title": "Auger cosmic-ray direction test: no hidden grid",
