@@ -554,3 +554,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-23T14:38:22Z,1798036702,5.0,mb,10.0,-31.26,58.456,Southwest Indian Ridge,us7000u837,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u837
 2026-12-23T15:57:04Z,1798041424,4.9,mb,89.4,-27.954,-70.026,"71 km SSE of Copiapó, Chile",us7000u83i,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83i
 2026-12-23T16:21:55Z,1798042915,5.3,mb,35.0,-57.778,-25.222,South Sandwich Islands region,us7000u83r,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83r
+2026-12-23T20:12:15Z,1798056735,5.1,mww,10.0,-5.465,152.261,"124 km S of Kokopo, Papua New Guinea",us7000u85u,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85u
