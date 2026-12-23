@@ -544,3 +544,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-22T17:43:31Z,1797961411,5.4,mww,10.0,64.614,-17.791,"120 km S of Akureyri, Iceland",us7000u7xj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7xj
 2026-12-22T19:55:01Z,1797969301,4.7,mb,10.0,3.902,-78.695,"152 km WSW of Santa Genoveva de Docordó, Colombia",us7000u7y1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7y1
 2026-12-22T20:21:08Z,1797970868,5.2,mb,10.0,-17.239,-172.108,"229 km SE of Hihifo, Tonga",us7000u7y7,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7y7
+2026-12-23T00:05:05Z,1797984305,4.7,mb,266.7,-22.366,-66.169,"62 km NW of Abra Pampa, Argentina",us7000u7zv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7zv
+2026-12-23T00:45:13Z,1797986713,4.7,mb,10.0,7.406,-80.357,"7 km SE of El Cacao, Panama",us7000u804,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u804
