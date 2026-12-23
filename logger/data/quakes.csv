@@ -550,3 +550,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-23T09:11:12Z,1798017072,4.6,mb,122.8,-20.303,-68.706,"99 km E of La Tirana, Chile",us7000u820,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u820
 2026-12-23T12:02:52Z,1798027372,4.5,mb,10.0,59.542,143.687,"33 km NE of Okhotsk, Russia",us7000u82k,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82k
 2026-12-23T13:06:54Z,1798031214,5.0,mb,10.0,86.012,29.363,north of Svalbard,us7000u82u,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82u
+2026-12-23T13:13:45Z,1798031625,4.5,mb,649.7,-26.128,178.588,south of the Fiji Islands,us7000u82x,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82x
+2026-12-23T14:38:22Z,1798036702,5.0,mb,10.0,-31.26,58.456,Southwest Indian Ridge,us7000u837,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u837
