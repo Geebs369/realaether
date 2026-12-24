@@ -566,3 +566,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-24T05:55:15Z,1798091715,5.4,mb,10.0,-56.639,-141.788,Pacific-Antarctic Ridge,us7000u89z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89z
 2026-12-24T07:03:57Z,1798095837,4.7,mb,10.0,16.228,-98.503,"13 km SSW of Santiago Tepextla, Mexico",us7000u8a6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8a6
 2026-12-24T07:40:46Z,1798098046,4.5,mb,121.3,-10.74,-73.663,"83 km ENE of Puerto Ocopa, Peru",us7000u8ac,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ac
+2026-12-24T12:47:37Z,1798116457,5.0,mb,530.8,-25.864,179.278,south of the Fiji Islands,us7000u8b6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8b6
