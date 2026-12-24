@@ -548,6 +548,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-23T00:45:13Z,1797986713,4.7,mb,10.0,7.406,-80.357,"7 km SE of El Cacao, Panama",us7000u804,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u804
 2026-12-23T07:10:52Z,1798009852,4.9,mb,521.8,-23.777,179.906,south of the Fiji Islands,us7000u81e,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u81e
 2026-12-23T09:11:12Z,1798017072,4.6,mb,122.8,-20.303,-68.706,"99 km E of La Tirana, Chile",us7000u820,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u820
+2026-12-23T11:58:46Z,1798027126,4.6,mb,45.2,-32.361,-178.608,south of the Kermadec Islands,us7000u8az,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8az
 2026-12-23T12:02:52Z,1798027372,4.5,mb,10.0,59.542,143.687,"33 km NE of Okhotsk, Russia",us7000u82k,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82k
 2026-12-23T13:06:54Z,1798031214,5.0,mb,10.0,86.012,29.363,north of Svalbard,us7000u82u,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82u
 2026-12-23T13:13:45Z,1798031625,4.5,mb,649.7,-26.128,178.588,south of the Fiji Islands,us7000u82x,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82x
