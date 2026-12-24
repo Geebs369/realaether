@@ -562,3 +562,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-24T02:04:11Z,1798077851,4.6,mb,187.5,-5.483,129.765,"254 km SSE of Amahai, Indonesia",us7000u890,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u890
 2026-12-24T04:06:29Z,1798085189,5.1,mb,42.4,34.655,141.079,"88 km SE of Shinmachi, Japan",us7000u89g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89g
 2026-12-24T05:23:15Z,1798089795,4.8,mb,10.0,25.011,90.779,"15 km NNE of Netrakona, Bangladesh",us7000u89s,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89s
+2026-12-24T05:55:15Z,1798091715,5.4,mb,10.0,-56.639,-141.788,Pacific-Antarctic Ridge,us7000u89z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89z
