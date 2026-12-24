@@ -558,3 +558,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-23T20:58:29Z,1798059509,4.5,ml,14.4,51.019,-176.394,"96 km S of Adak, Alaska",aka2026zjdtlb,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjdtlb
 2026-12-23T21:58:43Z,1798063123,4.8,mb,10.0,-30.115,-178.421,"Kermadec Islands, New Zealand",us7000u87a,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u87a
 2026-12-23T22:20:50Z,1798064450,5.0,mww,76.4,-14.759,167.06,"31 km N of Port-Olry, Vanuatu",us7000u87h,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u87h
+2026-12-24T01:55:45Z,1798077345,4.5,mb,48.3,33.546,132.461,"9 km WNW of Ōzu, Japan",us7000u88z,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u88z
+2026-12-24T02:04:11Z,1798077851,4.6,mb,187.5,-5.483,129.765,"254 km SSE of Amahai, Indonesia",us7000u890,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u890
