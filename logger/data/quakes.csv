@@ -575,3 +575,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-24T16:59:57Z,1798131597,5.1,mww,10.0,-5.521,152.198,"130 km S of Kokopo, Papua New Guinea",us7000u8cb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8cb
 2026-12-24T17:35:11Z,1798133711,5.0,mb,10.0,-31.281,58.417,Southwest Indian Ridge,us7000u8cg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8cg
 2026-12-24T23:00:23Z,1798153223,4.8,mb,106.9,35.447,139.45,"2 km S of Yamato, Japan",us7000u8dl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8dl
+2026-12-25T02:47:09Z,1798166829,4.8,mb,10.0,-27.057,26.518,"17 km WSW of Orkney, South Africa",us7000u8ek,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ek
