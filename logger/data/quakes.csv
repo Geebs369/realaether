@@ -579,4 +579,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-25T03:29:13Z,1798169353,4.5,mb,236.4,-21.666,-66.677,"93 km SSW of Atocha, Bolivia",us7000u8ep,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ep
 2026-12-25T09:16:36Z,1798190196,5.1,mww,10.0,-8.977,158.153,"173 km ESE of Gizo, Solomon Islands",us7000u8fv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8fv
 2026-12-25T11:45:56Z,1798199156,5.0,mb,114.6,-56.053,-27.776,South Sandwich Islands region,us7000u8gw,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8gw
+2026-12-25T14:46:42Z,1798210002,4.5,mb,10.0,39.552,73.136,"74 km E of Kyzyl-Eshme, Kyrgyzstan",us7000u8hq,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8hq
 2026-12-25T15:18:16Z,1798211896,4.9,mb,10.0,13.787,-93.237,"135 km SW of Puerto Madero, Mexico",us7000u8i2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8i2
