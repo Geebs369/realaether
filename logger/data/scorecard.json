@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-24T07:30:48.705165+00:00",
+ "updated": "2026-12-25T07:31:48.930542+00:00",
  "span": [
   "2026-10-05",
-  "2026-12-23"
+  "2026-12-24"
  ],
  "lunar_note": "Moon columns evaluated at 12:00 UT: illumination %, age (days), distance (km), perigee/apogee day flag, declination (deg), tide_index = 100*|Moon + 0.46*Sun tidal vector|/1.46 (m/r^3 with spring-neap alignment).",
  "trigger_def": "vmax>=500 km/s or Kp>=5 or DONKI IPS (CME shock) at Earth",
  "scores": {
   "48h": {
    "hits": 17,
-   "false_alarms": 10,
+   "false_alarms": 11,
    "misses": 28,
    "correct_negatives": 24,
-   "days": 79,
-   "base_rate": 0.569620253164557,
-   "hit_rate_trigger": 0.6296296296296297,
+   "days": 80,
+   "base_rate": 0.5625,
+   "hit_rate_trigger": 0.6071428571428571,
    "rate_nontrigger": 0.5384615384615384,
-   "fisher_p": 0.296879816604344
+   "fisher_p": 0.36271671504909536
   },
   "2-7d_M6.5+": {
    "hits": 17,
    "false_alarms": 9,
    "misses": 28,
-   "correct_negatives": 19,
-   "days": 73,
-   "base_rate": 0.6164383561643836,
+   "correct_negatives": 20,
+   "days": 74,
+   "base_rate": 0.6081081081081081,
    "hit_rate_trigger": 0.6538461538461539,
-   "rate_nontrigger": 0.5957446808510638,
-   "fisher_p": 0.4084051341974457
+   "rate_nontrigger": 0.5833333333333334,
+   "fisher_p": 0.36756654504834824
   }
  },
  "days": [
@@ -1274,7 +1274,7 @@
    "date": "2026-12-23",
    "vmax": 524.3,
    "kpmax": 0.67,
-   "m45": 13,
+   "m45": 14,
    "m6": 0,
    "m7": 0,
    "cme": 1,
@@ -1285,6 +1285,22 @@
    "moon_pa_flag": "",
    "moon_dec_deg": 27.58,
    "tide_index": 117.1,
+   "trigger": 1
+  },
+  {
+   "date": "2026-12-24",
+   "vmax": 660.4,
+   "kpmax": 5.67,
+   "m45": 16,
+   "m6": 0,
+   "m7": 0,
+   "m65": 0,
+   "moon_illum_pct": 99.6,
+   "moon_age_d": 15.28,
+   "moon_dist_km": 356672,
+   "moon_pa_flag": "perigee",
+   "moon_dec_deg": 26.53,
+   "tide_index": 118.1,
    "trigger": 1
   }
  ]
