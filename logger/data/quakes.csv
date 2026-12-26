@@ -583,3 +583,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-25T15:18:16Z,1798211896,4.9,mb,10.0,13.787,-93.237,"135 km SW of Puerto Madero, Mexico",us7000u8i2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8i2
 2026-12-25T21:52:23Z,1798235543,5.5,mb,35.0,0.893,119.93,"199 km N of Palu, Indonesia",us7000u8jv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8jv
 2026-12-26T01:53:56Z,1798250036,4.6,mb,48.7,31.337,131.411,"23 km SE of Kushima, Japan",us7000u8l1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8l1
+2026-12-26T05:05:02Z,1798261502,4.6,mb,10.0,-9.283,158.018,"183 km SE of Gizo, Solomon Islands",us7000u8ly,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ly
