@@ -587,3 +587,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-26T07:41:39Z,1798270899,4.9,mb,10.0,-28.598,74.312,Mid-Indian Ridge,us7000u8mi,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8mi
 2026-12-26T08:56:05Z,1798275365,4.6,mb,21.8,32.937,76.406,"49 km NNE of Chamba, India",us7000u8mn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8mn
 2026-12-26T08:58:07Z,1798275487,5.1,mb,10.0,29.084,105.637,"0 km WNW of Yunjin, China",us7000u8mq,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8mq
+2026-12-26T14:57:32Z,1798297052,5.0,mb,34.7,-26.248,-70.803,"77 km WNW of Diego de Almagro, Chile",us7000u8nl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8nl
