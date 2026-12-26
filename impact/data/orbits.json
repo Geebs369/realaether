@@ -1,5 +1,5 @@
 {
-  "generated_et": "2026-12-25T07:16:47-05:00",
+  "generated_et": "2026-12-26T07:19:47-05:00",
   "note": "Osculating Keplerian elements from the JPL SBDB Query API, for the on-page top-down sketch only. This is not the N-body validation.",
   "objects": {
     "137108": {
@@ -23206,21 +23206,6 @@
       "n_deg_per_day": 0.3180346145115208,
       "om_deg": 242.7037221008843,
       "w_deg": 235.7306015673857
-    },
-    "2026 YE1": {
-      "a_au": 1.500413895168977,
-      "class": "AMO",
-      "des": "2026 YE1",
-      "e": 0.3167143433688878,
-      "epoch_cal": "2026-06-09.0000000",
-      "epoch_jd": 2461200.5,
-      "equinox": "J2000",
-      "fullname": "(2026 YE1)",
-      "i_deg": 5.766753675987891,
-      "ma_deg": 257.0400039781794,
-      "n_deg_per_day": 0.5362748841369179,
-      "om_deg": 104.1800696416992,
-      "w_deg": 340.8326416952482
     },
     "2026 YE2": {
       "a_au": 1.237526805193866,

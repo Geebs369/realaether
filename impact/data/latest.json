@@ -1,8 +1,8 @@
 {
   "counts": {
-    "sbdb_neos": 43717,
-    "upcoming_earth": 1470,
-    "upcoming_mars": 335,
+    "sbdb_neos": 43738,
+    "upcoming_earth": 1468,
+    "upcoming_mars": 336,
     "upcoming_moon": 112,
     "validation_error": 0,
     "validation_ok": 476,
@@ -16,10 +16,10 @@
     "cad": {
       "Earth": {
         "body": "Earth",
-        "bytes": 322873,
-        "count": 1470,
-        "date_max": "2036-12-25",
-        "date_min": "2026-12-25",
+        "bytes": 322654,
+        "count": 1469,
+        "date_max": "2036-12-26",
+        "date_min": "2026-12-26",
         "dist_max_au": 0.05,
         "docs": "https://ssd-api.jpl.nasa.gov/doc/cad.html",
         "file": "/home/dwayne/impact-project/data/cad/cad_earth.json",
@@ -27,14 +27,14 @@
           "source": "NASA/JPL SBDB Close Approach Data API",
           "version": "1.5"
         },
-        "url": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-12-25&date-max=2036-12-25&dist-max=0.05&neo=true&diameter=true&fullname=true&sort=date&body=Earth"
+        "url": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-12-26&date-max=2036-12-26&dist-max=0.05&neo=true&diameter=true&fullname=true&sort=date&body=Earth"
       },
       "Mars": {
         "body": "Mars",
-        "bytes": 73770,
-        "count": 335,
-        "date_max": "2036-12-25",
-        "date_min": "2026-12-25",
+        "bytes": 73992,
+        "count": 336,
+        "date_max": "2036-12-26",
+        "date_min": "2026-12-26",
         "dist_max_au": 0.05,
         "docs": "https://ssd-api.jpl.nasa.gov/doc/cad.html",
         "file": "/home/dwayne/impact-project/data/cad/cad_mars.json",
@@ -42,14 +42,14 @@
           "source": "NASA/JPL SBDB Close Approach Data API",
           "version": "1.5"
         },
-        "url": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-12-25&date-max=2036-12-25&dist-max=0.05&neo=true&diameter=true&fullname=true&sort=date&body=Mars"
+        "url": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-12-26&date-max=2036-12-26&dist-max=0.05&neo=true&diameter=true&fullname=true&sort=date&body=Mars"
       },
       "Moon": {
         "body": "Moon",
         "bytes": 25062,
         "count": 112,
-        "date_max": "2036-12-25",
-        "date_min": "2026-12-25",
+        "date_max": "2036-12-26",
+        "date_min": "2026-12-26",
         "dist_max_au": 0.05,
         "docs": "https://ssd-api.jpl.nasa.gov/doc/cad.html",
         "file": "/home/dwayne/impact-project/data/cad/cad_moon.json",
@@ -57,12 +57,12 @@
           "source": "NASA/JPL SBDB Close Approach Data API",
           "version": "1.5"
         },
-        "url": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-12-25&date-max=2036-12-25&dist-max=0.05&neo=true&diameter=true&fullname=true&sort=date&body=Moon"
+        "url": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-12-26&date-max=2036-12-26&dist-max=0.05&neo=true&diameter=true&fullname=true&sort=date&body=Moon"
       }
     },
     "sbdb": {
-      "bytes": 23324918,
-      "count": 43717,
+      "bytes": 23336233,
+      "count": 43738,
       "docs": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
       "file": "/home/dwayne/impact-project/data/sbdb/neo_elements.json",
       "signature": {
@@ -83,54 +83,54 @@
       "url": "https://ssd-api.jpl.nasa.gov/sentry.api"
     },
     "window": {
-      "date_max": "2036-12-25",
-      "date_min": "2026-12-25"
+      "date_max": "2036-12-26",
+      "date_min": "2026-12-26"
     }
   },
-  "generated_et": "2026-12-25T07:16:47-05:00",
-  "generated_et_label": "2026-12-25 07:16:47 EST",
-  "generated_utc": "2026-12-25T12:16:47+00:00",
+  "generated_et": "2026-12-26T07:19:47-05:00",
+  "generated_et_label": "2026-12-26 07:19:47 EST",
+  "generated_utc": "2026-12-26T12:19:47+00:00",
   "next_earth": {
     "albedo": null,
     "albedo_assumed": 0.154,
     "body": "Earth",
-    "cad_orbit_id": "7",
-    "cd_tdb": "2026-Dec-25 19:07",
-    "condition_code": 7,
-    "data_arc_days": 14.0,
-    "datetime_et": "2026-12-25 14:06",
-    "days_from_now": 0.28419669857248664,
-    "des": "2026 XF3",
-    "diameter_km": 0.020340640329553274,
-    "diameter_km_high": 0.035697678901716386,
-    "diameter_km_low": 0.015964487332639575,
+    "cad_orbit_id": "1",
+    "cd_tdb": "2026-Dec-26 19:18",
+    "condition_code": 6,
+    "data_arc_days": 4.0,
+    "datetime_et": "2026-12-26 14:17",
+    "days_from_now": 0.28965797973796725,
+    "des": "2021 PF7",
+    "diameter_km": 0.009284630408108301,
+    "diameter_km_high": 0.016294460236249666,
+    "diameter_km_low": 0.007287104148984307,
     "diameter_sigma_km": null,
     "diameter_source": "H_assumed_pV_0.154",
-    "dist_au": 0.0349636635464721,
-    "dist_km": 5230489.618423437,
-    "dist_ld": 13.606892867906964,
-    "dist_max_au": 0.0353032523062841,
-    "dist_min_au": 0.0346240491786985,
-    "fullname": "(2026 XF3)",
-    "h": 26.107,
-    "iso_et": "2026-12-25T14:06:06-05:00",
-    "jd_tdb": 2461400.296712966,
+    "dist_au": 0.0397311205479323,
+    "dist_km": 5943691.034495689,
+    "dist_ld": 15.462255552798359,
+    "dist_max_au": 0.0613061825385761,
+    "dist_min_au": 0.0201820814744386,
+    "fullname": "(2021 PF7)",
+    "h": 27.81,
+    "iso_et": "2026-12-26T14:17:09-05:00",
+    "jd_tdb": 2461401.30438746,
     "name": null,
-    "neo_class": "APO",
+    "neo_class": "ATE",
     "on_sentry": false,
-    "orbit_id": "JPL 7",
-    "pdes": "2026 XF3",
+    "orbit_id": "1",
+    "pdes": "2021 PF7",
     "pha": false,
-    "sbdb_url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2026%20XF3",
+    "sbdb_url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2021%20PF7",
     "sentry_ip": null,
     "sentry_ps_cum": null,
     "sentry_ts_max": null,
     "sentry_year_range": null,
-    "spkid": 54688381,
-    "t_sigma_f": "00:01",
+    "spkid": 54184284,
+    "t_sigma_f": "18:19",
     "tzname": "EST",
-    "v_inf_kms": 6.20540946693531,
-    "v_rel_kms": 6.21767809142187,
+    "v_inf_kms": 7.66282618278709,
+    "v_rel_kms": 7.67157289378591,
     "validation_reasons": []
   },
   "runtime": {
@@ -138,10 +138,10 @@
     "skip_fetch": false,
     "skip_validate": false,
     "timings_s": {
-      "build_upcoming_s": 1.860721678007394,
-      "fetch_s": 4.739282305003144,
-      "total_s": 50.19933030102402,
-      "validate_s": 43.59335853601806
+      "build_upcoming_s": 2.0027071330696344,
+      "fetch_s": 15.853262729942799,
+      "total_s": 61.51973652699962,
+      "validate_s": 43.65712076204363
     },
     "workers": 2
   },
@@ -196,7 +196,7 @@
     "close_au": 0.01,
     "include_condition_code_0": true,
     "n_closest": 200,
-    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43717 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
+    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43738 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
   },
   "validation_summary": {
     "abs_ddist_au_max": 0.00016680424313596145,
@@ -220,7 +220,7 @@
   },
   "window": {
     "dist_max_au": 0.05,
-    "from_et": "2026-12-25T07:16:47-05:00",
+    "from_et": "2026-12-26T07:19:47-05:00",
     "note": "CNEOS close approaches of NEOs to Earth, the Moon, and Mars within 0.05 au, from the generation time through 10 years. CNEOS is authoritative; our REBOUND engine is an independent check of a subset.",
     "years": 10
   }
