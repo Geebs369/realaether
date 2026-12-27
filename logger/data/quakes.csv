@@ -602,3 +602,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-27T08:41:30Z,1798360890,5.0,mb,149.9,-60.038,-27.969,South Sandwich Islands region,us7000u8sg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8sg
 2026-12-27T11:27:48Z,1798370868,4.7,mb,10.0,57.854,-32.849,Reykjanes Ridge,us7000u8tg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tg
 2026-12-27T11:47:22Z,1798372042,5.0,mww,10.0,57.721,-32.772,Reykjanes Ridge,us7000u8tj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tj
+2026-12-27T12:29:03Z,1798374543,4.9,mb,10.0,32.933,76.361,"47 km NNE of Chamba, India",us7000u8tp,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tp
