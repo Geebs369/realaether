@@ -1,6 +1,6 @@
 {
-  "generated_et": "2026-12-26T07:19:47-05:00",
-  "generated_et_label": "2026-12-26 07:19:47 EST",
+  "generated_et": "2026-12-27T07:18:47-05:00",
+  "generated_et_label": "2026-12-27 07:18:47 EST",
   "method": {
     "elements": "JPL SBDB Query API osculating heliocentric elements, full precision",
     "integrator": "REBOUND IAS15, first-order GR via REBOUNDx when available",
@@ -678,6 +678,45 @@
       "status": "ok"
     },
     {
+      "cd_tdb": "2026-Dec-29 12:20",
+      "cneos": {
+        "dist_au": 0.00276998122175198,
+        "dist_km": 414383.2926530807,
+        "jd_tdb": 2461404.01420983,
+        "orbit_id": "1",
+        "v_rel_kms": 14.6478580812195
+      },
+      "condition_code": 9,
+      "data_arc_days": 1.0,
+      "datetime_et": "2026-12-29 07:19",
+      "des": "2026 YP2",
+      "error": null,
+      "fullname": "(2026 YP2)",
+      "iso_et": "2026-12-29T07:19:18-05:00",
+      "predicted": {
+        "dist_au": 0.002769981247757983,
+        "epoch_jd": 2461400.5,
+        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
+        "grid_seconds": 51.83999240398407,
+        "jd_tdb": 2461404.01420983,
+        "v_rel_kms": 14.64785810209661
+      },
+      "reasons": [
+        "within_0.01_au",
+        "closest_200"
+      ],
+      "residual": {
+        "ddist_au": 2.6006002906697745e-11,
+        "ddist_km": 0.003890442660259993,
+        "dt_days": 0.0,
+        "dt_minutes": 0.0,
+        "dt_seconds": 0.0,
+        "dv_kms": 2.0877109818684403e-08
+      },
+      "sbdb_orbit_id": "JPL 1",
+      "status": "ok"
+    },
+    {
       "cd_tdb": "2033-Nov-06 06:20",
       "cneos": {
         "dist_au": 0.00277457102454437,
@@ -1065,45 +1104,6 @@
         "dv_kms": 4.162837170973432e-06
       },
       "sbdb_orbit_id": "2",
-      "status": "ok"
-    },
-    {
-      "cd_tdb": "2026-Dec-27 10:05",
-      "cneos": {
-        "dist_au": 0.00363128811550881,
-        "dist_km": 543232.9699783336,
-        "jd_tdb": 2461401.920323138,
-        "orbit_id": "3",
-        "v_rel_kms": 2.32212392172884
-      },
-      "condition_code": 6,
-      "data_arc_days": 3.0,
-      "datetime_et": "2026-12-27 05:04",
-      "des": "2026 YP",
-      "error": null,
-      "fullname": "(2026 YP)",
-      "iso_et": "2026-12-27T05:04:06-05:00",
-      "predicted": {
-        "dist_au": 0.0036313263767332148,
-        "epoch_jd": 2461200.5,
-        "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
-        "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2461401.920323138,
-        "v_rel_kms": 2.3221195757299227
-      },
-      "reasons": [
-        "within_0.01_au",
-        "closest_200"
-      ],
-      "residual": {
-        "ddist_au": 3.826122440490215e-08,
-        "ddist_km": 5.723797701348236,
-        "dt_days": 0.0,
-        "dt_minutes": 0.0,
-        "dt_seconds": 0.0,
-        "dv_kms": -4.345998917187899e-06
-      },
-      "sbdb_orbit_id": "JPL 3",
       "status": "ok"
     },
     {
@@ -8542,11 +8542,11 @@
     {
       "cd_tdb": "2029-Nov-24 23:16",
       "cneos": {
-        "dist_au": 0.018834853836871,
-        "dist_km": 2817654.0289416267,
-        "jd_tdb": 2462465.469300756,
-        "orbit_id": "99",
-        "v_rel_kms": 16.2308223881428
+        "dist_au": 0.0188348502439807,
+        "dist_km": 2817653.491452888,
+        "jd_tdb": 2462465.469300147,
+        "orbit_id": "100",
+        "v_rel_kms": 16.2308223278534
       },
       "condition_code": 0,
       "data_arc_days": 6756.0,
@@ -8556,25 +8556,25 @@
       "fullname": "418416 (2008 LV16)",
       "iso_et": "2029-11-24T18:14:38-05:00",
       "predicted": {
-        "dist_au": 0.018834911300610838,
+        "dist_au": 0.01883490770108024,
         "epoch_jd": 2461200.5,
         "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2462465.469300756,
-        "v_rel_kms": 16.23082665604483
+        "jd_tdb": 2462465.469300147,
+        "v_rel_kms": 16.230826595550568
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": 5.74637398359501e-08,
-        "ddist_km": 8.596453121916902,
+        "ddist_au": 5.745709953999811e-08,
+        "ddist_km": 8.595459747781666,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 4.267902028232129e-06
+        "dv_kms": 4.267697168103268e-06
       },
-      "sbdb_orbit_id": "JPL 99",
+      "sbdb_orbit_id": "JPL 100",
       "status": "ok"
     },
     {
@@ -11278,11 +11278,11 @@
     {
       "cd_tdb": "2027-Jun-06 22:43",
       "cneos": {
-        "dist_au": 0.0308301894615225,
-        "dist_km": 4612130.696721345,
-        "jd_tdb": 2461563.446653248,
-        "orbit_id": "528",
-        "v_rel_kms": 23.8171162468241
+        "dist_au": 0.0308301893518141,
+        "dist_km": 4612130.6803092025,
+        "jd_tdb": 2461563.446653347,
+        "orbit_id": "529",
+        "v_rel_kms": 23.8171162433793
       },
       "condition_code": 0,
       "data_arc_days": 19148.0,
@@ -11292,25 +11292,25 @@
       "fullname": "4953 (1990 MU)",
       "iso_et": "2027-06-06T18:42:01-04:00",
       "predicted": {
-        "dist_au": 0.030830463484273003,
+        "dist_au": 0.030830463371114693,
         "epoch_jd": 2461200.5,
         "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2461563.446653248,
-        "v_rel_kms": 23.81712537672101
+        "jd_tdb": 2461563.446653347,
+        "v_rel_kms": 23.8171253731777
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": 2.740227505008963e-07,
-        "ddist_km": 40.993219998291444,
+        "ddist_au": 2.740193005938696e-07,
+        "ddist_km": 40.99270389954613,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 9.129896909598756e-06
+        "dv_kms": 9.12979839995387e-06
       },
-      "sbdb_orbit_id": "JPL 528",
+      "sbdb_orbit_id": "JPL 529",
       "status": "ok"
     },
     {
@@ -13292,39 +13292,39 @@
     {
       "cd_tdb": "2036-Dec-03 14:12",
       "cneos": {
-        "dist_au": 0.0372757244152057,
-        "dist_km": 5576369.001314775,
-        "jd_tdb": 2465031.091349548,
-        "orbit_id": "104",
-        "v_rel_kms": 9.62405387892893
+        "dist_au": 0.0372757255031448,
+        "dist_km": 5576369.164068148,
+        "jd_tdb": 2465031.091349474,
+        "orbit_id": "105",
+        "v_rel_kms": 9.62405390271783
       },
       "condition_code": 0,
-      "data_arc_days": 3826.0,
+      "data_arc_days": 3827.0,
       "datetime_et": "2036-12-03 09:10",
       "des": "2016 NV",
       "error": null,
       "fullname": "(2016 NV)",
       "iso_et": "2036-12-03T09:10:23-05:00",
       "predicted": {
-        "dist_au": 0.03727496564356158,
+        "dist_au": 0.037274966714926715,
         "epoch_jd": 2461200.5,
         "gr": "reboundx import failed: librebound.cpython-311-aarch64-linux-gnu.so: cannot open shared object file: No such file or directory",
         "grid_seconds": 51.83999240398407,
-        "jd_tdb": 2465031.091349548,
-        "v_rel_kms": 9.624065953979933
+        "jd_tdb": 2465031.091349474,
+        "v_rel_kms": 9.62406597792367
       },
       "reasons": [
         "condition_code_0"
       ],
       "residual": {
-        "ddist_au": -7.587716441201375e-07,
-        "ddist_km": -113.51062230791074,
+        "ddist_au": -7.587882180845607e-07,
+        "ddist_km": -113.5131017376975,
         "dt_days": 0.0,
         "dt_minutes": 0.0,
         "dt_seconds": 0.0,
-        "dv_kms": 1.2075051003535009e-05
+        "dv_kms": 1.2075205841455272e-05
       },
-      "sbdb_orbit_id": "JPL 104",
+      "sbdb_orbit_id": "JPL 105",
       "status": "ok"
     },
     {
@@ -18237,7 +18237,7 @@
     "close_au": 0.01,
     "include_condition_code_0": true,
     "n_closest": 200,
-    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43738 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
+    "why_not_all_neos": "JPL CNEOS already computes close approaches for the entire NEO catalog (43741 objects in this refresh). Re-integrating all of them with N-body every day would not change the public list and would be a poor use of a low-priority Pi 5. We instead re-integrate every upcoming Earth approach within 0.01 au, the 200 closest, and every condition-code-0 upcoming Earth approach — the encounters visitors will look at first, plus the best-constrained orbits."
   },
   "summary": {
     "abs_ddist_au_max": 0.00016680424313596145,
