@@ -597,3 +597,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-27T03:28:22Z,1798342102,4.7,mb,113.0,-19.471,-69.19,"30 km SE of Camiña, Chile",us7000u8rj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rj
 2026-12-27T04:03:08Z,1798344188,5.4,mb,10.0,-3.113,127.223,"124 km WNW of Ambon, Indonesia",us7000u8rs,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rs
 2026-12-27T04:49:56Z,1798346996,4.5,mb,118.6,-6.133,130.685,"235 km WSW of Tual, Indonesia",us7000u8ry,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ry
+2026-12-27T08:41:30Z,1798360890,5.0,mb,149.9,-60.038,-27.969,South Sandwich Islands region,us7000u8sg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8sg
