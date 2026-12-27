@@ -574,6 +574,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-24T16:23:53Z,1798129433,5.0,mb,10.0,32.367,76.39,"17 km NNE of Dharamsala, India",us7000u8c3,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8c3
 2026-12-24T16:59:57Z,1798131597,5.1,mww,10.0,-5.521,152.198,"130 km S of Kokopo, Papua New Guinea",us7000u8cb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8cb
 2026-12-24T17:35:11Z,1798133711,5.0,mb,10.0,-31.281,58.417,Southwest Indian Ridge,us7000u8cg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8cg
+2026-12-24T20:58:06Z,1798145886,4.7,mb,10.0,-56.325,-142.251,Pacific-Antarctic Ridge,us7000u8tn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tn
 2026-12-24T23:00:23Z,1798153223,4.8,mb,106.9,35.447,139.45,"2 km S of Yamato, Japan",us7000u8dl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8dl
 2026-12-25T02:47:09Z,1798166829,4.8,mb,10.0,-27.057,26.518,"17 km WSW of Orkney, South Africa",us7000u8ek,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ek
 2026-12-25T03:29:13Z,1798169353,4.5,mb,236.4,-21.666,-66.677,"93 km SSW of Atocha, Bolivia",us7000u8ep,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ep
@@ -598,4 +599,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-27T04:03:08Z,1798344188,5.4,mb,10.0,-3.113,127.223,"124 km WNW of Ambon, Indonesia",us7000u8rs,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rs
 2026-12-27T04:49:56Z,1798346996,4.5,mb,118.6,-6.133,130.685,"235 km WSW of Tual, Indonesia",us7000u8ry,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ry
 2026-12-27T08:41:30Z,1798360890,5.0,mb,149.9,-60.038,-27.969,South Sandwich Islands region,us7000u8sg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8sg
+2026-12-27T11:27:48Z,1798370868,4.7,mb,10.0,57.854,-32.849,Reykjanes Ridge,us7000u8tg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tg
 2026-12-27T11:47:22Z,1798372042,5.0,mww,10.0,57.721,-32.772,Reykjanes Ridge,us7000u8tj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tj
