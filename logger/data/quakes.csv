@@ -611,3 +611,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-27T21:43:33Z,1798407813,5.8,mww,10.0,-3.504,148.899,"234 km WSW of Kavieng, Papua New Guinea",us7000u8wl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wl
 2026-12-27T22:04:06Z,1798409046,5.3,mww,10.0,35.629,26.576,"39 km NW of Fry, Greece",us7000u8wr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wr
 2026-12-27T22:11:39Z,1798409499,5.0,mb,232.1,36.512,71.269,"30 km SW of Ashkāsham, Afghanistan",us7000u8wt,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wt
+2026-12-27T22:30:36Z,1798410636,4.9,mb,10.0,35.527,26.607,"31 km WNW of Fry, Greece",us7000u8ww,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ww
