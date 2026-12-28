@@ -607,6 +607,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-27T20:32:58Z,1798403578,4.7,mb,177.3,-6.596,129.835,Banda Sea,us7000u8wa,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wa
 2026-12-27T21:06:45Z,1798405605,4.9,mww,10.0,35.588,26.574,"36 km WNW of Fry, Greece",us7000u8wi,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wi
 2026-12-27T21:29:19Z,1798406959,5.8,mww,10.0,-3.324,148.733,"216 km SE of Lorengau, Papua New Guinea",us7000u8wj,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wj
+2026-12-27T21:34:03Z,1798407243,4.8,mb,10.0,-8.556,-13.88,"90 km SE of Georgetown, Saint Helena",us7000u8zi,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zi
 2026-12-27T21:40:07Z,1798407607,5.1,mb,35.0,12.53,143.689,"133 km SW of Merizo Village, Guam",us7000u8wk,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wk
 2026-12-27T21:43:33Z,1798407813,5.7,mww,10.0,-3.504,148.899,"234 km WSW of Kavieng, Papua New Guinea",us7000u8wl,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wl
 2026-12-27T22:04:06Z,1798409046,5.3,mww,10.0,35.644,26.53,"43 km NW of Fry, Greece",us7000u8wr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wr
