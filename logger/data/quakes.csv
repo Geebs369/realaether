@@ -612,3 +612,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-27T22:04:06Z,1798409046,5.3,mww,10.0,35.644,26.53,"43 km NW of Fry, Greece",us7000u8wr,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wr
 2026-12-27T22:11:38Z,1798409498,5.0,mb,223.9,36.51,71.261,"31 km SW of Ashkāsham, Afghanistan",us7000u8wt,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wt
 2026-12-27T22:30:36Z,1798410636,4.9,mb,10.0,35.527,26.607,"31 km WNW of Fry, Greece",us7000u8ww,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ww
+2026-12-28T01:37:14Z,1798421834,4.6,mb,10.0,-5.35,68.726,Chagos Archipelago region,us7000u8y2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8y2
