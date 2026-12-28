@@ -621,3 +621,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-28T11:26:32Z,1798457192,5.0,mww,10.0,35.469,26.602,"29 km W of Fry, Greece",us7000u8zz,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zz
 2026-12-28T14:25:23Z,1798467923,4.9,mb,535.5,-21.079,-178.507,Fiji region,us7000u90m,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u90m
 2026-12-28T17:47:07Z,1798480027,4.5,mb,92.2,36.81,71.028,"18 km ESE of Jurm, Afghanistan",us7000u91j,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u91j
+2026-12-28T18:45:33Z,1798483533,5.1,mb,64.5,0.521,126.901,"61 km WSW of Ternate, Indonesia",us7000u91t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u91t
