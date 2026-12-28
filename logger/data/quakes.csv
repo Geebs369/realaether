@@ -617,3 +617,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-28T07:08:44Z,1798441724,5.6,mww,618.7,-17.994,-177.896,"295 km E of Levuka, Fiji",us7000u8z1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8z1
 2026-12-28T07:21:05Z,1798442465,4.5,mwr,50.4,-29.74,-71.494,"27 km NNW of Coquimbo, Chile",us7000u8z2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8z2
 2026-12-28T10:27:14Z,1798453634,5.0,mb,10.0,35.572,26.555,"37 km WNW of Fry, Greece",us7000u8zv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zv
+2026-12-28T11:03:54Z,1798455834,4.5,mb,10.0,51.596,176.893,"289 km ESE of Attu Station, Alaska",us7000u8zy,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zy
+2026-12-28T11:26:32Z,1798457192,5.0,mww,10.0,35.469,26.602,"29 km W of Fry, Greece",us7000u8zz,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zz
