@@ -33,6 +33,7 @@
 .cd-legend i.cd-wdash{height:0;border-top:3px dashed #ff7b72;background:none}
 .cd-legend i.cd-dash{width:0;height:12px;border-left:2px dashed #ff9f9f;background:none;margin-right:7px}
 .cd-fig{margin:14px 0 6px}.cd-fig img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}.cd-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}.cd-card p{margin:0 0 10px}
+.cd-tab{width:100%;border-collapse:collapse;font-size:14px}.cd-tab th,.cd-tab td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.cd-tab th{color:var(--mut);font-weight:600;font-size:12px}.cd-card[hidden]{display:none}@media(max-width:520px){.cd-tab{font-size:12px}.cd-tab th,.cd-tab td{padding:5px 3px}.cd-tab th{font-size:11px}.cd-tab th:nth-child(3),.cd-tab td:nth-child(3){display:none}}.cd-tab th:first-child,.cd-tab td:first-child{text-align:left}
 </style>
 </head>
 <body class="ra-bg">
@@ -80,6 +81,20 @@
 <figure class="cd-fig"><a href="img/sky_raw_vs_backtracked.png"><img src="img/sky_raw_vs_backtracked.png" width="1192" height="666" loading="lazy" alt="Two sky maps of cosmic rays above 32 EeV: as they arrive at Earth, and traced back through the Milky Way's magnetic field, with the best-fit grid axes marked. Neither shows the events lining up with the axes."></a><figcaption>Cosmic rays above 32 EeV as they arrive at Earth (left) and traced back through the Milky Way's magnetic field (right), with the best-fit grid axes as stars.</figcaption></figure>
 <figure class="cd-fig"><a href="img/familywide_pvalues.png"><img src="img/familywide_pvalues.png" width="1217" height="505" loading="lazy" alt="Bar chart of family-wide chance probabilities: strict cubic grid at Earth 0.33, cubic grid traced back 0.77, loose pattern battery 0.24. All are far above the 0.05 line a real signal would need to beat."></a><figcaption>Family-wide chance probabilities for the three searches, each corrected for every pattern tried.</figcaption></figure>
 <p class="cd-fine">Data: <a href="https://opendata.auger.org/" target="_blank" rel="noopener">Pierre Auger Observatory open data</a>.</p></article>
+<article class="cd-card" id="track-shapes" style="--c:#ff9f43" hidden><div class="cd-k">Track shapes</div><h3>Hits sorted by the shape they leave</h3>
+<p>A second, stricter sorter measures the length, thickness, brightness and bend of each hit and places it in one of five shapes. The sensor leaves small gaps in many tracks, so pieces of the same track are joined and counted once.</p>
+<div id="cd-shape-tab" style="overflow-x:auto"></div>
+<h4 style="margin:18px 0 8px">Events per hour, day by day (Other / unclear left out)</h4>
+<div id="cd-shape-chart" role="img" aria-label="Stacked bars of events per hour for each identified track shape, day by day"></div>
+<div class="cd-legend" id="cd-shape-leg"></div>
+<p class="cd-fine" id="cd-shape-note"></p>
+<ul><li><b>Straight streak</b> (muon-like): a thin, straight track about six pixels or longer (roughly 17 micrometers).</li>
+<li><b>Bent track</b> (electron-like): a track about eight pixels or longer that curves or kinks more than a straight track normally does on this sensor.</li>
+<li><b>Dense blob</b> (alpha-like): a compact cluster with at least five times the charge per pixel of length that a typical streak has.</li>
+<li><b>Hot pixel</b>: a sensor glitch, where the same pixel fires again and again.</li>
+<li><b>Other / unclear</b>: almost all clusters too short to judge. Many are real particles that crossed too steeply to leave a telltale shape.</li></ul>
+<p class="cd-fine">Nobody sorted these by hand. The training examples come from shape rules calibrated on thousands of simulated particle tracks. <span id="cd-shape-acc"></span> These are shape categories, so they suggest what made a hit rather than prove it. The older Hit types below use looser cutoffs, so the counts differ.</p>
+<p class="cd-fine"><b>A note on readout glitches.</b> While building this sorter we found that the sensor often copies a bright pixel's value onto a neighbor of the same color and leaves gaps. When two pixels tie for brightest, the usual way of measuring fade direction always picks the same end, which made many tracks look as if they faded along the readout direction. Measured symmetrically, the difference is small. Much of the earlier excess of tracks lined up with the pixel grid also fades once split tracks are joined and only longer ones are judged, so this sorter does not treat lined-up tracks as glitches. The older Glitch estimate and the direction chart have not been changed yet.</p></article>
 <article class="cd-card" id="hit-types" style="--c:#3fb950"><div class="cd-k">Hit types</div><h3>What kinds of particles are we catching?</h3>
 <div id="cd-cls"><p class="cd-fine">Waiting for classified hits.</p></div>
 <p class="cd-fine" id="cd-cls-note"></p>
@@ -187,6 +202,31 @@ Promise.all([fetch('data/detector.json?'+Date.now()).then(r=>r.json()),fetch('da
     $('cd-rose').innerHTML=s;
     const pv=D.rayleigh_p; $('cd-rose-stats').textContent=n+' tracks so far · uniformity test: '+(pv==null?'not enough tracks yet':'p = '+(pv<0.001?'<0.001':pv.toFixed(2)))+(n<(D.min_tracks||30)?' (too few tracks to judge yet)':'')+(D.grid_p!=null&&n>=(D.min_tracks||30)?' · compared with the pixel-grid expectation: p = '+(D.grid_p<0.001?'<0.001':D.grid_p.toFixed(2)):'')+'. p below 0.05 would suggest a preferred direction.';
   } else $('cd-rose').innerHTML='<p class="cd-fine">Collecting data. The direction chart appears with the next upload.</p>';
+  try{
+    const S=d.shapes;
+    if(S&&S.order&&S.counts){
+      const SN={muon:'Straight streak',electron:'Bent track',alpha:'Dense blob',glitch:'Hot pixel',other:'Other / unclear'}, SC={muon:'#58a6ff',electron:'#bc8cff',alpha:'#ff9f43',glitch:'#f85149',other:'#57606a'};
+      const fr=v=>v==null?'—':(v<1?v.toFixed(2):v.toFixed(1)), tot=S.order.reduce((t,k)=>t+(S.counts[k]||0),0);
+      if(tot){
+        $('cd-shape-tab').innerHTML='<table class="cd-tab"><tr><th>Shape</th><th>Count</th><th>Share</th><th>Per hour</th><th>Last 24 h</th></tr>'+S.order.map(k=>'<tr><td style="color:'+(k==='other'?'#9aa7b4':SC[k])+';font-weight:700">'+SN[k]+'</td><td>'+S.counts[k].toLocaleString()+'</td><td>'+(100*S.counts[k]/tot).toFixed(100*S.counts[k]/tot<10?1:0)+'%</td><td>'+fr(S.per_hour[k])+'</td><td>'+(S.last24h[k]||0).toLocaleString()+'</td></tr>').join('')+'</table>';
+        const Y=(S.days||[]).filter(r=>r.live_h>=6);
+        if(Y.length){
+          const W=900,Hh=280,L=34,B=24,T=10,CO=S.order.filter(k=>k!=='other'), rt=Y.map(r=>r.n.map((v,j)=>S.order[j]==='other'?0:v/r.live_h)), top=Math.max(1,...rt.map(a=>a.reduce((t,v)=>t+v,0))), gs=top>12?5:top>5?2:1, mx=Math.ceil(top/gs)*gs, bw=(W-L-8)/Y.length, sy=v=>(Hh-B-T)*v/mx;
+          let s='<svg viewBox="0 0 '+W+' '+Hh+'"><rect width="'+W+'" height="'+Hh+'" fill="#0d1117" rx="10"/>';
+          for(let g=0;g<=mx;g+=gs){const y=(Hh-B-sy(g)).toFixed(1);s+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" stroke="#21262d"/><text x="'+(L-5)+'" y="'+(+y+4)+'" fill="#9aa7b4" font-size="11" text-anchor="end">'+g+'</text>';}
+          const ev=Math.ceil(Y.length/10);
+          Y.forEach((r,i)=>{let y=Hh-B;const x=L+i*bw+bw*.12,dt=new Date(r.d+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'});
+            S.order.forEach((k,j)=>{if(k==='other')return;const h=sy(rt[i][j]);y-=h;s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*.76).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+SC[k]+'"><title>'+dt+' · '+SN[k]+': '+r.n[j]+' ('+fr(rt[i][j])+'/h)</title></rect>';});
+            if((Y.length-1-i)%ev===0)s+='<text x="'+(L+i*bw+bw/2).toFixed(1)+'" y="'+(Hh-8)+'" fill="#9aa7b4" font-size="11" text-anchor="middle">'+dt+'</text>';});
+          $('cd-shape-chart').innerHTML=s+'</svg>';
+          $('cd-shape-leg').innerHTML=CO.map(k=>'<span><i style="background:'+SC[k]+';height:10px"></i>'+SN[k]+'</span>').join('');
+        }
+        $('cd-shape-note').textContent=tot.toLocaleString()+' events over '+Math.round(S.live_hours)+' hours of live sensor time (up to the last 30 days)'+(S.fragments_merged?', with '+S.fragments_merged.toLocaleString()+' extra pieces of split tracks merged in':'')+'. Days with under 6 hours of data are left off the chart.';
+        if(S.model&&S.model.agreement)$('cd-shape-acc').textContent='On '+(S.model.tested_on?S.model.tested_on.toLocaleString()+' ':'')+'events from four days held back from training, the network matched those rules '+Math.round(S.model.agreement*100)+'% of the time. That measures consistency with the rules, not whether each particle was identified correctly.';
+        $('track-shapes').hidden=false;
+      }
+    }
+  }catch(e){}
 }).catch(()=>{$('cd-chart').innerHTML='<p class="cd-fine">Data is not available right now.</p>';});
 })();
 </script>

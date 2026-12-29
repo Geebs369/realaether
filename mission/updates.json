@@ -2,6 +2,18 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-12-29",
+      "tag": "project",
+      "title": "Cosmic-ray detector: a new track-shape breakdown",
+      "text": "The Cosmic-Ray Detector page has a new Track shapes section. It sorts hits into straight muon-like streaks, bent electron-like tracks, dense alpha-like blobs, hot pixels, and other or unclear hits, with counts, hourly rates and a day-by-day chart. No hits were labeled by hand. The new model learned from shape rules calibrated on simulated particle tracks, and it matched those rules on 99% of about 2,100 events held back from training. That figure shows consistency with the rules, not confirmed particle identities. Building it also showed that copied pixel values in the sensor had exaggerated the earlier signs of readout glitches, so the new sorter counts only repeat-firing pixels as glitches. Before that, a retraining of the original classifier on the latest hits scored 73.9% against 74.8% for the current model on the same 115 test hits, so the current model stays in place for the existing Hit types panel.",
+      "links": [
+        {
+          "href": "../detector/#track-shapes",
+          "label": "See track shapes"
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "tag": "site",
       "title": "Atmospheric ducting Yes/No for 2m and 70cm, plus a ZIP-code area check",
