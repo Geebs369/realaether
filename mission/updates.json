@@ -3,6 +3,18 @@
   "updates": [
     {
       "date": "2026-12-28",
+      "tag": "site",
+      "title": "Atmospheric ducting Yes/No for 2m and 70cm, plus a ZIP-code area check",
+      "text": "On the Sky Companion band-conditions cards, the 2m and 70cm rows now say “Atmospheric ducting: Yes” or “No” instead of “line of sight”. The answer comes from the vertical refractivity profile over the Upstate SC area, using Open-Meteo model temperatures, humidity and heights from the ground up to about 3 km. Ducting is Yes when a layer traps radio waves (modified refractivity falling with height). When there is no trapping layer but the air still bends signals more than normal, the answer stays No with a small “Enhanced” note. A line under the table gives the layer height and the data time, and the rows show “No data” if the profile cannot be fetched. A new “Check your area” box lets any visitor enter a US ZIP code and see the same ducting check for their area, along with the current weather and an aurora outlook for their latitude. That lookup runs entirely in the visitor’s browser, and the ZIP code is not saved.",
+      "links": [
+        {
+          "href": "../sky/",
+          "label": "Open Sky Companion"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "tag": "project",
       "title": "Our own space-weather forecast, scored every day",
       "text": "The Sun → Earth page now opens with an experimental forecast: the chance of a geomagnetic storm and the expected peak Kp for the next three days, the chance of an M-class or stronger flare, and tonight's aurora outlook for Boiling Springs, SC. The models were trained on up to 30 years of solar and geomagnetic records, and the storm forecast also draws on NOAA's daily outlook. In tests on years the models hadn't seen, next-day peak Kp missed by 0.86 points on average, against 1.07 for NOAA's forecast, and flare odds were about as good as NOAA's. A scorecard compares every forecast with what actually happened.",

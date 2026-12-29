@@ -671,11 +671,280 @@
     return '<p class="vhf-fc">' + parts.map(function (t) { return typeof t === "string" ? esc(t) : t.html; }).join(" ") + "</p>";
   }
 
+
+  /* ---------- Atmospheric ducting (2m / 70cm) ----------
+     Radio refractivity N = 77.6*P/T + 3.73e5*e/T^2, modified refractivity
+     M = N + 0.157*h. Ducting when dM/dh < 0 in any layer from the ground to
+     ~3 km (a trapping layer). "Enhanced" when not ducting but some layer bends
+     more than normal (dN/dh <= -79 N/km, super-refraction). Same method as the
+     server-side Upstate SC check that writes data/ducting.json. */
+  var DUCT_LEVELS_N = [1000, 975, 950, 925, 900, 850, 800, 700];
+  var ductInfo = null;       /* parsed ducting.json, or null */
+  var ductLoaded = false;
+
+  function esHpa(tc) { return 6.112 * Math.exp(17.67 * tc / (tc + 243.5)); }
+  function refractivityN(p, tc, rh) {
+    var t = tc + 273.15;
+    var e = Math.max(0, Math.min(100, rh)) / 100 * esHpa(tc);
+    return 77.6 * p / t + 3.73e5 * e / (t * t);
+  }
+
+  function ductProfile(j) {
+    var h = j.hourly, cur = j.current || {};
+    if (!h || !Array.isArray(h.time) || !h.time.length) throw new Error("profile missing");
+    var ct = parseWhen(cur.time) || new Date();
+    var i = 0, bd = Infinity;
+    h.time.forEach(function (ts, k) {
+      var t = parseWhen(ts);
+      if (!t) return;
+      var dd = Math.abs(t - ct);
+      if (dd < bd) { bd = dd; i = k; }
+    });
+    var elev = num(j.elevation) || 0;
+    var ps = num(cur.surface_pressure);
+    var pts = [];
+    var ts = num(cur.temperature_2m), rhs = num(cur.relative_humidity_2m);
+    if (ts != null && rhs != null && ps != null) pts.push({ h: 2, p: ps, t: ts, rh: rhs });
+    DUCT_LEVELS_N.forEach(function (L) {
+      var z = num(h["geopotential_height_" + L + "hPa"] && h["geopotential_height_" + L + "hPa"][i]);
+      var t = num(h["temperature_" + L + "hPa"] && h["temperature_" + L + "hPa"][i]);
+      var rh = num(h["relative_humidity_" + L + "hPa"] && h["relative_humidity_" + L + "hPa"][i]);
+      if (z == null || t == null || rh == null) return;
+      var agl = z - elev;
+      if (agl < 30 || agl > 3800) return;
+      if (ps != null && L > ps + 1) return;
+      pts.push({ h: agl, p: L, t: t, rh: rh });
+    });
+    pts.sort(function (a, b) { return a.h - b.h; });
+    pts.forEach(function (q) { q.N = refractivityN(q.p, q.t, q.rh); q.M = q.N + 0.157 * q.h; });
+    var layers = [];
+    for (var k = 0; k + 1 < pts.length; k++) {
+      var a = pts[k], b = pts[k + 1], dz = b.h - a.h;
+      if (dz < 20) continue;
+      if (a.h > 3000) break;
+      layers.push({ base: Math.round(a.h), top: Math.round(b.h),
+        dNdh: (b.N - a.N) / dz * 1000, dMdh: (b.M - a.M) / dz * 1000 });
+    }
+    if (layers.length < 2) throw new Error("profile too sparse");
+    var trap = layers.filter(function (l) { return l.dMdh < 0; });
+    var strongest = layers.reduce(function (m, l) { return l.dNdh < m.dNdh ? l : m; }, layers[0]);
+    var state, pick;
+    if (trap.length) {
+      state = "ducting";
+      pick = trap.reduce(function (m, l) { return l.dMdh < m.dMdh ? l : m; }, trap[0]);
+    } else if (strongest.dNdh <= -79) { state = "enhanced"; pick = strongest; }
+    else { state = "normal"; pick = strongest; }
+    return { state: state, layer: pick, strongest: strongest, time: h.time[i], layers: layers };
+  }
+
+  function ductProfileUrl(lat, lon) {
+    var vars = [];
+    DUCT_LEVELS_N.forEach(function (L) {
+      vars.push("temperature_" + L + "hPa", "relative_humidity_" + L + "hPa", "geopotential_height_" + L + "hPa");
+    });
+    return "https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(4) + "&longitude=" + lon.toFixed(4) +
+      "&current=temperature_2m,relative_humidity_2m,surface_pressure,weather_code,wind_speed_10m,wind_direction_10m" +
+      "&hourly=" + vars.join(",") + "&past_hours=2&forecast_hours=2&timezone=auto";
+  }
+
+  function fmt24(iso, tz) {
+    /* Open-Meteo local times (timezone=auto) come without an offset: show as-is in 24-hour form. */
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ""));
+    if (!m) return "";
+    var mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1];
+    return mon + " " + (+m[3]) + ", " + m[4] + ":" + m[5] + (tz && !/^GMT/.test(tz) ? " " + tz : " local");
+  }
+
+  function fmtEt24(isoUtc) {
+    var d = parseWhen(isoUtc);
+    if (!d) return "";
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      var o = {};
+      f.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      return o.month + " " + (+o.day) + ", " + o.hour + ":" + o.minute + " ET";
+    } catch (e) { return ""; }
+  }
+
+  function ductFresh(info) {
+    if (!info || info.status !== "ok") return false;
+    var g = parseWhen(info.data_time_utc);
+    return !!g && (Date.now() - g.getTime()) < 6 * 3600 * 1000;
+  }
+
+  function ductPill() {
+    if (!ductLoaded) return { text: "Atmospheric ducting: …", cls: "duct-nodata", title: "Loading the Upstate SC refractivity profile" };
+    if (!ductFresh(ductInfo)) return { text: "Atmospheric ducting: No data", cls: "duct-nodata", title: "The refractivity profile is unavailable right now." };
+    var when = fmtEt24(ductInfo.data_time_utc);
+    var lay = Math.round(ductInfo.layer_base_m) + "–" + Math.round(ductInfo.layer_top_m) + " m";
+    if (ductInfo.ducting) return { text: "Atmospheric ducting: Yes", cls: "duct-yes",
+      title: "Trapping layer about " + lay + " above ground over " + ductInfo.area + " (model profile, " + when + ")." };
+    if (ductInfo.enhanced) return { text: "Atmospheric ducting: No", extra: "Enhanced", cls: "duct-enh",
+      title: "No trapping layer, but super-refraction about " + lay + " above ground (" + ductInfo.min_dNdh + " N/km): signals bend a bit more than normal. " + ductInfo.area + " model profile, " + when + "." };
+    return { text: "Atmospheric ducting: No", cls: "duct-no",
+      title: "No trapping layer in the lowest 3 km over " + ductInfo.area + " (model profile, " + when + ")." };
+  }
+
+  function renderDuctFoot() {
+    var txt;
+    if (!ductLoaded) txt = "";
+    else if (!ductFresh(ductInfo)) txt = "Atmospheric ducting: No data right now. 2m and 70cm are normally line-of-sight.";
+    else {
+      var when = fmtEt24(ductInfo.data_time_utc);
+      var lay = Math.round(ductInfo.layer_base_m) + "–" + Math.round(ductInfo.layer_top_m) + " m";
+      if (ductInfo.ducting) txt = "Ducting: Yes. A trapping layer about " + lay + " above ground is bending 2m and 70cm signals back down, so they can travel well beyond the horizon.";
+      else if (ductInfo.enhanced) txt = "Ducting: No. Enhanced: super-refraction about " + lay + " above ground (" + ductInfo.min_dNdh + " N/km), so signals bend a little more than normal, but nothing is trapped.";
+      else txt = "Ducting: No. No trapping layer in the lowest 3 km, so 2m and 70cm stay line-of-sight.";
+      txt += " From the refractivity profile over " + ductInfo.area + ", model data for " + when + ".";
+    }
+    ["hf-duct-foot", "radio-duct-foot"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.textContent = txt;
+    });
+  }
+
+  function loadDucting() {
+    return fetchJson("./data/ducting.json", 8000).then(function (j) {
+      ductInfo = j; ductLoaded = true;
+    }).catch(function () {
+      ductLoaded = true;
+      if (!ductFresh(ductInfo)) ductInfo = null;
+    });
+  }
+
+
+  /* ---------- Check your area (US ZIP) ----------
+     Runs entirely in the visitor's browser: ZIP -> api.zippopotam.us (lat/lon),
+     then Open-Meteo for current weather and the pressure-level profile, and the
+     same ducting check as above. Nothing is stored or sent anywhere else. */
+  var WMO = { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Rime fog",
+    51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 56: "Freezing drizzle", 57: "Freezing drizzle",
+    61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
+    71: "Light snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains", 80: "Light showers", 81: "Showers",
+    82: "Violent showers", 85: "Snow showers", 86: "Snow showers", 95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with hail" };
+
+  function compass(deg) {
+    if (deg == null) return "";
+    return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
+  }
+
+  function zipAurora(lat, lon) {
+    var kp = kpValue(state.data.kp1m);
+    var have = state.data.ovation;
+    var p = have ? Promise.resolve(have) : fetchJson(URLS.ovation, 25000).then(function (j) { state.data.ovation = j; return j; }).catch(function () { return null; });
+    return p.then(function (ov) {
+      if (ov && ov.coordinates) {
+        var r = ovationAt(ov.coordinates, lon, lat);
+        if (r && r.value != null) return { pct: r.value, via: "NOAA OVATION model", kp: kp };
+      }
+      var f = auroraFromKp(lat, kp);
+      if (f) return { pct: Math.round(f.pct), via: "estimate from Kp and latitude", kp: kp };
+      return null;
+    });
+  }
+
+  function auroraWords(pct, lat) {
+    if (pct == null) return "";
+    if (Math.abs(lat) < 25) return "";
+    if (pct >= 50) return "Aurora likely if skies are dark and clear.";
+    if (pct >= 10) return "Aurora possible low on the northern horizon if skies are dark.";
+    return "Aurora unlikely.";
+  }
+
+  function zipDuctText(r) {
+    var lay = r.layer.base + "–" + r.layer.top + " m";
+    if (r.state === "ducting") return { main: "Atmospheric ducting: Yes", cls: "duct-yes",
+      note: "Trapping layer about " + lay + " above ground: 2m and 70cm signals can travel well beyond the horizon." };
+    if (r.state === "enhanced") return { main: "Atmospheric ducting: No", extra: "Enhanced", cls: "duct-enh",
+      note: "Super-refraction about " + lay + " above ground (" + Math.round(r.strongest.dNdh) + " N/km): signals bend a little more than normal, but nothing is trapped." };
+    return { main: "Atmospheric ducting: No", cls: "duct-no",
+      note: "No trapping layer in the lowest 3 km, so 2m and 70cm stay line-of-sight." };
+  }
+
+  function runZipCheck(form) {
+    var card = form.parentNode;
+    var input = form.querySelector("[data-zip-input]");
+    var out = card.querySelector("[data-zip-out]");
+    var zip = String(input.value || "").trim();
+    if (!/^\d{5}$/.test(zip)) {
+      out.innerHTML = '<p class="zip-err">Please enter a 5-digit US ZIP code.</p>';
+      input.focus();
+      return;
+    }
+    out.innerHTML = '<p class="zip-wait">Checking ' + esc(zip) + '…</p>';
+    fetchJson("https://api.zippopotam.us/us/" + zip, 12000).then(function (z) {
+      var pl = z && z.places && z.places[0];
+      var lat = pl && parseFloat(pl.latitude), lon = pl && parseFloat(pl.longitude);
+      if (!pl || !isFinite(lat) || !isFinite(lon)) throw new Error("notfound");
+      return fetchJson(ductProfileUrl(lat, lon), 15000).then(function (w) {
+        var r = null, err = null;
+        try { r = ductProfile(w); } catch (e) { err = e; }
+        return zipAurora(lat, lon).then(function (aur) {
+          var place = esc(pl["place name"] + ", " + (pl["state abbreviation"] || pl.state || ""));
+          var html = '<p class="zip-place">' + place + ' <span>' + esc(zip) + '</span></p>';
+          html += '<div class="zip-duct">';
+          if (r) {
+            var t = zipDuctText(r);
+            html += '<span class="pill ' + t.cls + '">' + esc(t.main) + (t.extra ? ' <small class="duct-extra">' + esc(t.extra) + '</small>' : '') + '</span>' +
+              '<span class="zip-bands">2m &amp; 70cm</span>' +
+              '<p class="zip-note">' + esc(t.note) + ' Model profile for ' + esc(fmt24(r.time, w.timezone_abbreviation || "")) + '.</p>';
+          } else {
+            html += '<span class="pill duct-nodata">Atmospheric ducting: No data</span>' +
+              '<p class="zip-note">The upper-air profile for this area is unavailable right now.</p>';
+          }
+          html += '</div>';
+          var c = w.current || {};
+          var tc = num(c.temperature_2m);
+          if (tc != null) {
+            var f = tc * 9 / 5 + 32;
+            var ws = num(c.wind_speed_10m), wd = num(c.wind_direction_10m), rh = num(c.relative_humidity_2m);
+            html += '<p class="zip-wx"><b>Current weather:</b> ' + esc(WMO[c.weather_code] || "—") + ", " +
+              Math.round(f) + " °F (" + tc.toFixed(1) + " °C)" +
+              (rh != null ? ", humidity " + Math.round(rh) + "%" : "") +
+              (ws != null ? ", wind " + esc(compass(wd)) + " " + Math.round(ws * 0.621371) + " mph" : "") +
+              (c.time ? ' <span class="zip-when">at ' + esc(fmt24(c.time, w.timezone_abbreviation || "")) + "</span>" : "") + "</p>";
+          }
+          if (aur) {
+            html += '<p class="zip-wx"><b>Aurora outlook:</b> about ' + Math.round(aur.pct) + "% chance overhead" +
+              (aur.kp != null ? " (Kp " + aur.kp.toFixed(1) + ")" : "") + ". " + esc(auroraWords(aur.pct, lat)) +
+              ' <span class="zip-when">' + esc(aur.via) + "</span></p>";
+          } else {
+            html += '<p class="zip-wx"><b>Aurora outlook:</b> unavailable right now.</p>';
+          }
+          html += '<p class="zip-src">Looked up in your browser from your ZIP code. Sources: Zippopotam.us, Open-Meteo, NOAA SWPC. Nothing is stored.</p>';
+          out.innerHTML = html;
+        });
+      });
+    }).catch(function (e) {
+      var msg = (e && /HTTP 404/.test(e.message)) || (e && e.message === "notfound")
+        ? "That ZIP code wasn't found. Please check it and try again."
+        : "Sorry, the lookup failed right now. Please try again in a minute.";
+      out.innerHTML = '<p class="zip-err">' + esc(msg) + "</p>";
+    });
+  }
+
+  function bindZipChecks() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-zip-form]"), function (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        runZipCheck(form);
+      });
+    });
+  }
+
   function renderBands(into, bands) {
     if (!into) return;
     if (!bands) { into.innerHTML = ""; return; }
     var html = '<span></span><span class="hd">Day</span><span class="hd">Night</span>';
     bands.forEach(function (b) {
+      if (b.los) {
+        /* 2m and 70cm: atmospheric ducting Yes/No from the Upstate SC refractivity profile. */
+        var dp = ductPill();
+        html += "<span>" + esc(b.name) + "</span>" +
+          '<span class="pill duct-span ' + dp.cls + '" title="' + esc(dp.title) + '">' + esc(dp.text) +
+          (dp.extra ? ' <small class="duct-extra">' + esc(dp.extra) + "</small>" : "") + "</span>";
+        return;
+      }
       html += "<span>" + esc(b.name) + "</span>" +
         '<span class="pill ' + pillClass(b.dayL) + '">' + pillText(b.dayL) + "</span>" +
         '<span class="pill ' + pillClass(b.nightL) + '">' + pillText(b.nightL) + "</span>";
@@ -912,6 +1181,7 @@
     renderBands($("hf-grid"), bands);
     renderBands($("radio-grid"), bands);
     renderVhfNotes(vhf, loc);
+    renderDuctFoot();
     renderForecast($("hf-forecast"), $("hf-fc-meta"), d.bandForecast, state.errors.bandForecast, vhfForecastNotes(d.bandForecast, loc, d.weather));
     renderForecast($("radio-forecast"), $("radio-fc-meta"), d.bandForecast, state.errors.bandForecast, vhfForecastNotes(d.bandForecast, loc, d.weather));
     $("radio-sfi").textContent = sfi == null ? "—" : String(sfi);
@@ -1125,6 +1395,7 @@
         settled("issNow", fetchJson(URLS.issNow, 10000)),
         settled("flybysRaw", loadFlybys()),
         settled("bandForecast", loadBandForecast())
+        ,settled("ducting", loadDucting())
       ]);
       if (state.data.bandForecast) state.lastBandForecast = state.data.bandForecast;
       else if (state.lastBandForecast) state.data.bandForecast = state.lastBandForecast;
@@ -1281,6 +1552,7 @@
   }
 
   function bind() {
+    bindZipChecks();
     document.querySelectorAll(".tabbar button").forEach(function (btn) {
       on(btn, "click", function () {
         var view = btn.getAttribute("data-go");

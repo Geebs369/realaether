@@ -451,3 +451,30 @@ footer.site {
 .vhf-fc { margin: 6px 0 2px; color: var(--dim); font-size: 11px; line-height: 1.45; }
 .vhf-setloc { display: inline; margin: 0 0 0 4px; padding: 1px 8px; border: 1px solid var(--gold2); border-radius: 999px; background: transparent; color: var(--gold2); font: inherit; font-size: 11px; line-height: 1.4; cursor: pointer; white-space: nowrap; vertical-align: baseline; }
 .vhf-setloc:focus-visible { outline: 2px solid var(--gold2); outline-offset: 1px; }
+
+/* Atmospheric ducting readout (2m / 70cm) */
+.bands .pill.duct-span { grid-column: span 2; white-space: normal; }
+.pill.duct-yes { background: #0f2a2a; color: #7fd8cf; border-color: #2a7f78; }
+.pill.duct-enh { background: #141a2e; color: #b9c6e6; border-color: #3a4468; }
+.pill.duct-no { background: #141a2e; color: #b9c6e6; border-color: #3a4468; }
+.pill.duct-nodata { background: #1a1a22; color: var(--dim); border-color: var(--line); }
+.duct-extra { font-size: 9.5px; font-weight: 650; letter-spacing: .6px; text-transform: uppercase; color: var(--gold2); border: 1px solid var(--gold2); border-radius: 999px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
+.duct-foot { margin: 6px 0 0; color: var(--dim); font-size: 11px; line-height: 1.45; }
+.duct-foot:empty { display: none; }
+/* Check your area (ZIP) */
+.zip-form { margin-top: 8px; }
+.zip-label { display: block; font-size: 11px; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.zip-row { display: flex; gap: 8px; align-items: stretch; }
+.zip-row input { flex: 1 1 auto; min-width: 0; max-width: 180px; background: #070915; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; letter-spacing: 1px; }
+.zip-row .btn { flex: 0 0 auto; }
+.zip-out:empty { display: none; }
+.zip-out { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 12.5px; line-height: 1.5; }
+.zip-place { margin: 0 0 6px; font-weight: 650; color: var(--gold2); }
+.zip-place span { color: var(--dim); font-weight: 400; margin-left: 4px; }
+.zip-duct .pill { font-size: 12px; }
+.zip-bands { margin-left: 6px; color: var(--dim); font-size: 11px; }
+.zip-note, .zip-wx { margin: 6px 0 0; }
+.zip-when { color: var(--dim); font-size: 11px; }
+.zip-src { margin: 8px 0 0; color: var(--dim); font-size: 10.5px; line-height: 1.4; }
+.zip-err { margin: 0; color: var(--orange); }
+.zip-wait { margin: 0; color: var(--dim); }
