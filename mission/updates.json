@@ -4,6 +4,22 @@
     {
       "date": "2026-12-29",
       "tag": "project",
+      "title": "Cosmic-ray detector: glitch correction and a rebuilt direction chart",
+      "text": "We withdrew the earlier estimate that many grid-aligned tracks on the cosmic-ray detector were readout glitches. The apparent one-way fade came mostly from the sensor copying pixel values and from our code always picking the same side when two pixels tied. The old Glitch type is now shown as Aligned, and the 9 affected hits in the 115-hit test set have their original labels back. The direction chart was rebuilt to join split tracks, measure angles without that bias, use only tracks at least 9 pixels long, and compare against a simulation that includes the sensor's effects. Across 753 tracks, a lean toward the sensor's vertical axis remains (p = 0.003). It appears only in fainter tracks, while brighter tracks show no preferred direction (p = 0.77), which points to the sensor rather than the sky. We also retired the twice-daily retraining job that relied on the old glitch labels, and found no supported way to switch off the sensor's built-in pixel correction.",
+      "links": [
+        {
+          "href": "../detector/#directions",
+          "label": "See track directions"
+        },
+        {
+          "href": "../detector/#glitch-fix",
+          "label": "Read the correction"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "tag": "project",
       "title": "Cosmic-ray detector: a new track-shape breakdown",
       "text": "The Cosmic-Ray Detector page has a new Track shapes section. It sorts hits into straight muon-like streaks, bent electron-like tracks, dense alpha-like blobs, hot pixels, and other or unclear hits, with counts, hourly rates and a day-by-day chart. No hits were labeled by hand. The new model learned from shape rules calibrated on simulated particle tracks, and it matched those rules on 99% of about 2,100 events held back from training. That figure shows consistency with the rules, not confirmed particle identities. Building it also showed that copied pixel values in the sensor had exaggerated the earlier signs of readout glitches, so the new sorter counts only repeat-firing pixels as glitches. Before that, a retraining of the original classifier on the latest hits scored 73.9% against 74.8% for the current model on the same 115 test hits, so the current model stays in place for the existing Hit types panel.",
       "links": [
@@ -101,7 +117,7 @@
       "date": "2026-12-13",
       "tag": "project",
       "title": "Detector sorts its hits by type",
-      "text": "The cosmic-ray detector now sorts each clean hit into muon, electron, spot, noise or glitch, using a small classifier that runs on the detector's own Hailo-10H accelerator. A new Hit types card shows the mix, and each hit image carries its label and confidence. We also found that tracks running exactly vertical or horizontal on the sensor are about 2.7 times as common as an even spread predicts, and most of those fade the way the sensor is read out. We estimate that about 6 in 10 of them are readout glitches, so they now get their own Glitch type and count for less in the direction chart. On Dec 12, a fix to how the detector tracks its dark baseline got the page updating again.",
+      "text": "The cosmic-ray detector now sorts each clean hit into muon, electron, spot, noise or glitch, using a small classifier that runs on the detector's own Hailo-10H accelerator. A new Hit types card shows the mix, and each hit image carries its label and confidence. We also found that tracks running exactly vertical or horizontal on the sensor are about 2.7 times as common as an even spread predicts, and most of those fade the way the sensor is read out. We estimate that about 6 in 10 of them are readout glitches, so they now get their own Glitch type and count for less in the direction chart. On Dec 12, a fix to how the detector tracks its dark baseline got the page updating again. (Correction, Dec 29, 2026: the glitch estimate was withdrawn. See the later entry.)",
       "links": [
         {
           "href": "../detector/",
