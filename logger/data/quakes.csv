@@ -630,3 +630,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-29T08:50:21Z,1798534221,4.6,mb,143.0,6.805,-72.995,"6 km NNW of Cepitá, Colombia",us7000u96g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u96g
 2026-12-29T08:59:11Z,1798534751,4.6,mb,35.0,49.211,155.588,"167 km SSW of Severo-Kuril’sk, Russia",us7000u96k,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u96k
 2026-12-29T13:17:41Z,1798550261,5.3,mww,10.0,-21.376,-174.494,"48 km E of ‘Ohonua, Tonga",us7000u97g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97g
+2026-12-29T16:03:36Z,1798560216,4.5,mb,10.0,27.416,142.87,"Bonin Islands, Japan region",us7000u97x,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97x
