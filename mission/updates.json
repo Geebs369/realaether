@@ -3,6 +3,18 @@
   "updates": [
     {
       "date": "2026-12-28",
+      "tag": "project",
+      "title": "Our own space-weather forecast, scored every day",
+      "text": "The Sun → Earth page now opens with an experimental forecast: the chance of a geomagnetic storm and the expected peak Kp for the next three days, the chance of an M-class or stronger flare, and tonight's aurora outlook for Boiling Springs, SC. The models were trained on up to 30 years of solar and geomagnetic records, and the storm forecast also draws on NOAA's daily outlook. In tests on years the models hadn't seen, next-day peak Kp missed by 0.86 points on average, against 1.07 for NOAA's forecast, and flare odds were about as good as NOAA's. A scorecard compares every forecast with what actually happened.",
+      "links": [
+        {
+          "href": "../space-weather/#se-forecast",
+          "label": "See the forecast"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "tag": "log",
       "title": "Head-to-head test: space weather doesn't improve a quake model",
       "text": "We pitted two models against each other over 30 years of worldwide earthquake and space-weather data. One tried to predict whether a magnitude 6 or larger quake would strike anywhere on Earth using only recent quake activity. The other also saw solar wind, geomagnetic activity, CME arrivals, X-class flares, proton storms and tides. Over 25 years that the models hadn't trained on, adding space weather made the predictions slightly worse, both for the next 48 hours and for the following week. Shifting the space-weather data out of step gave similar results, so we found no sign that it helps forecast large quakes.",

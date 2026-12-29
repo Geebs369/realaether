@@ -45,6 +45,30 @@
 .se details a{color:var(--cy)}
 .se-credit{text-align:center;color:var(--mut);margin:30px 0 0;font-size:14px}
 </style><style>.se-page main{display:block;max-width:1080px;margin:0 auto}.se-page .support{margin-top:26px}</style>
+<style id="fc-styles">
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.fc-two{grid-template-columns:repeat(2,1fr)}
+.fc-box{background:#0d1117;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.fc-box h4{margin:0;font-size:14px;color:var(--fg);font-weight:700}
+.fc-sub{font-size:12px;color:var(--mut);margin:0 0 6px}
+.fc-big{font-size:28px;font-weight:800;line-height:1.1;color:var(--gold)}
+.fc-big small{font-size:13px;font-weight:500;color:var(--mut);margin-left:4px}
+.fc-bar{height:6px;border-radius:3px;background:#222b36;margin:8px 0 6px;overflow:hidden}.fc-bar i{display:block;height:100%;background:var(--gold)}
+.fc-row{font-size:13.5px;margin:3px 0}.fc-row span{color:var(--mut)}
+.fc-conf{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--mut);margin-top:6px}
+.se h4.fc-h{margin:22px 0 6px;font-size:17px}
+.fc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.fc-stats b{display:block;font-size:20px;color:var(--fg)}.fc-stats span{font-size:12.5px;color:var(--mut)}
+#fc-root svg{width:100%;height:auto;display:block;background:#0d1117;border:1px solid var(--line);border-radius:10px}
+.fc-leg{font-size:12.5px;color:var(--mut);margin:4px 0 8px}.fc-leg i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin:0 4px 0 10px}.fc-leg i:first-child{margin-left:0}
+.fc-scroll{overflow-x:auto}
+#se-forecast table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 12px}
+#se-forecast th,#se-forecast td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+#se-forecast th:first-child,#se-forecast td:first-child{text-align:left}
+#se-forecast th{color:var(--mut);font-weight:600}
+.se details.fc-more{margin-top:16px;background:transparent}
+@media(max-width:640px){.fc-grid{grid-template-columns:1fr}.fc-grid.fc-three .fc-box{padding:10px 12px}}
+</style>
 </head>
 <body class="ra-bg se-page">
   <header>
@@ -70,6 +94,21 @@
 <h2 class="se-title" id="se-title">Sun → Earth: What Space Weather Really Does</h2>
 <p class="se-intro">The Sun doesn't just light our days. Its storms dent cosmic rays, paint the sky, black out radio, thin the ionosphere and drag satellites down. We lined up 16 years of data (2010–2026) against every storm to see what is real, how big it is, and what is only a myth.</p></div>
 <div class="se-chips"><a class="se-chip" href="#se-cycle" style="--c:#f0883e"><b>≈159</b><span>Cycle 25 peak<br>sunspots, Oct 2024</span></a><a class="se-chip" href="#se-cosmic" style="--c:#58a6ff"><b>−4.0%</b><span>Cosmic-ray dip in big storms<br>vs −1.2% on random dates</span></a><a class="se-chip" href="#se-aurora" style="--c:#3fb950"><b>12</b><span>Aurora nights for SC since 2010<br>7 of them since 2023</span></a><a class="se-chip" href="#se-radio" style="--c:#e3b341"><b>r = 0.92</b><span>Flares vs sunspots<br>radio blackouts follow the cycle</span></a></div>
+<article class="se-card" id="se-forecast" style="--c:#e3b341">
+  <div class="se-k">Forecast<span class="se-tag">Experimental · scored daily</span></div>
+  <h3>What will space weather do next?</h3>
+  <div id="fc-root"><p class="se-fine">Loading today's forecast…</p></div>
+  <details class="fc-more"><summary>How the forecast works and how accurate it is</summary>
+  <div id="fc-tables"></div>
+  <ul>
+  <li><b>Storms and Kp.</b> A model trained on geomagnetic and solar-wind records since 1996 looks at recent Kp, solar wind speed and magnetic field, the Sun's 27-day rotation, the season and recent flares. A second step blends that with NOAA's daily forecast, which accounts for solar eruptions already on their way. The blend was fitted on archived NOAA forecasts since 2016. The range under each Kp value held the real result about 70% of the time.</li>
+  <li><b>Flares.</b> A separate model uses only observed sunspot area, radio flux and recent flare counts since 1997 (2019 is missing from the archive). It sees the full day's flare counts, about three hours more than NOAA's bulletin covers, which is a small head start. Fed inputs a full day older, it falls about 5% behind NOAA, so we call the two about even.</li>
+  <li><b>Aurora.</b> The chance that Kp reaches 7− or higher between 00 and 09 UTC, the night hours in the eastern US. This is a stand-in for seeing aurora from the latitude of Boiling Springs, SC: near Kp 7 it is usually a faint glow low in the north, often only on camera, and clouds aren't included. Only 25 such nights occurred in the test years and the model ran somewhat low, so treat it as a rough guide. Once that night has passed we show the following one, where skill is slight; it is refreshed each evening.</li>
+  <li><b>Testing.</b> Every test forecast comes from a model trained only on earlier data and retrained each year. Error is measured against GFZ Kp and NOAA's flare counts. NOAA's storm chance here is the sum of its minor, moderate and strong-or-greater probabilities, which averaged 29% while storms happened on 18% of test days. Part of our edge is correcting that bias.</li>
+  <li><b>Timing.</b> The storm forecast is issued once a day around 22:35 UTC (17:35 or 18:35 ET) and uses observations up to 21:00 UTC, the same cutoff as NOAA's bulletin. The flare forecast follows around 02:50 UTC, once the day's solar summary is out. Forecasts are locked and never revised.</li>
+  <li>Data: Kp from <a href="https://kp.gfz.de/">GFZ Potsdam</a> (CC BY 4.0), solar wind from <a href="https://omniweb.gsfc.nasa.gov/">NASA OMNIWeb</a> and <a href="https://www.spaceweather.gov/">NOAA SWPC</a>, forecasts and solar summaries from <a href="https://www.ncei.noaa.gov/products/space-weather/partners/swpc-products-and-data">NOAA NCEI</a>. For official alerts, follow NOAA.</li>
+  </ul></details>
+</article>
 <article class="se-card" id="se-cycle" style="--c:#f0883e">
   <div class="se-k">The big picture</div>
   <h3>The Sun has an 11-year heartbeat</h3>
@@ -141,5 +180,6 @@
     <a href="https://github.com/Geebs369/realaether">GitHub</a> ·
     <a href="../">AetherWeather</a> · <a href="./">Sun → Earth</a> · <a href="../timeline/">Timeline</a> · <a href="../precession/">Precession Clock</a> · <a href="../logger/">Wind × Volcano &amp; Quake Log</a> · <a href="../detector/">Cosmic-Ray Detector</a> · <a href="../mission/">Mission &amp; Updates</a> · <a href="../guestbook/">Guestbook</a>
   </footer>
+<script src="forecast.js" defer></script>
 </body>
 </html>
