@@ -25,7 +25,7 @@
       `<div class="stat"><b>${pct(w27.hit_rate_trigger)} vs ${pct(w27.rate_nontrigger)}</b><span>M6.5+ in days 2–7: after trigger vs other</span></div>`;
     const row = (label, s) => `<tr><td>${label}</td><td>${s.days}</td><td>${s.hits}</td><td>${s.false_alarms}</td><td>${s.misses}</td><td>${s.correct_negatives}</td><td>${pct(s.hit_rate_trigger)}</td><td>${pct(s.rate_nontrigger)}</td><td>${s.fisher_p == null ? 'n/a' : s.fisher_p.toFixed(2)}</td></tr>`;
     document.querySelector('#ns-table tbody').innerHTML = row('M6+ within 48 h', w48) + row('M6.5+ in days 2–7', w27);
-    document.getElementById('ns-note').textContent = `Snapshot of ${new Date(d.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/New_York' })}. The record began as a 60-day backfill and grows each night. With only about 2 months, chance can easily produce these differences; a Fisher p well under 0.05 would be needed before reading anything into them. Hits: a trigger day followed by a quake. False alarms: trigger day, no quake.`;
+    document.getElementById('ns-note').textContent = `Updated ${new Date(d.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/New_York' })}. The record began as a 60-day backfill and grows each night. With ${d.days.length} days of data, chance can easily produce these differences; a Fisher p well under 0.05 would be needed before reading anything into them. Hits: a trigger day followed by a quake. False alarms: trigger day, no quake.`;
   }).catch(() => { const n = document.getElementById('ns-note'); if (n) n.textContent = 'Scorecard snapshot could not be loaded.'; });
 
   // Daily lunar / tide track from the nightly scorecard, with M6+ quakes and USGS volcano alert changes
@@ -67,6 +67,6 @@
     const a = d.scores['48h'], b = d.scores['2-7d_M6.5+'], p = (x) => (x == null ? 'n/a' : (100 * x).toFixed(0) + '%');
     document.getElementById('ns-line').innerHTML = `Scored ${esc(d.span[0])} to ${esc(d.span[1])} (${d.days.length} days), updated nightly. ` +
       `M6+ within 48 h: ${p(a.hit_rate_trigger)} of trigger days vs ${p(a.rate_nontrigger)} of other days (p = ${a.fisher_p.toFixed(2)}). ` +
-      `M6.5+ in days 2–7: ${p(b.hit_rate_trigger)} vs ${p(b.rate_nontrigger)} (p = ${b.fisher_p.toFixed(2)}). So far, consistent with chance. <b>Not a forecast.</b> <a href="methods.html#nightly-scorecard">Details</a>`;
+      `M6.5+ in days 2–7: ${p(b.hit_rate_trigger)} vs ${p(b.rate_nontrigger)} (p = ${b.fisher_p.toFixed(2)}). ${Math.min(a.fisher_p, b.fisher_p) >= 0.05 ? 'So far, consistent with chance.' : 'One gap is below p = 0.05; check the declustered numbers and trend below.'} <b>Not a forecast.</b> <a href="methods.html#nightly-scorecard">Details</a>`;
   }).catch(() => { document.getElementById('ns-line').textContent = 'Scorecard snapshot could not be loaded.'; });
 })();

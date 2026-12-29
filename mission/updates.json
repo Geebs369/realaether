@@ -2,6 +2,54 @@
   "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
   "updates": [
     {
+      "date": "2026-12-28",
+      "tag": "log",
+      "title": "Head-to-head test: space weather doesn't improve a quake model",
+      "text": "We pitted two models against each other over 30 years of worldwide earthquake and space-weather data. One tried to predict whether a magnitude 6 or larger quake would strike anywhere on Earth using only recent quake activity. The other also saw solar wind, geomagnetic activity, CME arrivals, X-class flares, proton storms and tides. Over 25 years that the models hadn't trained on, adding space weather made the predictions slightly worse, both for the next 48 hours and for the following week. Shifting the space-weather data out of step gave similar results, so we found no sign that it helps forecast large quakes.",
+      "links": [
+        {
+          "href": "../logger/#h2h",
+          "label": "See the results"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "log",
+      "title": "Quake scorecard now also counts without aftershocks",
+      "text": "The nightly scorecard now shows a second set of numbers with aftershocks filtered out, so one big quake's aftershocks can't tip the result. Removing them left 22 of 37 large quakes in the record so far. An M6+ quake followed within 48 hours on 39% of space-weather trigger days, compared with 42% of all days. That's still consistent with chance.",
+      "links": [
+        {
+          "href": "../logger/#nightly-scorecard",
+          "label": "See the scorecard"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "log",
+      "title": "Scorecard trend chart",
+      "text": "A new chart tracks the nightly scorecard over time, comparing how often large quakes follow active space-weather days with how often they happen on any day. A shaded band shows the range expected from chance alone. The line has stayed inside that band so far.",
+      "links": [
+        {
+          "href": "../logger/#nightly-scorecard",
+          "label": "View the chart"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "log",
+      "title": "South Carolina earthquakes",
+      "text": "The quake log now has a local section for South Carolina, with a map and a yearly chart of USGS-recorded quakes since 2021 and a list of the latest ones. It highlights the 2021–22 swarm near Elgin, the long-active Summerville–Charleston area, and the 2024–25 cluster near Coronaca. It updates every night.",
+      "links": [
+        {
+          "href": "../logger/#south-carolina",
+          "label": "See South Carolina quakes"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "tag": "site",
       "title": "Sky Companion band conditions expanded",

@@ -62,7 +62,7 @@
       if (w.status === 'in_progress') return `<span style="opacity:.6">in progress (${w.n_declustered} decl., ${w.n_m6} M6+, ${w.n_volc_up} raised)</span>`;
       if (w.flagged) {
         const bits = [];
-        if (w.n_m6) bits.push(w.n_m6 + ' M6+');
+        if (w.n_m6) bits.push(w.n_m6 + ' M6+' + (w.n_m6_decl != null && w.n_m6_decl !== w.n_m6 ? ` (${w.n_m6_decl} without aftershocks)` : ''));
         if (w.cluster) bits.push('M4.5+ cluster (' + w.n_declustered + ' vs ' + w.expected + ' expected)');
         if (w.n_volc_up) bits.push(w.n_volc_up + ' raised volcano alert' + (w.n_volc_up > 1 ? 's' : ''));
         return '<span class="yes">flagged</span> — ' + esc(bits.join('; '));
@@ -104,7 +104,7 @@
     const ln = document.getElementById('lull-note');
     if (ln) {
       ln.textContent = (s.lulls || []).length
-        ? 'Flags use the 20-year mean rate for clusters and are only set once a window has finished. The live record is short, so these counts will move a lot; the 20-year downtick test on the method page is the one to read.'
+        ? 'Flags use the 20-year mean rate for clusters and are only set once a window has finished. The live record is short, so these counts will move a lot; the 20-year downtick test on the method page is the one to read.' + (any48.flagged_decl != null ? ` Counting M6+ quakes only after aftershocks are removed ${(any48.flagged_decl === any48.flagged && (any27.flagged_decl || 0) === (any27.flagged || 0)) ? 'leaves that total unchanged' : `changes the total to ${any48.flagged_decl} / ${any27.flagged_decl || 0} instead of ${any48.flagged || 0} / ${any27.flagged || 0}`}.` : '')
         : 'No lulls yet in the live solar-wind record (it only goes back a few days). Density for pressure drops starts once the feed has proton density; older back-filled hours have speed only.';
     }
     const r = s.rule;

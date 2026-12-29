@@ -17,6 +17,14 @@
     <meta name="twitter:description" content="Solar-wind spikes and lulls next to USGS volcano alerts and earthquakes, tallied against chance. Testing, not proof.">
     <meta name="twitter:image" content="https://geebs369.github.io/realaether/og-image.jpg">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .compact-stats .stat b{font-size:17px}
+    #sx-btns button{font-size:13px;padding:5px 9px}
+    #sx-btns button.on{background:var(--gold);color:#000}
+    .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px;align-items:start}
+    .sx-box{height:250px}
+    @media (max-width:600px){#sx-table td,#h2h-table td{white-space:normal}#sx-table td,#sx-table th,#h2h-table td,#h2h-table th{padding:6px 5px;font-size:12px}#sx-table th:nth-child(5),#sx-table td:nth-child(5),#h2h-table:not([data-full]) th:nth-child(4),#h2h-table:not([data-full]) td:nth-child(4){display:none}}
+  </style>
 </head>
 <body class="ra-bg">
   <header>
@@ -94,6 +102,13 @@
       <p class="note" id="mt-note"></p>
     </section>
 
+    <section class="card span12" id="h2h">
+      <h2>Head-to-head: does space weather improve a quake model?</h2>
+      <p class="proof-note"><b>No. Adding space weather did not help.</b> Model A predicts whether an M6+ quake will happen anywhere on Earth using only recent quake activity. Model B gets the same information plus solar wind, magnetic field, geomagnetic activity, CME arrivals, X-class flares, proton events and tides. Both were tested on 9,117 days from 2002 to 2026 that they had not been trained on, and B did slightly worse than A in both windows.</p>
+      <div class="table-wrap" style="max-height:none;margin-top:10px"><table id="h2h-table"><thead><tr><th>Window</th><th>Skill (AUC) A → B</th><th>Error change (log-loss)</th><th>Brier score A → B</th><th>Shuffle p</th><th>Verdict</th></tr></thead><tbody><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+      <p class="note">AUC of 0.5 is a coin flip. For log-loss and Brier, lower is better, so a positive error change means B was worse. Past quakes alone carry only a faint signal worldwide. Tested 28 December 2026. <a href="methods.html#h2h-full">Full results and method →</a></p>
+    </section>
+
     <section class="card span12" id="tested">
       <h2>What we've tested so far</h2>
       <div class="table-wrap" style="max-height:none"><table id="tested-table"><thead><tr><th>Test</th><th>Verdict</th></tr></thead><tbody>
@@ -108,6 +123,7 @@
         <tr><td>Lunar phase and spring-neap tides</td><td>Chance, except a weak M7+ hint (p = 0.024, one of about 24 tests)</td></tr>
         <tr><td>Do big quakes cluster in time?</td><td>Small excess at 1–3 days, likely leftover aftershocks; random over months to years</td></tr>
         <tr><td>Solar cycle vs quakes and eruptions (1900–2026)</td><td>Chance</td></tr>
+        <tr><td>Head-to-head: past quakes vs past quakes plus space weather (1997–2026)</td><td>No improvement from space weather. <a href="#h2h">See above ↑</a></td></tr>
         <tr><td>Forecast model, space weather vs quakes (2010–2026)</td><td>No better than chance. <a href="../space-weather/">See Sun → Earth →</a></td></tr>
       </tbody></table></div>
       <p class="note">Full numbers, charts and methods: <a href="methods.html#details">method and detailed results →</a></p>
@@ -116,7 +132,25 @@
     <section class="card span12" id="nightly-scorecard">
       <h2>Nightly space-weather scorecard</h2>
       <p class="note" id="ns-line">Loading…</p>
+      <div class="table-wrap" style="max-height:none;margin-top:10px"><table id="sx-table"><thead><tr><th>Window</th><th>Quakes counted</th><th>Hit after trigger days</th><th>All days</th><th>Fisher p</th><th>Shuffle p</th></tr></thead><tbody></tbody></table></div>
+      <h2 style="margin-top:16px">Scorecard over time</h2>
+      <div class="filters" id="sx-btns"></div>
+      <div class="chart-box sx-box"><canvas id="sx-chart" aria-label="Running hit rate after trigger days compared with all days and a shaded chance range" role="img"></canvas></div>
+      <p class="note" id="sx-note">Loading…</p>
       <div hidden aria-hidden="true"><div id="ns-stats"></div><table id="ns-table"><tbody></tbody></table><p id="ns-note"></p></div>
+    </section>
+
+    <section class="card span12" id="south-carolina">
+      <h2>South Carolina earthquakes</h2>
+      <div class="stats compact-stats" id="sc-stats"></div>
+      <div class="sc-grid">
+        <div id="sc-map"></div>
+        <div>
+          <div class="chart-box" style="height:190px"><canvas id="sc-chart" aria-label="South Carolina earthquakes per year since 2021, by area" role="img"></canvas></div>
+          <div class="table-wrap" style="margin-top:10px"><table id="sc-table"><thead><tr><th>When (ET)</th><th>Mag</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <p class="note" id="sc-note">Loading…</p>
     </section>
 
     <section class="card span12" id="method">
@@ -151,9 +185,10 @@
   
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261228"></script>
   <script src="quakes.js"></script>
   <script src="space.js"></script>
-  <script src="studies.js"></script>
+  <script src="studies.js?v=20261228"></script>
+  <script src="extras.js?v=20261228"></script>
 </body>
 </html>

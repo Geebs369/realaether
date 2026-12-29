@@ -17,6 +17,14 @@
     <meta name="twitter:description" content="How solar-wind spikes and lulls are tested against volcano alerts and earthquakes. Testing, not proof.">
     <meta name="twitter:image" content="https://geebs369.github.io/realaether/og-image.jpg">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .compact-stats .stat b{font-size:17px}
+    #sx-btns button{font-size:13px;padding:5px 9px}
+    #sx-btns button.on{background:var(--gold);color:#000}
+    .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px;align-items:start}
+    .sx-box{height:250px}
+    @media (max-width:600px){#sx-table td,#h2h-table td{white-space:normal}#sx-table td,#sx-table th,#h2h-table td,#h2h-table th{padding:6px 5px;font-size:12px}#sx-table th:nth-child(5),#sx-table td:nth-child(5),#h2h-table:not([data-full]) th:nth-child(4),#h2h-table:not([data-full]) td:nth-child(4){display:none}}
+  </style>
 </head>
 <body class="ra-bg">
   <header>
@@ -194,9 +202,21 @@
       <p class="note"><a href="./">← Back to the log</a></p>
     </section>
 
+    <section class="card span12" id="h2h-full">
+      <h2>Head-to-head model test: past quakes vs past quakes plus space weather</h2>
+      <p class="proof-note"><b>Does space weather add anything to what recent quakes already tell us? In 25 years of out-of-sample testing, no.</b> For an M6+ quake in the next 48 hours, skill (AUC) went from 0.535 to 0.528 and log-loss got 0.15% worse (p = 0.71). For days 2–7, AUC went from 0.518 to 0.512 and log-loss got 0.20% worse (p = 0.59). Real space weather did about as well as space weather shifted out of step with the quakes.</p>
+      <p class="note"><b>Setup, fixed before running.</b> Data covers 1997-01-01 to 2026-12-17 (4,402 M6+ quakes from USGS ComCat). Each day at 00:00 UTC both models estimate the chance of at least one M6+ quake worldwide in the next 48 hours, and separately in hours 48–168 (days 2–7). They only see what happened before that moment, apart from tides, which are known in advance. We trained on 1997–2001 and tested 2002–2003, then moved forward two years at a time (13 rounds), always leaving a 7-day gap so training and test windows never overlap.</p>
+      <p class="note"><b>Model A</b> (18 inputs): recent counts of M5+ and M6+ quakes from one day to one year back, the largest recent magnitude, time since the last M6+, and an aftershock-decay estimate in the style of ETAS models. <b>Model B</b> keeps A's estimate and learns an adjustment from 36 more inputs: solar-wind speed and its changes, spikes and lulls, density and pressure, southward Bz, Kp and Dst, CME arrivals (660), X-class flares (243), proton events (174), and tidal strength and phase. Both are regularized logistic regressions. How strongly B may adjust was chosen inside each training period, never on the test years.</p>
+      <div class="table-wrap" style="max-height:none"><table id="h2h-table" data-full="1"><thead><tr><th>Model</th><th>Window</th><th>AUC A → B</th><th>Log-loss A → B (change)</th><th>Brier A → B</th><th>p (log-loss / AUC)</th><th>Years B was ahead</th></tr></thead><tbody><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+      <p class="note">The first two rows are the main test. The p-value comes from sliding the entire space-weather record out of step by at least a year and refitting B, 200 times (30 for boosted trees). Lower log-loss and Brier are better. The 95% range for B's log-loss improvement is −0.29% to −0.01% (48 h) and −0.40% to −0.01% (days 2–7). In the checks with aftershocks removed, a quake is dropped only because of an earlier, equal or larger one, so future quakes can't leak in. The small apparent gains for boosted trees are no better than shifted space weather gives, and those models scored worse than simply quoting the historical average (0.6935 and 0.4593).</p>
+      <div class="chart-box sx-box"><canvas id="h2h-chart" aria-label="Year-by-year gain of model B over model A" role="img"></canvas></div>
+      <p class="note">Bars above zero are years when space weather helped. The mix of up and down years is what chance looks like.</p>
+      <p class="note"><b>Limits.</b> Worldwide M6+ activity is only weakly predictable. Model A beat the historical average on the main 48-hour test (0.6921 vs 0.6935) but not for days 2–7, when a quake happens 83% of the time. This is a global test with a fixed set of inputs, so it can't exclude a very faint effect or one confined to a single region. <b>Sources:</b> USGS ComCat; NASA OMNI2; CME arrivals from the Richardson &amp; Cane list through 3 July 2026, then CME-linked shocks from NASA DONKI; X-class flares from NOAA NCEI, SWPC and DONKI; proton events from the NOAA SWPC list through July 2026, then DONKI. <a href="data/h2h.json">h2h.json</a></p>
+    </section>
+
     <section class="card span12" id="details">
       <h2>Detailed results moved from the log page</h2>
-      <p class="note">The log page now shows the live log, the Moon day by day, and a short list of verdicts. The full tests, charts and explanations are kept here.</p>
+      <p class="note">The log page shows the live log, the Moon day by day, a few short summaries and a list of verdicts. The full tests, charts and explanations are kept here.</p>
     </section>
 
     <section class="card span12" id="quakes-20y">
@@ -309,10 +329,18 @@
 
     <section class="card span12" id="nightly-scorecard">
       <h2>Nightly space-weather scorecard</h2>
-      <p class="proof-note"><b>Not a forecast.</b> A computer at our home lab scores the claim every night. A "trigger day" is a day with observed solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival at Earth. We then ask how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after trigger days compared with other days. This panel is a <b>static snapshot</b> of that record and only updates when we refresh the site.</p>
+      <p class="proof-note"><b>Not a forecast.</b> A computer at our home lab scores the claim every night. A "trigger day" is a day with observed solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival at Earth. We then ask how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after trigger days compared with other days. It updates every night at about 02:30 ET. A "48 h" hit means a quake on the trigger day or the next (UTC).</p>
       <div class="stats" id="ns-stats" style="margin-top:12px"></div>
       <div class="table-wrap" style="max-height:none;margin-top:12px"><table id="ns-table"><thead><tr><th>Window</th><th>Days scored</th><th>Hits</th><th>False alarms</th><th>Misses</th><th>Quiet, no quake</th><th>Quake after trigger</th><th>Quake after other days</th><th>Fisher p</th></tr></thead><tbody></tbody></table></div>
       <p class="note" id="ns-note"></p>
+      <h2 style="margin-top:16px" id="declustered-scorecard">With and without aftershocks</h2>
+      <p class="note">One large quake can be followed by several more, and counting each one separately can make a trigger look better or worse than it is. Since 28 December 2026 we also score the same trigger days after <b>declustering</b> with the Gardner–Knopoff windows used elsewhere on this page, working from the largest quake down and including three earlier years so aftershocks of older quakes are caught too. The original scores are kept alongside. Most of our 20-year tests and the live tally already removed aftershocks.</p>
+      <p class="note">The trend chart shows the cumulative hit rate on trigger days against the rate on all days. The shaded band holds the middle 95% of 2,000 runs in which the calendar of trigger days is shuffled in 5-day blocks, which keeps multi-day storms intact. The shuffle p is the share of those runs with a final hit rate at least as high as the observed one. Because the chart is checked every day, a brief excursion outside the band is not surprising. <a href="data/scorecard_extra.json">scorecard_extra.json</a></p>
+      <div class="table-wrap" style="max-height:none;margin-top:10px"><table id="sx-table"><thead><tr><th>Window</th><th>Quakes counted</th><th>Hit after trigger days</th><th>All days</th><th>Fisher p</th><th>Shuffle p</th></tr></thead><tbody></tbody></table></div>
+      <h2 style="margin-top:16px">Scorecard over time</h2>
+      <div class="filters" id="sx-btns"></div>
+      <div class="chart-box sx-box"><canvas id="sx-chart" aria-label="Running hit rate after trigger days compared with all days and a shaded chance range" role="img"></canvas></div>
+      <p class="note" id="sx-note">Loading…</p>
       <p class="note">Data: NOAA SWPC (real-time solar wind, forecasts), NASA OMNI2 (solar wind history), GFZ Potsdam (Kp), NASA DONKI (CME shock arrivals), USGS ComCat (earthquakes, public domain). <a href="data/scorecard.json">scorecard.json</a></p>
     </section>
 
@@ -382,7 +410,7 @@
     <section class="card span12" id="raw-data">
       <h2>Raw data</h2>
       <p class="note">Spike rule, match window and chance calculation are fixed in advance. <a href="methods.html">See full method →</a></p>
-      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a> · <a href="data/scorecard.json">scorecard.json</a> · <a href="data/lull.json">lull.json</a> · <a href="data/clustering.json">clustering.json</a> · <a href="data/solar_cycle.json">solar_cycle.json</a></p>
+      <p class="note">Raw data (CC BY 4.0, credit "RealAether (Geebs369)"): <a href="data/wind_hourly.csv">wind_hourly.csv</a> · <a href="data/spikes.csv">spikes.csv</a> · <a href="data/lulls.csv">lulls.csv</a> · <a href="data/kp.csv">kp.csv</a> · <a href="data/volcano_changes.csv">volcano_changes.csv</a> · <a href="data/quakes.csv">quakes.csv</a> · <a href="data/quake_baseline.json">quake_baseline.json</a> · <a href="data/quake_downticks.json">quake_downticks.json</a> · <a href="data/quake_m7.json">quake_m7.json</a> · <a href="data/quake_space.json">quake_space.json</a> · <a href="data/space_events.json">space_events.json</a> · <a href="data/summary.json">summary.json</a> · <a href="data/scorecard.json">scorecard.json</a> · <a href="data/scorecard_extra.json">scorecard_extra.json</a> · <a href="data/h2h.json">h2h.json</a> · <a href="data/sc_quakes.json">sc_quakes.json</a> · <a href="data/lull.json">lull.json</a> · <a href="data/clustering.json">clustering.json</a> · <a href="data/solar_cycle.json">solar_cycle.json</a></p>
     </section>
 
   </main>
@@ -408,7 +436,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script src="quakes.js"></script>
   <script src="space.js"></script>
-  <script src="studies.js"></script>
+  <script src="studies.js?v=20261228"></script>
+  <script src="extras.js?v=20261228"></script>
   <script src="moon.js"></script>
 </body>
 </html>
