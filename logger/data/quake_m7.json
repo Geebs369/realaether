@@ -5,7 +5,7 @@
   "start": "2006-01-01T00:00Z",
   "end": "2026-11-29T00:00Z"
  },
- "why": "The claim we are testing (popularized by space-weather commentator Stephen Burns, among others) is that the link shows up mainly in the largest earthquakes, not in M4.5+ counts.",
+ "why": "The claim we are testing (popularized by space-weather commentator Stefan Burns, among others) is that the link shows up mainly in the largest earthquakes, not in M4.5+ counts.",
  "quakes": {
   "source": "USGS ComCat FDSN, M4.5+ worldwide, type=earthquake",
   "declustering": "Gardner-Knopoff (1974) windows, same as the 20-year test",

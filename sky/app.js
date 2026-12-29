@@ -623,7 +623,7 @@
       (loc ? " for your latitude" : "") + ", UTC dates).");
     var wOk = !!(loc && weather && weather._key === loc.lat.toFixed(3) + "," + loc.lon.toFixed(3));
     if (!loc) {
-      parts.push({ html: esc("Set a location to check the forecast for temperature inversions (ducting).") +
+      parts.push({ html: esc("Set a location to also check your own area for temperature inversions.") +
         " " + '<button type="button" class="vhf-setloc" data-setloc>Set location</button>' });
     } else if (wOk) {
       var first = fc.days[0].date, last = fc.days[fc.days.length - 1].date;
@@ -659,11 +659,11 @@
       if (counted) {
         if (full.length || some.length) {
           var txt = [];
-          if (full.length) txt.push("Ducting possible on 2m and 70cm: " + full.join(", "));
-          if (some.length) txt.push((full.length ? "and for part of " : "Ducting possible for part of ") + some.join(", "));
-          parts.push(txt.join(", ") + " (temperature inversion in the forecast profile; your local time).");
+          if (full.length) txt.push("Temperature inversion at your location: " + full.join(", "));
+          if (some.length) txt.push((full.length ? "and for part of " : "Temperature inversion at your location for part of ") + some.join(", "));
+          parts.push(txt.join(", ") + " (a separate, temperature-only check; your local time).");
         } else {
-          parts.push("No marked temperature inversions in the forecast, so no ducting is flagged.");
+          parts.push("No marked temperature inversions at your location in the forecast.");
         }
       }
     }
@@ -803,13 +803,61 @@
     });
   }
 
+  /* Daily ducting forecast for the 5-day grid, from data/ducting_forecast.json
+     (same refractivity method, run for every forecast hour). */
+  var ductFc = null;
+  function ductFcDay(date) {
+    if (!ductFc || ductFc.status !== "ok" || !Array.isArray(ductFc.days)) return null;
+    var g = parseWhen(ductFc.generated_utc);
+    if (!g || Date.now() - g.getTime() > 36 * 3600 * 1000) return null;
+    return ductFc.days.filter(function (d) { return d.date === date; })[0] || null;
+  }
+  function ductFcWindows(d) {
+    var w = (d.windows || []).slice();
+    if (w.length > 3) w = w.slice(0, 3).concat(["more"]);
+    return w.join(", ").replace(/-/g, "–") + " ET";
+  }
+  function ductFcCell(name, date, l) {
+    var d = ductFcDay(date), cls = "nodata", top = "–", sub = "", txt = "no ducting forecast";
+    if (d) {
+      var lay = Math.round(d.layer_base_m) + "–" + Math.round(d.layer_top_m) + " m";
+      if (d.ducting) { cls = "yes"; top = "Yes"; sub = d.hours + "h"; txt = "ducting Yes, " + ductFcWindows(d) + ", about " + lay + " up"; }
+      else if (d.enhanced) { cls = "enh"; top = "No"; sub = "Enh"; txt = "ducting No, Enhanced " + ductFcWindows(d) + ", about " + lay + " up"; }
+      else { cls = "no"; top = "No"; txt = "ducting No"; }
+    }
+    var label = esc(name + " · " + l.wd + " " + l.dm + " · " + txt);
+    return '<span class="fc-cell fc-duct fc-duct-' + cls + '" role="img" title="' + label + '" aria-label="' + label + '"><b>' + top + "</b>" +
+      (sub ? "<small>" + sub + "</small>" : "") + "</span>";
+  }
+  function ductFcLegend(days) {
+    var html = '<div class="fc-dlegend"><p class="fc-dhead">2m &amp; 70cm: atmospheric ducting, Upstate SC</p>' +
+      '<p class="fc-keys"><span><span class="fc-key fc-duct-yes">Yes</span> trapping layer forecast (hours shown)</span>' +
+      '<span><span class="fc-key fc-duct-enh">No <small>Enh</small></span> Enhanced: signals bend a bit more than normal</span>' +
+      '<span><span class="fc-key fc-duct-no">No</span> neither</span></p>';
+    var any = false, notes = [];
+    days.forEach(function (x) {
+      var d = ductFcDay(x.date);
+      if (!d) return;
+      any = true;
+      if (d.ducting || d.enhanced) notes.push(fcDayLabel(x.date).wd + " " + (d.ducting ? "ducting " : "enhanced ") + ductFcWindows(d));
+    });
+    if (!any) html += '<p class="fc-dnote">The ducting forecast is unavailable right now.</p>';
+    else {
+      if (notes.length) html += '<p class="fc-dnote">' + esc(notes.join(" · ")) + ".</p>";
+      html += '<p class="fc-dnote">Same refractivity check as the live readout, run on each hour of the Open-Meteo forecast. A day is marked when the condition lasts at least ' +
+        (ductFc.min_hours || 2) + " hours (Eastern dates).</p>";
+    }
+    return html + "</div>";
+  }
+
   function loadDucting() {
-    return fetchJson("./data/ducting.json", 8000).then(function (j) {
+    var fcLoad = fetchJson("./data/ducting_forecast.json", 8000).then(function (j) { ductFc = j; }).catch(function () {});
+    return Promise.all([fcLoad, fetchJson("./data/ducting.json", 8000).then(function (j) {
       ductInfo = j; ductLoaded = true;
     }).catch(function () {
       ductLoaded = true;
       if (!ductFresh(ductInfo)) ductInfo = null;
-    });
+    })]);
   }
 
 
@@ -1008,9 +1056,8 @@
     }
     var perDay = fc.days.map(function (d) {
       /* No flare input for future days. */
-      /* 2m: same latitude-aware aurora threshold as today; 70cm stays line of sight. */
-      var a2 = d.kp != null && d.kp >= auroraKpMin(state.location) ? "aurora possible" : "line of sight";
-      return { d: d, bands: estimateBands(d.sfi, d.kp, null, { twoM: { dayL: a2, nightL: a2 }, uhf: { dayL: "line of sight", nightL: "line of sight" } }) };
+      /* 2m and 70cm cells show the daily ducting forecast; 2m aurora days are listed in the note below. */
+      return { d: d, bands: estimateBands(d.sfi, d.kp, null) };
     });
     var html = '<div class="fc-grid" style="grid-template-columns: minmax(max-content, 3.4fr) repeat(' + perDay.length + ', minmax(0, 1fr))">';
     html += '<span class="fc-corner"><span>day</span><span>night</span></span>';
@@ -1023,19 +1070,21 @@
       perDay.forEach(function (x) {
         var bb = x.bands[i];
         var l = fcDayLabel(x.d.date);
+        if (bb.los) { html += ductFcCell(b.name, x.d.date, l); return; }
         html += '<span class="fc-cell" title="' + esc(b.name + " · " + l.wd + " " + l.dm + " · day " + bb.dayL + ", night " + bb.nightL) + '">' +
           '<span class="fc-half ' + pillClass(bb.dayL) + '">' + (FC_SHORT[bb.dayL] || "?") + "</span>" +
           '<span class="fc-half ' + pillClass(bb.nightL) + '">' + (FC_SHORT[bb.nightL] || "?") + "</span></span>";
       });
     });
     html += "</div>";
-    html += '<p class="fc-legend"><b>E</b>xcellent · <b>G</b>ood · <b>F</b>air · <b>P</b>oor · <b>C</b>losed · <b>L</b>ine of sight · <b>A</b>urora possible. ' +
-      "Each cell: top half = day, bottom half = night.</p>";
+    html += '<p class="fc-legend"><b>E</b>xcellent · <b>G</b>ood · <b>F</b>air · <b>P</b>oor · <b>C</b>losed. ' +
+      "HF and CB cells: top half = day, bottom half = night.</p>";
+    html += ductFcLegend(fc.days);
     if (vhfNote) html += vhfNote;
     into.innerHTML = html;
     if (meta) {
       meta.textContent = "Forecast based on NOAA SWPC’s 27-day outlook" + (fc.issued ? " (issued " + fc.issued + ")" : "") +
-        ": each day’s predicted 10.7 cm flux and largest Kp, run through the same band estimate. Days are UTC dates. Outlooks are rough and can change.";
+        ": each day’s predicted 10.7 cm flux and largest Kp, run through the same band estimate. HF and CB days are UTC dates. Outlooks are rough and can change.";
     }
   }
 
@@ -1665,7 +1714,18 @@
     bind();
     registerSw();
     render();
-    refresh();
+    var first = refresh();
+    if (location.hash === "#check-area") {
+      /* Deep link from the RealAether home page: jump to the ZIP check once the cards above have filled in. */
+      var moved = false, stop = function () { moved = true; };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true, once: true }); });
+      var jump = function () { var c = $("check-area"); if (c && !moved) c.scrollIntoView(); };
+      var keep = setInterval(jump, 250);
+      var done = function () { jump(); setTimeout(function () { jump(); clearInterval(keep); }, 800); };
+      jump();
+      Promise.resolve(first).then(done, done);
+      setTimeout(done, 20000);
+    }
     setInterval(function () {
       if (!document.hidden) refresh();
     }, 5 * 60 * 1000);

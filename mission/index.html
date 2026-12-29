@@ -120,26 +120,32 @@ header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
 @media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3Ccircle cx='7' cy='8' r='1' fill='white' fill-opacity='0.9'/%3E%3Ccircle cx='25' cy='10' r='1.2' fill='white' fill-opacity='0.8'/%3E%3Ccircle cx='23' cy='24' r='0.9' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=20261229">
 </head>
-<body class="ra-bg">
+<body class="ra-bg ra-sub ra-doc">
+<a class="ra-skip" href="#ra-main">Skip to content</a>
   <header>
     <h1>Mission &amp; Updates
       <small>RealAether · Forged in the Aether · self-funded citizen science</small>
     </h1>
-    <nav>
-      <a href="../">← Weather</a>
-      <a href="../impact/">NEO</a>
-      <a href="../timeline/">Timeline</a>
-      <a href="../logger/">Quake Log</a>
-      <a href="../detector/">Detector</a>
-      <a href="../precession/">Precession</a>
-      <a class="here" href="./">Mission</a>
-      <a href="../space-weather/">Sun → Earth</a>
-      <a href="../guestbook/">Guestbook</a><a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
-    </nav>
+    <nav aria-label="Primary">
+    <a href="../">Weather</a>
+    <a href="../space-weather/">Sun → Earth</a>
+    <a href="../sky/">Sky</a>
+    <a href="../logger/">Quake Log</a>
+    <a href="../detector/">Detector</a>
+    <a href="../impact/">NEO</a>
+    <a href="../timeline/">Timeline</a>
+    <a href="../precession/">Precession</a>
+    <a href="./" class="here" aria-current="page">Mission</a>
+    <a href="../guestbook/">Guestbook</a>
+    <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
+  </nav>
   </header>
 
-  <main>
+  <main id="ra-main">
     <p class="lead" id="mission"><b>About this project: RealAether is a self-funded citizen-science notebook run on home hardware.</b>
       It's built by 3Th3R3al1 and Geebs on Raspberry Pi computers in South Carolina. We watch the sky, the Sun and the Earth,
       take popular space-weather ideas, and test them in public: rules and thresholds are fixed before we look (pre-registered),
@@ -193,6 +199,7 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
     <!-- UPDATES:START -->
     <ol class="timeline">
       <li class="day"><time datetime="2026-12-29">Dec 29, 2026</time><ul>
+        <li><span class="chip chip-site">Site</span> <b>A fresh look for RealAether, a home-page forecast, and a 5-day ducting outlook</b><span>Every page has a refreshed design: a calmer starfield background, clearer type, brighter secondary text, matching cards and charts, one consistent menu, and a fold-out menu on phones. All existing data and features are still here. The home page now shows a short version of our space-weather forecast (storm chance and expected peak Kp for three days, plus flare and aurora chances) and links to three new features. On Sky Companion, the 5-day grid for 2m and 70cm now gives a daily atmospheric ducting forecast for Upstate SC instead of the old line-of-sight mark, using the same refractivity check as the live readout. We also corrected the spelling of Stefan Burns&#x27;s name on the quake Method page and switched the Sun → Earth effects log to 24-hour time. <a href="../#forecast-now">See the home forecast</a> <a href="../sky/">Open Sky Companion</a></span></li>
         <li><span class="chip chip-project">Project</span> <b>Cosmic-ray detector: glitch correction and a rebuilt direction chart</b><span>We withdrew the earlier estimate that many grid-aligned tracks on the cosmic-ray detector were readout glitches. The apparent one-way fade came mostly from the sensor copying pixel values and from our code always picking the same side when two pixels tied. The old Glitch type is now shown as Aligned, and the 9 affected hits in the 115-hit test set have their original labels back. The direction chart was rebuilt to join split tracks, measure angles without that bias, use only tracks at least 9 pixels long, and compare against a simulation that includes the sensor&#x27;s effects. Across 753 tracks, a lean toward the sensor&#x27;s vertical axis remains (p = 0.003). It appears only in fainter tracks, while brighter tracks show no preferred direction (p = 0.77), which points to the sensor rather than the sky. We also retired the twice-daily retraining job that relied on the old glitch labels, and found no supported way to switch off the sensor&#x27;s built-in pixel correction. <a href="../detector/#directions">See track directions</a> <a href="../detector/#glitch-fix">Read the correction</a></span></li>
         <li><span class="chip chip-project">Project</span> <b>Cosmic-ray detector: a new track-shape breakdown</b><span>The Cosmic-Ray Detector page has a new Track shapes section. It sorts hits into straight muon-like streaks, bent electron-like tracks, dense alpha-like blobs, hot pixels, and other or unclear hits, with counts, hourly rates and a day-by-day chart. No hits were labeled by hand. The new model learned from shape rules calibrated on simulated particle tracks, and it matched those rules on 99% of about 2,100 events held back from training. That figure shows consistency with the rules, not confirmed particle identities. Building it also showed that copied pixel values in the sensor had exaggerated the earlier signs of readout glitches, so the new sorter counts only repeat-firing pixels as glitches. Before that, a retraining of the original classifier on the latest hits scored 73.9% against 74.8% for the current model on the same 115 test hits, so the current model stays in place for the existing Hit types panel. <a href="../detector/#track-shapes">See track shapes</a></span></li>
       </ul></li>
@@ -318,5 +325,6 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
     <a href="https://github.com/Geebs369/realaether">GitHub</a> ·
     <a href="../">AetherWeather</a> · <a href="../impact/">NEO Tracker</a> · <a href="../timeline/">Timeline</a> · <a href="../precession/">Precession Clock</a> · <a href="../logger/">Wind × Volcano &amp; Quake Log</a> · <a href="../detector/">Cosmic-Ray Detector</a> · <a href="../mission/">Mission &amp; Updates</a> · <a href="../guestbook/">Guestbook</a>
   </footer>
+<script src="../theme.js?v=20261229" defer></script>
 </body>
 </html>

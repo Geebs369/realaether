@@ -4,7 +4,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const get = (f) => fetch('data/' + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
   const pct = (x) => (x == null ? 'n/a' : (100 * x).toFixed(0) + '%');
-  const tick = { color: '#8d8aa0' }, grid = { color: 'rgba(255,255,255,.06)' };
+  const tick = { color: '#a3acc6' }, grid = { color: 'rgba(255,255,255,.06)' };
   const stats = (a) => a.map(([b, l]) => '<div class="stat"><b>' + esc(b) + '</b><span>' + esc(l) + '</span></div>').join('');
   const fail = (id, t) => () => { if ($(id)) $(id).textContent = t; };
 
@@ -29,7 +29,7 @@
       new Chart($('h2h-chart'), { type: 'bar', data: { labels: cs[0].yearly.map((y) => y[0]), datasets: cs.map((c, i) => ({
         label: HZ[c.horizon], data: c.yearly.map((y) => +(100 * y[1] / c.A.logloss).toFixed(3)), backgroundColor: i ? '#5ad1ff' : '#d4af37' })) },
         options: { responsive: true, maintainAspectRatio: false, animation: false,
-          scales: { x: { ticks: tick, grid: { display: false } }, y: { ticks: tick, grid, title: { display: true, text: '% log-loss gain of B over A', color: '#8d8aa0' } } },
+          scales: { x: { ticks: tick, grid: { display: false } }, y: { ticks: tick, grid, title: { display: true, text: '% log-loss gain of B over A', color: '#a3acc6' } } },
           plugins: { legend: { labels: { color: '#e6e3d6' } } } } });
     }
   }).catch(() => { $('h2h-table').querySelector('tbody').innerHTML = '<tr><td colspan="7">Results could not be loaded.</td></tr>'; });

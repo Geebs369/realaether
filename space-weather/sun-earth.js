@@ -5,13 +5,13 @@
   var DATA = BASE + 'data/sun_earth_log.json';
   var CDN = ['https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
              'https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js'];
-  var C = { grid: '#262a44', tick: '#8d8aa0', oulu: '#7ec8ff', tec: '#b28cff', tci: '#f3a65a', ao: '#8de0a8', f107: '#f3d36b',
+  var C = { grid: 'rgba(150,170,230,.14)', tick: '#a3acc6', oulu: '#7ec8ff', tec: '#b28cff', tci: '#f3a65a', ao: '#8de0a8', f107: '#f3d36b',
             kp: '#5ad1ff66', kp5: '#f3d36b', kp7: '#ff6b6b', m: '#ffa94d', x: '#ff4d6d', cme: '#ff7ad9', sep: '#5dff9d', dir: '#ffe066', ind: '#c39bff' };
   function $(id) { return document.getElementById(id); }
   function day(k) { return new Date(k.length <= 10 ? k + 'T12:00:00Z' : k.replace(/Z$/, '').slice(0, 16) + ':00Z'); }
   function et(d, withTime) {
     var o = { timeZone: 'America/New_York', month: 'short', day: 'numeric' };
-    if (withTime) { o.hour = 'numeric'; o.minute = '2-digit'; }
+    if (withTime) { o.hour = '2-digit'; o.minute = '2-digit'; o.hourCycle = 'h23'; }
     return d.toLocaleString('en-US', o) + (withTime ? ' ET' : '');
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -21,7 +21,7 @@
   function ensureChart() {
     var hasAd = !!document.querySelector('script[src*="chartjs-adapter"]');
     if (window.Chart && hasAd) return Promise.resolve();
-    return (window.Chart ? Promise.resolve() : load(CDN[0])).then(function () { return hasAd ? null : load(CDN[1]); });
+    return (window.Chart ? Promise.resolve() : load(CDN[0])).then(function () { if (window.raChartTheme) window.raChartTheme(); return hasAd ? null : load(CDN[1]); });
   }
   function pts(arr) { return (arr || []).map(function (r) { return { x: day(r[0]), y: r[1] }; }); }
   function lookup(arr, k) { for (var i = 0; i < (arr || []).length; i++) if (arr[i][0] === k) return arr[i][1]; return null; }

@@ -50,8 +50,8 @@
       if (chart) chart.destroy();
       chart = new Chart($('qchart'), { type: 'line', data: { labels: s.days.map(d => (d > 0 ? '+' : '') + d), datasets: ds },
         options: { responsive: true, maintainAspectRatio: false, animation: false,
-          scales: { x: { title: { display: true, text: 'days from trigger (day 0 = trigger day)', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } },
-                    y: { title: { display: true, text: 'declustered M4.5+ quakes per day', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } } },
+          scales: { x: { title: { display: true, text: 'days from trigger (day 0 = trigger day)', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } },
+                    y: { title: { display: true, text: 'declustered M4.5+ quakes per day', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } } },
           plugins: { legend: { labels: { color: '#e6e3d6', filter: (i) => i.text !== 'random low' } } } } });
       document.querySelectorAll('#qb-btns button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
     };
@@ -143,8 +143,8 @@
       if (chart) chart.destroy();
       chart = new Chart($('dchart'), { type: 'line', data: { labels: s.days.map(d => (d > 0 ? '+' : '') + d), datasets: ds },
         options: { responsive: true, maintainAspectRatio: false, animation: false,
-          scales: { x: { title: { display: true, text: 'days from trigger (day 0 = trigger day)', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } },
-                    y: { title: { display: true, text: 'declustered M4.5+ quakes per day', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } } },
+          scales: { x: { title: { display: true, text: 'days from trigger (day 0 = trigger day)', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } },
+                    y: { title: { display: true, text: 'declustered M4.5+ quakes per day', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } } },
           plugins: { legend: { labels: { color: '#e6e3d6', filter: (i) => i.text !== 'random low' } } } } });
       document.querySelectorAll('#dt-btns button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
     };

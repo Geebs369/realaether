@@ -141,26 +141,32 @@ header nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
 @media (max-width:700px){header{flex-direction:column;align-items:flex-start}header nav{gap:6px}header nav a{padding:5px 10px;font-size:12.5px}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3Ccircle cx='7' cy='8' r='1' fill='white' fill-opacity='0.9'/%3E%3Ccircle cx='25' cy='10' r='1.2' fill='white' fill-opacity='0.8'/%3E%3Ccircle cx='23' cy='24' r='0.9' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=20261229">
 </head>
-<body class="ra-bg">
+<body class="ra-bg ra-sub ra-doc">
+<a class="ra-skip" href="#ra-main">Skip to content</a>
   <header>
     <h1>The Precession Clock
       <small>RealAether · Earth's 25,800-year wobble, told by its pole stars</small>
     </h1>
-    <nav>
-      <a href="../">← Weather</a>
-      <a href="../impact/">NEO</a>
-      <a href="../timeline/">Timeline</a>
-      <a href="../logger/">Quake Log</a>
-      <a href="../detector/">Detector</a>
-      <a class="here" href="./">Precession</a>
-      <a href="../mission/">Mission</a>
-      <a href="../space-weather/">Sun → Earth</a>
-      <a href="../guestbook/">Guestbook</a><a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
-    </nav>
+    <nav aria-label="Primary">
+    <a href="../">Weather</a>
+    <a href="../space-weather/">Sun → Earth</a>
+    <a href="../sky/">Sky</a>
+    <a href="../logger/">Quake Log</a>
+    <a href="../detector/">Detector</a>
+    <a href="../impact/">NEO</a>
+    <a href="../timeline/">Timeline</a>
+    <a href="./" class="here" aria-current="page">Precession</a>
+    <a href="../mission/">Mission</a>
+    <a href="../guestbook/">Guestbook</a>
+    <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
+  </nav>
   </header>
 
-  <main>
+  <main id="ra-main">
     <p class="lead"><b>Earth's spin axis wobbles like a spinning top.</b> The Sun and Moon pull on the bulge around Earth's equator,
       trying to stand the tilted planet upright. Because Earth is spinning, it doesn't straighten; instead the axis slowly swings around
       in a cone. The north celestial pole, the point the axis aims at, traces a circle about <b>47° across</b> (radius ≈ <span id="k-obl">23.4</span>°)
@@ -273,5 +279,6 @@ header nav a,header nav select{margin:0;white-space:nowrap;flex:0 0 auto}
     <a href="../">AetherWeather</a> · <a href="../impact/">NEO Tracker</a> · <a href="../timeline/">Timeline</a> · <a href="../precession/">Precession Clock</a> · <a href="../logger/">Wind × Volcano &amp; Quake Log</a> · <a href="../detector/">Cosmic-Ray Detector</a> · <a href="../mission/">Mission &amp; Updates</a> · <a href="../guestbook/">Guestbook</a>
   </footer>
   <script src="clock.js"></script>
+<script src="../theme.js?v=20261229" defer></script>
 </body>
 </html>

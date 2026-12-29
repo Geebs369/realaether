@@ -136,8 +136,8 @@
         { type: 'scatter', label: 'M6+ earthquake', data: qPts, pointStyle: 'circle', pointRadius: qPts.map(p => 4 + (p.q.mag - 6) * 4), backgroundColor: '#ff5a5acc', borderColor: '#000' },
       ] },
       options: { responsive: true, maintainAspectRatio: false, animation: false,
-        scales: { x: { type: 'time', min: lo, adapters: { date: {} }, time: { tooltipFormat: 'MMM d HH:mm', displayFormats: { hour: 'HH:mm', day: 'MMM d' } }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } },
-                  y: { min: 200, max: ymax, title: { display: true, text: 'km/s', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } } },
+        scales: { x: { type: 'time', min: lo, adapters: { date: {} }, time: { tooltipFormat: 'MMM d HH:mm', displayFormats: { hour: 'HH:mm', day: 'MMM d' } }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } },
+                  y: { min: 200, max: ymax, title: { display: true, text: 'km/s', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } } },
         plugins: { legend: { labels: { color: '#e6e3d6', filter: (i, d) => (d.datasets[i.datasetIndex].data || []).length > 0 } }, tooltip: { callbacks: {
           title: (it) => fmt(it[0].raw.x / 1000) + ' ET',
           label: (it) => it.raw.e ? (it.raw.e.kind === 'arrival' ? `CME / shock arrival at Earth (${it.raw.e.note})` : it.raw.e.kind === 'xflare' ? `${it.raw.e.cls} flare` : 'Solar proton event')

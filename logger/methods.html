@@ -25,26 +25,33 @@
     .sx-box{height:250px}
     @media (max-width:600px){#sx-table td,#h2h-table td{white-space:normal}#sx-table td,#sx-table th,#h2h-table td,#h2h-table th{padding:6px 5px;font-size:12px}#sx-table th:nth-child(5),#sx-table td:nth-child(5),#h2h-table:not([data-full]) th:nth-child(4),#h2h-table:not([data-full]) td:nth-child(4){display:none}}
   </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3Ccircle cx='7' cy='8' r='1' fill='white' fill-opacity='0.9'/%3E%3Ccircle cx='25' cy='10' r='1.2' fill='white' fill-opacity='0.8'/%3E%3Ccircle cx='23' cy='24' r='0.9' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=20261229">
 </head>
-<body class="ra-bg">
+<body class="ra-bg ra-sub ra-grid">
+<a class="ra-skip" href="#ra-main">Skip to content</a>
   <header>
     <h1>Log Method
       <small>RealAether · Forged in the Aether · NOAA SWPC solar wind next to USGS volcano alerts</small>
     </h1>
-    <nav>
-      <a href="./">← Back to the log</a>
-      <a href="../">AetherWeather</a>
-      <a href="../impact/">NEO</a>
-      <a href="../timeline/">Timeline</a>
-      <a class="here" href="methods.html" aria-current="page">Method</a>
-      <a href="../precession/">Precession</a>
-      <a href="../mission/">Mission</a>
-      <a href="../space-weather/">Sun → Earth</a>
-      <a href="../guestbook/">Guestbook</a><a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
-    </nav>
+    <nav aria-label="Primary">
+    <a href="../">Weather</a>
+    <a href="../space-weather/">Sun → Earth</a>
+    <a href="../sky/">Sky</a>
+    <a href="./">← Back to the log</a>
+    <a href="methods.html" class="here" aria-current="page">Method</a>
+    <a href="../detector/">Detector</a>
+    <a href="../impact/">NEO</a>
+    <a href="../timeline/">Timeline</a>
+    <a href="../precession/">Precession</a>
+    <a href="../mission/">Mission</a>
+    <a href="../guestbook/">Guestbook</a>
+    <a class="support-top" href="https://ko-fi.com/realaether" target="_blank" rel="noopener">&#9733; Support</a>
+  </nav>
   </header>
 
-  <main>
+  <main id="ra-main">
     <section class="card span12">
       <p class="proof-note"><b>Testing, not proof.</b> The rules below were fixed before the results came in, so they can't be tuned
         to make a pattern appear. A spike match only means two things happened within 48 hours of each other. Lulls are flagged in the 0–48 hour and 2–7 day windows after the lull. Earthquakes are tested both ways, plus 20-year historical tests of upticks and downticks.</p>
@@ -113,7 +120,7 @@
         The p-value is the share of random shifts that give at least the observed count. The main test, chosen before running anything, is declustered M4.5+ quakes after solar wind spikes.
         The other 11 rows (raw counts, M6+, seismic energy, storms, southward IMF) are side tests; with 12 tests, a single p below 0.05 is expected by luck about half the time,
         so the bar for "worth a closer look" is p &lt; 0.0042 (Bonferroni). Seismic energy uses log₁₀E = 1.5M + 4.8 (joules) and is dominated by a few giant quakes.</p>
-      <p class="note"><b>Where the idea comes from:</b> the claim that solar wind (especially high-speed streams from coronal holes) triggers large earthquakes is popularized by space-weather commentator Stephen Burns, among others; here we test it.</p>
+      <p class="note"><b>Where the idea comes from:</b> the claim that solar wind (especially high-speed streams from coronal holes) triggers large earthquakes is popularized by space-weather commentator Stefan Burns, among others; here we test it.</p>
       <p class="note"><b>Context:</b> large studies have looked for links between earthquakes and solar or geomagnetic activity and found no robust, repeatable effect.
         For example, a USGS-led study of the global catalog found no statistically significant solar-terrestrial triggering of earthquakes (<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50211" rel="noopener">Love &amp; Thomas 2013, <i>Geophysical Research Letters</i></a>).
         The few positive reports have not held up under independent tests with declustered catalogs. Our test is a public check, not new physics.</p>
@@ -220,7 +227,7 @@
     </section>
 
     <section class="card span12" id="quakes-20y">
-      <p class="proof-note"><b>Do solar wind spikes come before more earthquakes? Our 20-year test says no.</b> This idea is popularized by space-weather commentator Stephen Burns, among others; here we test it.
+      <p class="proof-note"><b>Do solar wind spikes come before more earthquakes? Our 20-year test says no.</b> This idea is popularized by space-weather commentator Stefan Burns, among others; here we test it.
         Mainstream seismology has found no robust link between space weather and earthquakes (for example <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50211" rel="noopener">Love &amp; Thomas 2013, <i>Geophysical Research Letters</i></a>).
         We test it anyway, in the open, with rules fixed before looking. Big quakes are followed by many aftershocks, so we count quakes two ways:
         <b>raw</b> (every M4.5+ quake) and <b>declustered</b> (aftershocks and foreshocks removed with the standard Gardner–Knopoff windows).
@@ -434,10 +441,11 @@
   </footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-  <script src="quakes.js"></script>
-  <script src="space.js"></script>
-  <script src="studies.js?v=20261228"></script>
-  <script src="extras.js?v=20261228"></script>
-  <script src="moon.js"></script>
+<script src="../theme.js?v=20261229"></script>
+  <script src="quakes.js?v=20261229"></script>
+  <script src="space.js?v=20261229"></script>
+  <script src="studies.js?v=20261229"></script>
+  <script src="extras.js?v=20261229"></script>
+  <script src="moon.js?v=20261229"></script>
 </body>
 </html>

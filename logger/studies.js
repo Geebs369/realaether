@@ -30,7 +30,7 @@
 
   // Daily lunar / tide track from the nightly scorecard, with M6+ quakes and USGS volcano alert changes
   (function () {
-    const tick = { color: '#8d8aa0' }, grid = { color: 'rgba(255,255,255,.06)' };
+    const tick = { color: '#a3acc6' }, grid = { color: 'rgba(255,255,255,.06)' };
     const phaseName = (a) => a < 1.85 || a > 27.7 ? 'New moon' : a < 5.5 ? 'Waxing crescent' : a < 9.2 ? 'First quarter' : a < 12.9 ? 'Waxing gibbous' : a < 16.6 ? 'Full moon' : a < 20.3 ? 'Waning gibbous' : a < 24 ? 'Last quarter' : 'Waning crescent';
     Promise.all([fetch('data/scorecard.json').then((r) => r.json()), fetch('data/volcano_changes.csv').then((r) => r.text()).catch(() => '')]).then(([d, vc]) => {
       const days = d.days.filter((x) => x.tide_index != null);
@@ -55,8 +55,8 @@
         { type: 'line', label: 'USGS volcano alert-level change', data: eru, showLine: false, pointStyle: 'star', pointRadius: 8, backgroundColor: '#ffffff', borderColor: '#ffffff' }] },
         options: { responsive: true, maintainAspectRatio: false, animation: false,
           scales: { x: { type: 'time', time: { unit: 'week', tooltipFormat: 'MMM d, yyyy' }, ticks: tick, grid },
-            y: { min: 0, max: 130, title: { display: true, text: 'illumination % / tidal index', color: '#8d8aa0' }, ticks: tick, grid },
-            q: { position: 'right', min: 0, suggestedMax: 6, title: { display: true, text: 'M6+ quakes per day', color: '#8d8aa0' }, ticks: { ...tick, precision: 0 }, grid: { display: false } } },
+            y: { min: 0, max: 130, title: { display: true, text: 'illumination % / tidal index', color: '#a3acc6' }, ticks: tick, grid },
+            q: { position: 'right', min: 0, suggestedMax: 6, title: { display: true, text: 'M6+ quakes per day', color: '#a3acc6' }, ticks: { ...tick, precision: 0 }, grid: { display: false } } },
           plugins: { legend: { labels: { color: '#e6e3d6' } }, tooltip: { callbacks: { label: (it) => it.raw && it.raw.name ? `${it.raw.name}: alert ${it.raw.dir}` : `${it.dataset.label}: ${it.raw && it.raw.y != null ? it.raw.y : ''}` } } } } });
       document.getElementById('mt-note').textContent = `Each night the home-lab scorecard now also logs the Moon: illumination, age, Earth-Moon distance (perigee and apogee days marked), and a tidal index that combines the Moon and the Sun, scaled so 100 is a spring tide at average distance and about 37 is a neap tide. Over this ${days.length}-day record, M6+ quakes per day were ${avg(spring).toFixed(2)} on strong-tide days (${spring.length} days) and ${avg(other).toFixed(2)} on the others (${other.length} days). That is far too short to say anything; the long-run phase test on the method page is the one to read. White stars mark USGS volcano alert-level changes. Moon values are computed with a low-precision series (about 0.3 degrees) at 12:00 UTC each day.`;
     }).catch(() => { const n = document.getElementById('mt-note'); if (n) n.textContent = 'Lunar track could not be loaded.'; });

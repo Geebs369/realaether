@@ -63,8 +63,8 @@
       { label: 'M7+', data: M.map(m => ({ x: m.alarm_time_fraction, y: m.miss_rate, w: m.window_h })), backgroundColor: '#f3d36b', borderColor: '#000', pointRadius: M.map(m => m.window_h === 48 ? 8 : 5), showLine: true, borderWidth: 1 },
       { label: 'M6+', data: M6.map(m => ({ x: m.alarm_time_fraction, y: m.miss_rate, w: m.window_h })), backgroundColor: '#5ad1ff', borderColor: '#000', pointRadius: M6.map(m => m.window_h === 48 ? 7 : 4), showLine: true, borderWidth: 1 },
     ] }, options: { responsive: true, maintainAspectRatio: false, animation: false,
-      scales: { x: { min: 0, max: 1, title: { display: true, text: 'share of time on watch', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } },
-                y: { min: 0, max: 1, title: { display: true, text: 'share of quakes missed', color: '#8d8aa0' }, ticks: { color: '#8d8aa0' }, grid: { color: '#262a44' } } },
+      scales: { x: { min: 0, max: 1, title: { display: true, text: 'share of time on watch', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } },
+                y: { min: 0, max: 1, title: { display: true, text: 'share of quakes missed', color: '#a3acc6' }, ticks: { color: '#a3acc6' }, grid: { color: 'rgba(150,170,230,.14)' } } },
       plugins: { legend: { labels: { color: '#e6e3d6' } }, tooltip: { callbacks: { label: (it) => it.raw.w ? `${it.raw.w} h watch: on ${pc(it.raw.x)} of the time, missed ${pc(it.raw.y)}` : '' } } } } });
   }).catch(e => { $('sp-foot').textContent = 'Could not load the 20-year results: ' + e; });
 

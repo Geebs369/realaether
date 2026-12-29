@@ -10,7 +10,7 @@
     const sl = 280.460 + 36000.771 * T + 1.915 * Math.sin(rad(M)) + 0.020 * Math.sin(rad(2 * M));
     return rad(((ml - sl) % 360 + 360) % 360);
   }
-  const grid = { color: '#262a44' }, tick = { color: '#8d8aa0' };
+  const grid = { color: '#262a44' }, tick = { color: '#a3acc6' };
   fetch('data/moon_phase.json').then((r) => r.json()).then((d) => {
     const names = Object.keys(d.tests);
     document.querySelector('#mn-table tbody').innerHTML = names.map((n) => { const t = d.tests[n];
@@ -28,7 +28,7 @@
                   { type: 'line', label: '', data: bins.map(() => 1 - 2 * sd), borderColor: '#5ad1ff66', pointRadius: 0, borderWidth: 1 }];
       if (chart) chart.destroy();
       chart = new Chart(ctx, { data: { labels, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, animation: false,
-        scales: { x: { ticks: tick, grid }, y: { min: 0, title: { display: true, text: 'rate / average', color: '#8d8aa0' }, ticks: tick, grid } },
+        scales: { x: { ticks: tick, grid }, y: { min: 0, title: { display: true, text: 'rate / average', color: '#a3acc6' }, ticks: tick, grid } },
         plugins: { legend: { labels: { color: '#e6e3d6', filter: (i) => i.text !== '' } } } } });
     }
     names.forEach((n) => { const b = document.createElement('button'); b.textContent = n; b.dataset.n = n; b.onclick = () => show(n); btns.appendChild(b); });
