@@ -631,3 +631,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-29T08:59:11Z,1798534751,4.6,mb,35.0,49.211,155.588,"167 km SSW of Severo-Kuril’sk, Russia",us7000u96k,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u96k
 2026-12-29T13:17:41Z,1798550261,5.3,mww,10.0,-21.376,-174.494,"48 km E of ‘Ohonua, Tonga",us7000u97g,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97g
 2026-12-29T16:03:36Z,1798560216,4.5,mb,10.0,27.416,142.87,"Bonin Islands, Japan region",us7000u97x,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97x
+2026-12-29T17:01:53Z,1798563713,5.0,mb,77.2,-10.659,164.856,"103 km W of Lata, Solomon Islands",us7000u983,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u983
