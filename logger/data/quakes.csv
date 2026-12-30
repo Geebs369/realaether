@@ -644,4 +644,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-30T18:23:02Z,1798654982,4.8,mb,10.0,-17.577,-172.096,"232 km ENE of Neiafu, Tonga",us7000u9ec,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ec
 2026-12-30T19:56:50Z,1798660610,5.1,mb,10.0,-12.675,88.286,South Indian Ocean,us7000u9ey,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ey
 2026-12-30T20:25:18Z,1798662318,5.4,mww,105.9,-15.397,-173.679,"62 km NNE of Hihifo, Tonga",us7000u9f6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9f6
+2026-12-30T20:41:46Z,1798663306,4.5,mb,72.8,18.059,-99.496,"5 km N of Ahuehuepan, Mexico",us7000u9fb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9fb
 2026-12-30T21:24:59Z,1798665899,4.6,mb,10.0,-0.172,-18.19,central Mid-Atlantic Ridge,us7000u9fv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9fv
