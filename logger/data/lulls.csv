@@ -12,3 +12,4 @@ start_utc,start_unix,kind,speed_kms,dV_24h,density_pcc,pdyn_nPa,dP_24h,charge_me
 2026-12-24T21:00:00Z,1798146000,pdyn_drop,629.8,105.5,2.25,1.49,-2.003,,no,,dP_24h<=-1.4212nPa,no,12,0,0,no,complete,no,30,0,2,,in_progress
 2026-12-25T23:00:00Z,1798239600,speed_drop,549.3,-104.6,1.17,0.59,,423.9,no,,dV_24h<=-100,no,18,0,0,no,complete,no,16,0,2,,in_progress
 2026-12-26T00:00:00Z,1798243200,storm_end,548.1,,,,,,no,1.0,Kp>=5 then Kp<=2,no,18,0,0,no,complete,no,16,0,2,,in_progress
+2026-12-30T07:00:00Z,1798614000,pdyn_drop,580.4,64.4,3.56,2.003,-1.528,,no,,dP_24h<=-1.4212nPa,no,0,0,0,,in_progress,no,0,0,0,,pending
