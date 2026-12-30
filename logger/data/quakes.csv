@@ -634,3 +634,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-29T17:01:53Z,1798563713,5.0,mb,77.2,-10.659,164.856,"103 km W of Lata, Solomon Islands",us7000u983,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u983
 2026-12-29T23:12:44Z,1798585964,4.9,mb,10.0,-60.718,-25.935,South Sandwich Islands region,us7000u99t,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u99t
 2026-12-30T02:14:09Z,1798596849,5.1,mww,10.3,40.719,140.819,"13 km SSE of Aomori, Japan",us7000u9ah,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ah
+2026-12-30T03:48:10Z,1798602490,5.0,mww,10.0,-40.974,-86.188,West Chile Rise,us7000u9an,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9an
