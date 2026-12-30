@@ -643,3 +643,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-30T15:26:58Z,1798644418,4.6,mb,52.6,34.978,23.664,"28 km S of Palaióchora, Greece",us7000u9df,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9df
 2026-12-30T18:23:02Z,1798654982,4.8,mb,10.0,-17.577,-172.096,"232 km ENE of Neiafu, Tonga",us7000u9ec,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ec
 2026-12-30T19:56:50Z,1798660610,5.1,mb,10.0,-12.675,88.286,South Indian Ocean,us7000u9ey,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ey
+2026-12-30T20:25:18Z,1798662318,5.4,mww,105.9,-15.397,-173.679,"62 km NNE of Hihifo, Tonga",us7000u9f6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9f6
