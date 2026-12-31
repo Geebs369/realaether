@@ -653,3 +653,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-31T06:44:19Z,1798699459,4.7,mb,10.0,16.046,-90.253,"23 km ESE of Flor de Cacao, Mexico",us7000u9k0,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9k0
 2026-12-31T11:37:04Z,1798717024,5.1,mb,25.6,-2.175,138.083,"248 km ESE of Biak, Indonesia",us7000u9kz,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9kz
 2026-12-31T13:02:45Z,1798722165,4.7,mb,10.0,37.793,19.781,"73 km SW of Lixoúri, Greece",us7000u9l8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9l8
+2026-12-31T22:47:42Z,1798757262,4.8,mb,72.8,-16.813,167.868,"92 km SSE of Lakatoro, Vanuatu",us7000u9p8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9p8
