@@ -649,3 +649,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-31T00:36:12Z,1798677372,4.6,mb,626.0,-17.959,-178.105,"273 km E of Levuka, Fiji",us7000u9hn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hn
 2026-12-31T02:06:04Z,1798682764,4.5,mb,10.0,-31.291,58.383,Southwest Indian Ridge,us7000u9hu,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hu
 2026-12-31T02:17:00Z,1798683420,6.0,mww,67.0,-9.419,111.826,"144 km S of Boyolangu, Indonesia",us7000u9hv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hv
+2026-12-31T04:49:38Z,1798692578,4.6,mb,10.0,36.693,21.633,"15 km SSW of Methóni, Greece",us7000u9jb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9jb
+2026-12-31T06:44:19Z,1798699459,4.7,mb,10.0,16.046,-90.253,"23 km ESE of Flor de Cacao, Mexico",us7000u9k0,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9k0
