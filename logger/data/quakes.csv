@@ -646,3 +646,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-30T20:25:18Z,1798662318,5.4,mww,105.9,-15.397,-173.679,"62 km NNE of Hihifo, Tonga",us7000u9f6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9f6
 2026-12-30T20:41:46Z,1798663306,4.5,mb,72.8,18.059,-99.496,"5 km N of Ahuehuepan, Mexico",us7000u9fb,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9fb
 2026-12-30T21:24:59Z,1798665899,4.6,mb,10.0,-0.172,-18.19,central Mid-Atlantic Ridge,us7000u9fv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9fv
+2026-12-31T00:36:12Z,1798677372,4.6,mb,626.0,-17.959,-178.105,"273 km E of Levuka, Fiji",us7000u9hn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hn
+2026-12-31T02:06:04Z,1798682764,4.5,mb,10.0,-31.291,58.383,Southwest Indian Ridge,us7000u9hu,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hu
+2026-12-31T02:17:00Z,1798683420,6.1,mww,72.1,-9.437,111.874,"145 km S of Boyolangu, Indonesia",us7000u9hv,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hv
