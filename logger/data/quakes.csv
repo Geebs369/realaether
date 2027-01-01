@@ -664,3 +664,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2027-01-01T19:43:41Z,1798832621,4.5,mb,74.5,52.26,159.218,"92 km SE of Vilyuchinsk, Russia",us7000u9sx,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9sx
 2027-01-01T19:55:14Z,1798833314,4.5,mb,82.2,-36.546,-71.843,"9 km N of Coihueco, Chile",us7000u9sy,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9sy
 2027-01-01T20:35:32Z,1798835732,5.2,mb,10.0,-20.778,-173.891,"117 km SSE of Pangai, Tonga",us7000u9t0,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t0
+2027-01-01T21:16:51Z,1798838211,4.5,mb,142.3,6.914,-73.018,"8 km SSE of Piedecuesta, Colombia",us7000u9t8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t8
