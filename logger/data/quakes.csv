@@ -665,3 +665,5 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2027-01-01T19:55:14Z,1798833314,4.5,mb,82.2,-36.546,-71.843,"9 km N of Coihueco, Chile",us7000u9sy,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9sy
 2027-01-01T20:35:32Z,1798835732,5.2,mb,10.0,-20.778,-173.891,"117 km SSE of Pangai, Tonga",us7000u9t0,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t0
 2027-01-01T21:16:51Z,1798838211,4.5,mb,142.3,6.914,-73.018,"8 km SSE of Piedecuesta, Colombia",us7000u9t8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t8
+2027-01-01T21:47:52Z,1798840072,4.9,mb,10.0,35.458,99.462,"202 km NW of Oula Xiuma, China",us7000u9td,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9td
+2027-01-01T22:43:36Z,1798843416,5.4,mww,65.1,-10.152,161.102,"95 km WNW of Kirakira, Solomon Islands",us7000u9tn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tn
