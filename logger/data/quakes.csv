@@ -656,3 +656,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-31T22:47:42Z,1798757262,4.8,mb,72.8,-16.813,167.868,"92 km SSE of Lakatoro, Vanuatu",us7000u9p8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9p8
 2027-01-01T06:44:49Z,1798785889,5.1,mb,10.0,-57.375,157.412,Macquarie Island region,us7000u9qg,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9qg
 2027-01-01T06:54:15Z,1798786455,5.0,mb,10.0,-22.959,172.762,southeast of the Loyalty Islands,us7000u9qi,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9qi
+2027-01-01T08:21:52Z,1798791712,4.6,mb,483.2,-20.317,-177.601,"257 km WNW of Houma, Tonga",us7000u9qy,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9qy
