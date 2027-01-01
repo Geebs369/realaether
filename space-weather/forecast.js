@@ -49,12 +49,17 @@ function render(J){
   if(A&&Date.parse(A.d+'T09:00:00Z')>now){
     var lvl=A.aur<.02?'Very unlikely':A.aur<.1?'Unlikely':A.aur<.3?'Worth a look to the north':'Possible, head somewhere dark';
     h+='<div class="fc-box"><h4>Aurora chance, Boiling Springs, SC</h4><p class="fc-sub">'+win(A.d,9)+'</p><div class="fc-big">'+pct(A.aur)+'</div>'+bar(A.aur)+row('',lvl).replace('<span></span> ','')+row('Typical night',(J.clim.aur*100).toFixed(1)+'%, clouds not included')+conf(A===G.days[0]?'Good on average, rough on big nights':'Low this far ahead')+'</div>';
+  } else if(G&&G.days.length){
+    // No upcoming aurora night in the latest issue (forecast delayed): keep showing the last issued aurora chance.
+    var L=G.days[Math.min(1,G.days.length-1)];
+    var ll=L.aur<.02?'Very unlikely':L.aur<.1?'Unlikely':L.aur<.3?'Worth a look to the north':'Possible, head somewhere dark';
+    h+='<div class="fc-box"><h4>Aurora chance, Boiling Springs, SC</h4><p class="fc-sub">'+win(L.d,9)+' (last issued forecast; next update delayed)</p><div class="fc-big">'+pct(L.aur)+'</div>'+bar(L.aur)+row('',ll).replace('<span></span> ','')+row('Typical night',(J.clim.aur*100).toFixed(1)+'%, clouds not included')+'</div>';
   } else h+='<div class="fc-box"><h4>Aurora chance, Boiling Springs, SC</h4><p class="fc-sub">Next forecast arrives in the early evening, Eastern time.</p></div>';
   if(F&&now-Date.parse(F.d+'T00:00:00Z')<32*36e5){
     h+='<div class="fc-box"><h4>M-class or stronger flare</h4><p class="fc-sub">'+win(F.d)+'</p><div class="fc-big">'+pct(F.m)+'</div>'+bar(F.m)+row('X-class flare',pct(F.x)+' (low-confidence estimate)')+(F.nm!=null?row('NOAA says',pct(F.nm)+', X-class '+pct(F.nx)):'')+conf('Good, similar to NOAA')+'</div>';
   } else h+='<div class="fc-box"><h4>M-class or stronger flare</h4><p class="fc-sub">The flare forecast is being updated.</p></div>';
   h+='</div>';
-  if(G) h+='<p class="se-fine">Issued '+when(G.issued)+'. '+(G.blend?'The storm forecast combines our model with NOAA\'s daily outlook.':'NOAA\'s outlook was unavailable, so today\'s storm forecast uses our model alone.')+'</p>';
+  if(G) h+='<p class="se-fine">Issued '+when(G.issued)+'. '+(G.blend?'The storm forecast combines our model with NOAA\'s daily outlook.':'NOAA\'s outlook was unavailable, so today\'s storm forecast uses our model alone.')+(J.kp_source?' Kp source: '+J.kp_source+'.':'')+'</p>';
 
   h+='<h4 class="fc-h">Forecast vs. what happened</h4>';
   var L=J.live;

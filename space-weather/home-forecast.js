@@ -26,9 +26,13 @@
     else h += cell('Flare chance', 'Updating', null, 'Check back soon', 1);
     var A = G && G.days.slice(0, 2).find(function (e) { return Date.parse(e.d + 'T09:00:00Z') > now; });
     if (A) h += cell('Aurora chance', win(A.d), A.aur, (A.aur < .02 ? 'Very unlikely' : A.aur < .1 ? 'Unlikely' : A.aur < .3 ? 'Worth a look north' : 'Possible') + '<br>Boiling Springs, SC', 1);
-    else h += cell('Aurora chance', 'Updating', null, 'Next forecast early evening', 1);
+    else if (G && G.days.length) {
+      // No upcoming aurora night in the latest issue (forecast delayed): keep showing the last issued aurora chance.
+      var L = G.days[Math.min(1, G.days.length - 1)];
+      h += cell('Aurora chance', win(L.d), L.aur, 'Last issued forecast<br>Next update delayed', 1);
+    } else h += cell('Aurora chance', 'Updating', null, 'Next forecast early evening', 1);
     grid.innerHTML = h;
     var iss = G && G.issued ? ' Issued ' + fmt(new Date(G.issued), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' ET.' : '';
-    note.textContent = 'Experimental model. Storm = G1 or stronger. Each time is the start of the window, in ET (24 hours; 9 hours for aurora).' + iss;
+    note.textContent = 'Experimental model. Storm = G1 or stronger. Each time is the start of the window, in ET (24 hours; 9 hours for aurora).' + iss + (J.kp_source ? ' Kp source: ' + J.kp_source + '.' : '');
   }).catch(function () {});
 })();
