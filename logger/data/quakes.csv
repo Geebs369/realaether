@@ -638,6 +638,7 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2026-12-30T02:14:09Z,1798596849,5.1,mww,10.3,40.719,140.819,"13 km SSE of Aomori, Japan",us7000u9ah,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ah
 2026-12-30T03:48:10Z,1798602490,5.0,mww,10.0,-40.974,-86.188,West Chile Rise,us7000u9an,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9an
 2026-12-30T04:22:47Z,1798604567,5.1,mww,10.0,-11.523,165.694,"88 km S of Lata, Solomon Islands",us7000u9ay,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ay
+2026-12-30T09:09:54Z,1798621794,4.5,mb,10.0,-40.743,-85.728,West Chile Rise,us7000u9rh,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9rh
 2026-12-30T13:08:41Z,1798636121,6.0,mww,186.9,-23.981,-66.74,"50 km WNW of San Antonio de los Cobres, Argentina",us7000u9d2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2
 2026-12-30T14:11:07Z,1798639867,4.6,mb,78.4,9.388,126.187,"11 km N of Cortes, Philippines",us7000u9d9,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d9
 2026-12-30T15:26:58Z,1798644418,4.6,mb,52.6,34.978,23.664,"28 km S of Palaióchora, Greece",us7000u9df,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9df
