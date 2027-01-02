@@ -670,3 +670,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2027-01-01T23:45:11Z,1798847111,4.9,mb,10.0,28.992,105.086,"19 km NNE of Nanxi, China",us7000u9tz,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tz
 2027-01-02T04:35:58Z,1798864558,5.1,mb,10.0,-31.274,58.47,Southwest Indian Ridge,us7000u9uc,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9uc
 2027-01-02T05:03:53Z,1798866233,4.6,mb,10.0,6.197,-82.706,"203 km S of Burica, Panama",us7000u9ue,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ue
+2027-01-02T08:48:07Z,1798879687,4.6,mb,10.0,-31.134,58.465,Southwest Indian Ridge,us7000u9v2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9v2
