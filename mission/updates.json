@@ -1,340 +1,346 @@
 {
-  "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
-  "updates": [
+ "_how_to_add": "Add a new object at the TOP of 'updates' (newest first) or of 'equipment_changes', then run: python3 build_updates.py index.html. Dates are YYYY-MM-DD (US Eastern). 'when' is optional display text, e.g. 'Nov 18-19'. tag is one of: tracker, log, ai, site, support, privacy, hardware, project. Real events only.",
+ "updates": [
+  {
+   "date": "2027-01-02",
+   "tag": "models",
+   "title": "Retrained detector classifiers on corrected labels and refreshed storm-forecast weights",
+   "text": "Retrained all three live RealAether models on full current data and deployed only those that beat their predecessors on held-out tests. The cosmic-ray hit classifier (v6) now uses four clean classes with the retired artifact label removed, lifting accuracy on the frozen 115-hit benchmark from 68.7% to 75.7% (macro-F1 0.618 to 0.699). The track-shape classifier (s3) retrained on 11,368 clean events, raising held-out balanced accuracy from 94.0% to 95.5% and macro-F1 from 0.939 to 0.947. The space-weather forecaster refreshed through Jan 1 with tuned regularization, improving walk-forward skill on X-class flares (BSS 0.077 to 0.090), aurora (0.228 to 0.232), and M-class flares (0.434 to 0.435), and published scorecard JSON was compacted with rounded precision."
+  },
+  {
+   "date": "2026-12-29",
+   "tag": "site",
+   "title": "A fresh look for RealAether, a home-page forecast, and a 5-day ducting outlook",
+   "text": "Every page has a refreshed design: a calmer starfield background, clearer type, brighter secondary text, matching cards and charts, one consistent menu, and a fold-out menu on phones. All existing data and features are still here. The home page now shows a short version of our space-weather forecast (storm chance and expected peak Kp for three days, plus flare and aurora chances) and links to three new features. On Sky Companion, the 5-day grid for 2m and 70cm now gives a daily atmospheric ducting forecast for Upstate SC instead of the old line-of-sight mark, using the same refractivity check as the live readout. We also corrected the spelling of Stefan Burns's name on the quake Method page and switched the Sun \u2192 Earth effects log to 24-hour time.",
+   "links": [
     {
-      "date": "2026-12-29",
-      "tag": "site",
-      "title": "A fresh look for RealAether, a home-page forecast, and a 5-day ducting outlook",
-      "text": "Every page has a refreshed design: a calmer starfield background, clearer type, brighter secondary text, matching cards and charts, one consistent menu, and a fold-out menu on phones. All existing data and features are still here. The home page now shows a short version of our space-weather forecast (storm chance and expected peak Kp for three days, plus flare and aurora chances) and links to three new features. On Sky Companion, the 5-day grid for 2m and 70cm now gives a daily atmospheric ducting forecast for Upstate SC instead of the old line-of-sight mark, using the same refractivity check as the live readout. We also corrected the spelling of Stefan Burns's name on the quake Method page and switched the Sun → Earth effects log to 24-hour time.",
-      "links": [
-        {
-          "href": "../#forecast-now",
-          "label": "See the home forecast"
-        },
-        {
-          "href": "../sky/",
-          "label": "Open Sky Companion"
-        }
-      ]
+     "href": "../#forecast-now",
+     "label": "See the home forecast"
     },
     {
-      "date": "2026-12-29",
-      "tag": "project",
-      "title": "Cosmic-ray detector: glitch correction and a rebuilt direction chart",
-      "text": "We withdrew the earlier estimate that many grid-aligned tracks on the cosmic-ray detector were readout glitches. The apparent one-way fade came mostly from the sensor copying pixel values and from our code always picking the same side when two pixels tied. The old Glitch type is now shown as Aligned, and the 9 affected hits in the 115-hit test set have their original labels back. The direction chart was rebuilt to join split tracks, measure angles without that bias, use only tracks at least 9 pixels long, and compare against a simulation that includes the sensor's effects. Across 753 tracks, a lean toward the sensor's vertical axis remains (p = 0.003). It appears only in fainter tracks, while brighter tracks show no preferred direction (p = 0.77), which points to the sensor rather than the sky. We also retired the twice-daily retraining job that relied on the old glitch labels, and found no supported way to switch off the sensor's built-in pixel correction.",
-      "links": [
-        {
-          "href": "../detector/#directions",
-          "label": "See track directions"
-        },
-        {
-          "href": "../detector/#glitch-fix",
-          "label": "Read the correction"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-29",
-      "tag": "project",
-      "title": "Cosmic-ray detector: a new track-shape breakdown",
-      "text": "The Cosmic-Ray Detector page has a new Track shapes section. It sorts hits into straight muon-like streaks, bent electron-like tracks, dense alpha-like blobs, hot pixels, and other or unclear hits, with counts, hourly rates and a day-by-day chart. No hits were labeled by hand. The new model learned from shape rules calibrated on simulated particle tracks, and it matched those rules on 99% of about 2,100 events held back from training. That figure shows consistency with the rules, not confirmed particle identities. Building it also showed that copied pixel values in the sensor had exaggerated the earlier signs of readout glitches, so the new sorter counts only repeat-firing pixels as glitches. Before that, a retraining of the original classifier on the latest hits scored 73.9% against 74.8% for the current model on the same 115 test hits, so the current model stays in place for the existing Hit types panel.",
-      "links": [
-        {
-          "href": "../detector/#track-shapes",
-          "label": "See track shapes"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "tag": "site",
-      "title": "Atmospheric ducting Yes/No for 2m and 70cm, plus a ZIP-code area check",
-      "text": "On the Sky Companion band-conditions cards, the 2m and 70cm rows now say “Atmospheric ducting: Yes” or “No” instead of “line of sight”. The answer comes from the vertical refractivity profile over the Upstate SC area, using Open-Meteo model temperatures, humidity and heights from the ground up to about 3 km. Ducting is Yes when a layer traps radio waves (modified refractivity falling with height). When there is no trapping layer but the air still bends signals more than normal, the answer stays No with a small “Enhanced” note. A line under the table gives the layer height and the data time, and the rows show “No data” if the profile cannot be fetched. A new “Check your area” box lets any visitor enter a US ZIP code and see the same ducting check for their area, along with the current weather and an aurora outlook for their latitude. That lookup runs entirely in the visitor’s browser, and the ZIP code is not saved.",
-      "links": [
-        {
-          "href": "../sky/",
-          "label": "Open Sky Companion"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "tag": "project",
-      "title": "Our own space-weather forecast, scored every day",
-      "text": "The Sun → Earth page now opens with an experimental forecast: the chance of a geomagnetic storm and the expected peak Kp for the next three days, the chance of an M-class or stronger flare, and tonight's aurora outlook for Boiling Springs, SC. The models were trained on up to 30 years of solar and geomagnetic records, and the storm forecast also draws on NOAA's daily outlook. In tests on years the models hadn't seen, next-day peak Kp missed by 0.86 points on average, against 1.07 for NOAA's forecast, and flare odds were about as good as NOAA's. A scorecard compares every forecast with what actually happened.",
-      "links": [
-        {
-          "href": "../space-weather/#se-forecast",
-          "label": "See the forecast"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "tag": "log",
-      "title": "Head-to-head test: space weather doesn't improve a quake model",
-      "text": "We pitted two models against each other over 30 years of worldwide earthquake and space-weather data. One tried to predict whether a magnitude 6 or larger quake would strike anywhere on Earth using only recent quake activity. The other also saw solar wind, geomagnetic activity, CME arrivals, X-class flares, proton storms and tides. Over 25 years that the models hadn't trained on, adding space weather made the predictions slightly worse, both for the next 48 hours and for the following week. Shifting the space-weather data out of step gave similar results, so we found no sign that it helps forecast large quakes.",
-      "links": [
-        {
-          "href": "../logger/#h2h",
-          "label": "See the results"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "tag": "log",
-      "title": "Quake scorecard now also counts without aftershocks",
-      "text": "The nightly scorecard now shows a second set of numbers with aftershocks filtered out, so one big quake's aftershocks can't tip the result. Removing them left 22 of 37 large quakes in the record so far. An M6+ quake followed within 48 hours on 39% of space-weather trigger days, compared with 42% of all days. That's still consistent with chance.",
-      "links": [
-        {
-          "href": "../logger/#nightly-scorecard",
-          "label": "See the scorecard"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "tag": "log",
-      "title": "Scorecard trend chart",
-      "text": "A new chart tracks the nightly scorecard over time, comparing how often large quakes follow active space-weather days with how often they happen on any day. A shaded band shows the range expected from chance alone. The line has stayed inside that band so far.",
-      "links": [
-        {
-          "href": "../logger/#nightly-scorecard",
-          "label": "View the chart"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "tag": "log",
-      "title": "South Carolina earthquakes",
-      "text": "The quake log now has a local section for South Carolina, with a map and a yearly chart of USGS-recorded quakes since 2021 and a list of the latest ones. It highlights the 2021–22 swarm near Elgin, the long-active Summerville–Charleston area, and the 2024–25 cluster near Coronaca. It updates every night.",
-      "links": [
-        {
-          "href": "../logger/#south-carolina",
-          "label": "See South Carolina quakes"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "tag": "site",
-      "title": "Sky Companion band conditions expanded",
-      "text": "Sky Companion's band table now covers eight bands, each labeled with its radio service: 80m, 40m, 20m, 15m and 10m for ham radio, 11m for CB, 2m for VHF ham, and 70cm for UHF ham and GMRS. A \"Current (daily)\" section shows today's day and night estimate, and a \"Next 5 days\" section forecasts each band from NOAA's 27-day outlook. The 2m and 70cm bands are marked as line of sight rather than scored like HF, and 2m notes when a geomagnetic storm could allow aurora propagation.",
-      "links": [
-        {
-          "href": "../sky/",
-          "label": "Open Sky Companion"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "tag": "project",
-      "title": "Detector sorts its hits by type",
-      "text": "The cosmic-ray detector now sorts each clean hit into muon, electron, spot, noise or glitch, using a small classifier that runs on the detector's own Hailo-10H accelerator. A new Hit types card shows the mix, and each hit image carries its label and confidence. We also found that tracks running exactly vertical or horizontal on the sensor are about 2.7 times as common as an even spread predicts, and most of those fade the way the sensor is read out. We estimate that about 6 in 10 of them are readout glitches, so they now get their own Glitch type and count for less in the direction chart. On Dec 12, a fix to how the detector tracks its dark baseline got the page updating again. (Correction, Dec 29, 2026: the glitch estimate was withdrawn. See the later entry.)",
-      "links": [
-        {
-          "href": "../detector/",
-          "label": "Open the detector"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "tag": "project",
-      "title": "Solar wind and CME arrivals on the detector chart",
-      "text": "The detector's hourly chart now includes solar wind speed and marks when a CME-driven shock reached Earth. Solar storms can sweep cosmic rays away for a day or two, so a dip in our rate after an arrival would be a real signal.",
-      "links": [
-        {
-          "href": "../detector/",
-          "label": "Open the detector"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "tag": "project",
-      "title": "Auger cosmic-ray direction test: no hidden grid",
-      "text": "Using Pierre Auger Observatory open data (the 10% public sample, 2004–2018), we tested whether the highest-energy cosmic rays line up with a hidden cubic grid. The arrivals were searched as they reach Earth and after being traced back through three models of the Milky Way's magnetic field (JF12, Planck-tuned JF12 and UF23) for protons, helium and CNO. After all corrections, the cubic-grid search gives p = 0.77. Another 87 looser pattern checks give a family-wide p = 0.24. Mild clustering at the top energies matches known hot spots such as Centaurus A rather than a grid. A faint or heavily smeared grid is still below what the 10% sample can see.",
-      "links": [
-        {
-          "href": "../detector/#auger",
-          "label": "See the Auger results"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "tag": "project",
-      "title": "Cosmic-ray detector rebuilt and back online",
-      "text": "The cosmic-ray detector is rebuilt and back online, with a new page. One covered camera sensor takes 1-second raw exposures, and every frame is logged with sensor temperature, noise and quality flags, alongside hourly air pressure and the Oulu neutron monitor for comparison. The sensor is recalibrated daily. Hits are saved as small image crops and labeled spot or track. One overlaid chart compares our hourly rate, the pressure-corrected rate, Oulu and air pressure. Hit classification on the accelerator returns once enough hits pile up. A track-direction chart now shows which way the streak-shaped hits cross the sensor.",
-      "links": [
-        {
-          "href": "../detector/",
-          "label": "Open the detector"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "tag": "site",
-      "title": "Sun → Earth effects log",
-      "text": "Added a Sun → Earth effects log under Live Space Weather: 90 days of solar activity and the atmospheric responses it can be traced to, updated four times a day.",
-      "links": [
-        {
-          "href": "../#sun-earth-log",
-          "label": "Open the log"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "tag": "site",
-      "title": "Sun → Earth page",
-      "text": "Added Sun → Earth: what space weather really does, plus an honest quake forecast test (no better than chance)."
-    },
-    {
-      "date": "2026-12-08",
-      "tag": "site",
-      "title": "Site trimmed and moved to one Pi",
-      "text": "Some older sections and studies have been retired and their pages removed. AetherWeather, the solar wind × volcano & quake log, the NEO tracker, Sky Companion, the timeline and the Precession Clock carry on, and everything now runs and publishes from a single Raspberry Pi."
-    },
-    {
-      "date": "2026-12-06",
-      "tag": "site",
-      "title": "Site tidy-up",
-      "text": "We walked the public pages and fixed a few housekeeping items. The Guestbook is now in the sitemap. Footers on the inner pages now include the later additions (the Precession Clock, Mission & Updates, and the Guestbook) so every page can reach the others. A broken Precession Clock link that pointed at a scripts folder that is not on the site now directs readers to the published data file instead. Sky Companion got the same social-preview tags as the other pages. On this Mission page, the project cards were brought up to date: the quake log no longer reads as a short early record and the Impact card covers the tracker."
-    },
-    {
-      "date": "2026-12-05",
-      "tag": "log",
-      "title": "Lull, clustering and sunspot-cycle tests",
-      "text": "Three new tests are on the quake log. Do big quakes follow quiet space weather? No. For 2,808 declustered M6.5+ mainshocks from 1932 to 2026, we compared Kp, solar wind and CME counts in the days before each quake with random dates that keep the storm and sunspot cycles intact. Mean Kp in the 3 days before was 1.2% lower than chance (p = 0.42); 0 of 24 tests pass the multiple-comparisons bar (p under 0.002). Do big quakes come in bursts beyond ordinary aftershocks? A small excess remains at the one-to-three-day scale (2,360 declustered M6.5+ mainshocks from 1950 to 2026, gap spread CV 1.06, p = 0.004; about 60 extra pairs within one day), which we read as leftover aftershocks the distance windows miss, not long-range bursts. Month-to-year windows look random. Does the 11-year sunspot cycle steer large quakes or eruptions? No. Across twelve cycles, M7+ quakes run 10.8 to 11.7 per year in every phase (p = 0.87), and VEI 3+ eruption starts 2.6 to 3.2 (p = 0.79). Year-by-year correlations with sunspot number are near zero."
-    },
-    {
-      "date": "2026-12-04",
-      "tag": "log",
-      "title": "Day-side, 27-day and small-quake dose-response tests",
-      "text": "Two further 20-year tests on the quake log. Do quakes favor the day side, or follow the Sun's 27-day rotation? No. Of 45,562 declustered M4.5+ mainshocks from 2006 to 2025, the day-side share was 0.495 in both solar-wind spike hours and quiet hours (p = 0.98). A 27-day rhythm in the M4.5+ catalog is nominally p = 0.037 but is not significant once you count how many periods we could have picked, and it fades for bigger quakes. Do weaker solar inputs go with smaller quakes? Not in this test. Declustered rates in California (M2.8+) and Japan (M4.6+), binned by solar-wind speed, show no significant slope and no pattern that steps with magnitude (smallest p = 0.096). No dose-response seen."
-    },
-    {
-      "date": "2026-12-04",
-      "tag": "log",
-      "title": "Moon phase and spring-neap tests, and a nightly scorecard",
-      "text": "Do quakes or eruptions favor a lunar phase or the fortnightly spring-neap tide cycle? Not in our data. We checked declustered global quakes from 2006 to 2025 (M4.5+, M6+ and M7+), Global CMT shallow thrust, normal and strike-slip quakes of Mw 5.5+, and 702 volcanic eruption starts, with the Schuster test on the 29.5-day lunar cycle and the 14.8-day spring-neap cycle. Every effect is within chance except one nominal flag: the M7+ lunar-cycle test gives p = 0.024, one of about 24 tests, so about one such result is expected by luck, and the same M7+ quakes are not more common near spring tides (22% against 27% expected). Verdict: no detectable lunar or tidal effect in this phase test; a small tidal effect of a few percent is below what these counts can resolve. The log also now shows a nightly space-weather scorecard: a static snapshot, not a forecast, of how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after days with solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival, compared with other days."
-    },
-    {
-      "date": "2026-12-04",
-      "tag": "site",
-      "title": "Guestbook and a Deep Dives strip",
-      "text": "A Guestbook page is live: visitors can leave a short note (posting needs a free GitHub sign-in; reading does not). A Deep Dives strip near the top of the front page now gathers the study write-ups so they are easy to find."
-    },
-    {
-      "date": "2026-11-29",
-      "tag": "log",
-      "title": "CMEs, X-class flares, proton storms and a quake-watch scorecard",
-      "text": "The quake log now tests coronal mass ejections too. Over 2006 to 2026 we checked 347 CME arrivals at Earth (Richardson & Cane list), 139 X-class flares and 86 solar proton events against declustered M4.5+ and M7+ quakes, in the 0–48 hour and 2–7 day windows. Twelve tests fixed in advance, and none passes, or even reaches p < 0.05 before correction (smallest p = 0.24). A tidal positive control did not show up either, which tells us these worldwide tests can only rule out large effects. Instead of a predictor, we added an honest scorecard: a 48-hour 'quake watch' after every solar-wind spike or CME arrival covered 36.7% of the time and caught 103 of 274 M7+ mainshocks, against 100.6 expected by chance (gain 1.02, no skill). It is now also scored live from Nov 30. The timeline chart marks CME arrivals, X-flares and proton events from NASA DONKI and NOAA. Not an earthquake forecast; see the USGS for real hazard information."
-    },
-    {
-      "date": "2026-11-29",
-      "tag": "site",
-      "title": "Site cleanup: results first, fringe framing removed",
-      "text": "We tightened the site so it reads as what it is: a citizen-science notebook that tests popular ideas and publishes nulls. The quake log now credits the source of the idea it tests, cites Love & Thomas (2013), and adds an M7+ test for the largest quakes: 274 mainshocks from 2006 to 2026, no excess after solar wind spikes, storms or storm-end lulls (48-hour window after spikes: 137 vs 129 expected, p = 0.29). Navigation is shorter and wraps cleanly on phones."
-    },
-    {
-      "date": "2026-11-27",
-      "tag": "site",
-      "title": "Search listings tidied up",
-      "text": "Sky Companion now has a canonical URL and a RealAether title, and the publish step tells Bing's IndexNow when a page actually changes, without pinging on the 15-minute data snapshots."
-    },
-    {
-      "date": "2026-11-27",
-      "tag": "project",
-      "title": "Impact and solar timeline published",
-      "text": "A new Timeline page gathers dated meteor and comet impacts, airbursts, and extreme solar and CME events in one place. Each entry is marked confirmed, debated, or unverified, and each one is cited. It covers confirmed impact structures from the Earth Impact Database (via the Wikipedia compilation, because the PASSC site was down), modern events from Tunguska to Chelyabinsk, the October 2022 Taurid lunar flashes, CNEOS fireball statistics, Encke node-crossing calculations and the Younger Dryas verdict from our studies, Miyake events in the radiocarbon and beryllium-10 records, and geomagnetic storms from Carrington through the May 2024 Gannon storm and the Cycle 25 maximum. The page is interactive, with filters for impacts versus solar events and a JSON data file. Built by 3Th3R3al1 and Geebs."
-    },
-    {
-      "date": "2026-11-23",
-      "tag": "log",
-      "title": "Solar-wind lulls added to the log, and a 20-year downtick test",
-      "text": "We asked whether a drop in the solar wind, or the quiet after a geomagnetic storm, comes before more earthquakes — the way a charged sky can break into a storm when the heat lets up. Over 20 years, none of the eight pre-set tests passed the multiple-test bar: after sharp speed drops there were 12.52 declustered M4.5+ quakes in 48 hours versus 12.47 at random times (p = 0.38). The log now also records those lulls and flags when a quake cluster, an M6+, or a raised volcano alert follows in the same windows. The volcano record is still too short for a 20-year test."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "log",
-      "title": "Earthquakes added to the Solar Wind × Volcano log",
-      "text": "The log now records every M4.5+ earthquake worldwide from the USGS catalog (M6+ highlighted) and counts quakes in the 48 hours after each solar wind spike, with aftershocks removed by the standard Gardner–Knopoff method. A 20-year test on public archives (about 1,800 spikes and 155,000 quakes) found no sign that spikes come before more earthquakes: 12.35 declustered quakes per 48 hours after a spike versus 12.47 at random times (p = 0.85). Storm and magnetic-field side tests showed nothing that passes the multiple-test bar. Plain statistics."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "project",
-      "title": "New page: The Precession Clock",
-      "text": "An interactive clock of Earth's 25,770-year wobble: which star marks the north pole in any year from 13,000 BC to AD 15,000, the five great pole stars, how far the equinox has drifted, the pre-dawn equinox sky at Giza, Stonehenge and Göbekli Tepe, and Earth's magnetic field strength and day length in each era. Every number is computed from a published long-term precession model and a star catalogue."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "site",
-      "title": "Mission page became Mission & Updates",
-      "text": "The Mission page now also carries this dated updates log, the equipment and software we run, and a public record of every equipment purchase. The menu link on every page was renamed to match."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "privacy",
-      "title": "Map coordinates removed from the public site",
-      "text": "Only the town name is shown now. The location the page uses for sunrise, sunset and the ISS is rounded to whole degrees, which moves sunrise and sunset by less than a minute."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "tracker",
-      "title": "NEO close-approach tracker live (Impact Hypothesis Phase 1)",
-      "text": "Upcoming near-Earth object flybys from NASA/JPL CNEOS, with 470 close or well-observed approaches re-checked by our own N-body run. It updates daily."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "log",
-      "title": "Solar wind × volcano log live",
-      "text": "Solar wind speed spikes and U.S. volcano alert-level changes are logged every 30 minutes against rules fixed in advance and compared with chance."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "site",
-      "title": "New site design and the Mission page",
-      "text": "A shared look across all pages (pixel grid, particle showers, solar-wind waves), new social preview images, a methods page for the log, and a Mission page explaining what we do and how we test."
-    },
-    {
-      "date": "2026-11-22",
-      "tag": "support",
-      "title": "Ko-fi support opened",
-      "text": "Donations cover hardware, electricity, internet and computing time. Every donation-funded purchase is posted below under Equipment changes. Donations are not tax-deductible."
-    },
-    {
-      "date": "2026-11-21",
-      "tag": "project",
-      "title": "Impact Hypothesis Project started",
-      "text": "Planned the phases (NEO tracker, Taurid stream, Moon and Mars, monuments and sky) and prepared the full NEO data run and the tracker page."
-    },
-    {
-      "date": "2026-11-19",
-      "when": "Nov 18–19",
-      "tag": "site",
-      "title": "Public site launched",
-      "text": "AetherWeather became the public front page, with read-only snapshots published every 15 minutes. Code is MIT-licensed and data is CC BY 4.0."
+     "href": "../sky/",
+     "label": "Open Sky Companion"
     }
-  ],
-  "equipment_changes": [
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "tag": "project",
+   "title": "Cosmic-ray detector: glitch correction and a rebuilt direction chart",
+   "text": "We withdrew the earlier estimate that many grid-aligned tracks on the cosmic-ray detector were readout glitches. The apparent one-way fade came mostly from the sensor copying pixel values and from our code always picking the same side when two pixels tied. The old Glitch type is now shown as Aligned, and the 9 affected hits in the 115-hit test set have their original labels back. The direction chart was rebuilt to join split tracks, measure angles without that bias, use only tracks at least 9 pixels long, and compare against a simulation that includes the sensor's effects. Across 753 tracks, a lean toward the sensor's vertical axis remains (p = 0.003). It appears only in fainter tracks, while brighter tracks show no preferred direction (p = 0.77), which points to the sensor rather than the sky. We also retired the twice-daily retraining job that relied on the old glitch labels, and found no supported way to switch off the sensor's built-in pixel correction.",
+   "links": [
     {
-      "date": "2026-12-08",
-      "title": "Second Raspberry Pi retired from the project",
-      "text": "One of the two Raspberry Pi 5 boards was taken off the project for other use. Everything now runs on the remaining Pi. No purchase involved.",
-      "funded": "none"
+     "href": "../detector/#directions",
+     "label": "See track directions"
     },
     {
-      "date": "2026-11-22",
-      "funded": "none",
-      "title": "Baseline recorded",
-      "text": "Everything listed above was already owned before the project started. No donation-funded purchases yet."
+     "href": "../detector/#glitch-fix",
+     "label": "Read the correction"
     }
-  ]
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "tag": "project",
+   "title": "Cosmic-ray detector: a new track-shape breakdown",
+   "text": "The Cosmic-Ray Detector page has a new Track shapes section. It sorts hits into straight muon-like streaks, bent electron-like tracks, dense alpha-like blobs, hot pixels, and other or unclear hits, with counts, hourly rates and a day-by-day chart. No hits were labeled by hand. The new model learned from shape rules calibrated on simulated particle tracks, and it matched those rules on 99% of about 2,100 events held back from training. That figure shows consistency with the rules, not confirmed particle identities. Building it also showed that copied pixel values in the sensor had exaggerated the earlier signs of readout glitches, so the new sorter counts only repeat-firing pixels as glitches. Before that, a retraining of the original classifier on the latest hits scored 73.9% against 74.8% for the current model on the same 115 test hits, so the current model stays in place for the existing Hit types panel.",
+   "links": [
+    {
+     "href": "../detector/#track-shapes",
+     "label": "See track shapes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "tag": "site",
+   "title": "Atmospheric ducting Yes/No for 2m and 70cm, plus a ZIP-code area check",
+   "text": "On the Sky Companion band-conditions cards, the 2m and 70cm rows now say \u201cAtmospheric ducting: Yes\u201d or \u201cNo\u201d instead of \u201cline of sight\u201d. The answer comes from the vertical refractivity profile over the Upstate SC area, using Open-Meteo model temperatures, humidity and heights from the ground up to about 3 km. Ducting is Yes when a layer traps radio waves (modified refractivity falling with height). When there is no trapping layer but the air still bends signals more than normal, the answer stays No with a small \u201cEnhanced\u201d note. A line under the table gives the layer height and the data time, and the rows show \u201cNo data\u201d if the profile cannot be fetched. A new \u201cCheck your area\u201d box lets any visitor enter a US ZIP code and see the same ducting check for their area, along with the current weather and an aurora outlook for their latitude. That lookup runs entirely in the visitor\u2019s browser, and the ZIP code is not saved.",
+   "links": [
+    {
+     "href": "../sky/",
+     "label": "Open Sky Companion"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "tag": "project",
+   "title": "Our own space-weather forecast, scored every day",
+   "text": "The Sun \u2192 Earth page now opens with an experimental forecast: the chance of a geomagnetic storm and the expected peak Kp for the next three days, the chance of an M-class or stronger flare, and tonight's aurora outlook for Boiling Springs, SC. The models were trained on up to 30 years of solar and geomagnetic records, and the storm forecast also draws on NOAA's daily outlook. In tests on years the models hadn't seen, next-day peak Kp missed by 0.86 points on average, against 1.07 for NOAA's forecast, and flare odds were about as good as NOAA's. A scorecard compares every forecast with what actually happened.",
+   "links": [
+    {
+     "href": "../space-weather/#se-forecast",
+     "label": "See the forecast"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "tag": "log",
+   "title": "Head-to-head test: space weather doesn't improve a quake model",
+   "text": "We pitted two models against each other over 30 years of worldwide earthquake and space-weather data. One tried to predict whether a magnitude 6 or larger quake would strike anywhere on Earth using only recent quake activity. The other also saw solar wind, geomagnetic activity, CME arrivals, X-class flares, proton storms and tides. Over 25 years that the models hadn't trained on, adding space weather made the predictions slightly worse, both for the next 48 hours and for the following week. Shifting the space-weather data out of step gave similar results, so we found no sign that it helps forecast large quakes.",
+   "links": [
+    {
+     "href": "../logger/#h2h",
+     "label": "See the results"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "tag": "log",
+   "title": "Quake scorecard now also counts without aftershocks",
+   "text": "The nightly scorecard now shows a second set of numbers with aftershocks filtered out, so one big quake's aftershocks can't tip the result. Removing them left 22 of 37 large quakes in the record so far. An M6+ quake followed within 48 hours on 39% of space-weather trigger days, compared with 42% of all days. That's still consistent with chance.",
+   "links": [
+    {
+     "href": "../logger/#nightly-scorecard",
+     "label": "See the scorecard"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "tag": "log",
+   "title": "Scorecard trend chart",
+   "text": "A new chart tracks the nightly scorecard over time, comparing how often large quakes follow active space-weather days with how often they happen on any day. A shaded band shows the range expected from chance alone. The line has stayed inside that band so far.",
+   "links": [
+    {
+     "href": "../logger/#nightly-scorecard",
+     "label": "View the chart"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "tag": "log",
+   "title": "South Carolina earthquakes",
+   "text": "The quake log now has a local section for South Carolina, with a map and a yearly chart of USGS-recorded quakes since 2021 and a list of the latest ones. It highlights the 2021\u201322 swarm near Elgin, the long-active Summerville\u2013Charleston area, and the 2024\u201325 cluster near Coronaca. It updates every night.",
+   "links": [
+    {
+     "href": "../logger/#south-carolina",
+     "label": "See South Carolina quakes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "tag": "site",
+   "title": "Sky Companion band conditions expanded",
+   "text": "Sky Companion's band table now covers eight bands, each labeled with its radio service: 80m, 40m, 20m, 15m and 10m for ham radio, 11m for CB, 2m for VHF ham, and 70cm for UHF ham and GMRS. A \"Current (daily)\" section shows today's day and night estimate, and a \"Next 5 days\" section forecasts each band from NOAA's 27-day outlook. The 2m and 70cm bands are marked as line of sight rather than scored like HF, and 2m notes when a geomagnetic storm could allow aurora propagation.",
+   "links": [
+    {
+     "href": "../sky/",
+     "label": "Open Sky Companion"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "tag": "project",
+   "title": "Detector sorts its hits by type",
+   "text": "The cosmic-ray detector now sorts each clean hit into muon, electron, spot, noise or glitch, using a small classifier that runs on the detector's own Hailo-10H accelerator. A new Hit types card shows the mix, and each hit image carries its label and confidence. We also found that tracks running exactly vertical or horizontal on the sensor are about 2.7 times as common as an even spread predicts, and most of those fade the way the sensor is read out. We estimate that about 6 in 10 of them are readout glitches, so they now get their own Glitch type and count for less in the direction chart. On Dec 12, a fix to how the detector tracks its dark baseline got the page updating again. (Correction, Dec 29, 2026: the glitch estimate was withdrawn. See the later entry.)",
+   "links": [
+    {
+     "href": "../detector/",
+     "label": "Open the detector"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "tag": "project",
+   "title": "Solar wind and CME arrivals on the detector chart",
+   "text": "The detector's hourly chart now includes solar wind speed and marks when a CME-driven shock reached Earth. Solar storms can sweep cosmic rays away for a day or two, so a dip in our rate after an arrival would be a real signal.",
+   "links": [
+    {
+     "href": "../detector/",
+     "label": "Open the detector"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "tag": "project",
+   "title": "Auger cosmic-ray direction test: no hidden grid",
+   "text": "Using Pierre Auger Observatory open data (the 10% public sample, 2004\u20132018), we tested whether the highest-energy cosmic rays line up with a hidden cubic grid. The arrivals were searched as they reach Earth and after being traced back through three models of the Milky Way's magnetic field (JF12, Planck-tuned JF12 and UF23) for protons, helium and CNO. After all corrections, the cubic-grid search gives p = 0.77. Another 87 looser pattern checks give a family-wide p = 0.24. Mild clustering at the top energies matches known hot spots such as Centaurus A rather than a grid. A faint or heavily smeared grid is still below what the 10% sample can see.",
+   "links": [
+    {
+     "href": "../detector/#auger",
+     "label": "See the Auger results"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "tag": "project",
+   "title": "Cosmic-ray detector rebuilt and back online",
+   "text": "The cosmic-ray detector is rebuilt and back online, with a new page. One covered camera sensor takes 1-second raw exposures, and every frame is logged with sensor temperature, noise and quality flags, alongside hourly air pressure and the Oulu neutron monitor for comparison. The sensor is recalibrated daily. Hits are saved as small image crops and labeled spot or track. One overlaid chart compares our hourly rate, the pressure-corrected rate, Oulu and air pressure. Hit classification on the accelerator returns once enough hits pile up. A track-direction chart now shows which way the streak-shaped hits cross the sensor.",
+   "links": [
+    {
+     "href": "../detector/",
+     "label": "Open the detector"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "tag": "site",
+   "title": "Sun \u2192 Earth effects log",
+   "text": "Added a Sun \u2192 Earth effects log under Live Space Weather: 90 days of solar activity and the atmospheric responses it can be traced to, updated four times a day.",
+   "links": [
+    {
+     "href": "../#sun-earth-log",
+     "label": "Open the log"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "tag": "site",
+   "title": "Sun \u2192 Earth page",
+   "text": "Added Sun \u2192 Earth: what space weather really does, plus an honest quake forecast test (no better than chance)."
+  },
+  {
+   "date": "2026-12-08",
+   "tag": "site",
+   "title": "Site trimmed and moved to one Pi",
+   "text": "Some older sections and studies have been retired and their pages removed. AetherWeather, the solar wind \u00d7 volcano & quake log, the NEO tracker, Sky Companion, the timeline and the Precession Clock carry on, and everything now runs and publishes from a single Raspberry Pi."
+  },
+  {
+   "date": "2026-12-06",
+   "tag": "site",
+   "title": "Site tidy-up",
+   "text": "We walked the public pages and fixed a few housekeeping items. The Guestbook is now in the sitemap. Footers on the inner pages now include the later additions (the Precession Clock, Mission & Updates, and the Guestbook) so every page can reach the others. A broken Precession Clock link that pointed at a scripts folder that is not on the site now directs readers to the published data file instead. Sky Companion got the same social-preview tags as the other pages. On this Mission page, the project cards were brought up to date: the quake log no longer reads as a short early record and the Impact card covers the tracker."
+  },
+  {
+   "date": "2026-12-05",
+   "tag": "log",
+   "title": "Lull, clustering and sunspot-cycle tests",
+   "text": "Three new tests are on the quake log. Do big quakes follow quiet space weather? No. For 2,808 declustered M6.5+ mainshocks from 1932 to 2026, we compared Kp, solar wind and CME counts in the days before each quake with random dates that keep the storm and sunspot cycles intact. Mean Kp in the 3 days before was 1.2% lower than chance (p = 0.42); 0 of 24 tests pass the multiple-comparisons bar (p under 0.002). Do big quakes come in bursts beyond ordinary aftershocks? A small excess remains at the one-to-three-day scale (2,360 declustered M6.5+ mainshocks from 1950 to 2026, gap spread CV 1.06, p = 0.004; about 60 extra pairs within one day), which we read as leftover aftershocks the distance windows miss, not long-range bursts. Month-to-year windows look random. Does the 11-year sunspot cycle steer large quakes or eruptions? No. Across twelve cycles, M7+ quakes run 10.8 to 11.7 per year in every phase (p = 0.87), and VEI 3+ eruption starts 2.6 to 3.2 (p = 0.79). Year-by-year correlations with sunspot number are near zero."
+  },
+  {
+   "date": "2026-12-04",
+   "tag": "log",
+   "title": "Day-side, 27-day and small-quake dose-response tests",
+   "text": "Two further 20-year tests on the quake log. Do quakes favor the day side, or follow the Sun's 27-day rotation? No. Of 45,562 declustered M4.5+ mainshocks from 2006 to 2025, the day-side share was 0.495 in both solar-wind spike hours and quiet hours (p = 0.98). A 27-day rhythm in the M4.5+ catalog is nominally p = 0.037 but is not significant once you count how many periods we could have picked, and it fades for bigger quakes. Do weaker solar inputs go with smaller quakes? Not in this test. Declustered rates in California (M2.8+) and Japan (M4.6+), binned by solar-wind speed, show no significant slope and no pattern that steps with magnitude (smallest p = 0.096). No dose-response seen."
+  },
+  {
+   "date": "2026-12-04",
+   "tag": "log",
+   "title": "Moon phase and spring-neap tests, and a nightly scorecard",
+   "text": "Do quakes or eruptions favor a lunar phase or the fortnightly spring-neap tide cycle? Not in our data. We checked declustered global quakes from 2006 to 2025 (M4.5+, M6+ and M7+), Global CMT shallow thrust, normal and strike-slip quakes of Mw 5.5+, and 702 volcanic eruption starts, with the Schuster test on the 29.5-day lunar cycle and the 14.8-day spring-neap cycle. Every effect is within chance except one nominal flag: the M7+ lunar-cycle test gives p = 0.024, one of about 24 tests, so about one such result is expected by luck, and the same M7+ quakes are not more common near spring tides (22% against 27% expected). Verdict: no detectable lunar or tidal effect in this phase test; a small tidal effect of a few percent is below what these counts can resolve. The log also now shows a nightly space-weather scorecard: a static snapshot, not a forecast, of how often an M6+ quake follows within 48 hours (and an M6.5+ in days 2 to 7) after days with solar wind of 500 km/s or more, Kp of 5 or more, or a CME shock arrival, compared with other days."
+  },
+  {
+   "date": "2026-12-04",
+   "tag": "site",
+   "title": "Guestbook and a Deep Dives strip",
+   "text": "A Guestbook page is live: visitors can leave a short note (posting needs a free GitHub sign-in; reading does not). A Deep Dives strip near the top of the front page now gathers the study write-ups so they are easy to find."
+  },
+  {
+   "date": "2026-11-29",
+   "tag": "log",
+   "title": "CMEs, X-class flares, proton storms and a quake-watch scorecard",
+   "text": "The quake log now tests coronal mass ejections too. Over 2006 to 2026 we checked 347 CME arrivals at Earth (Richardson & Cane list), 139 X-class flares and 86 solar proton events against declustered M4.5+ and M7+ quakes, in the 0\u201348 hour and 2\u20137 day windows. Twelve tests fixed in advance, and none passes, or even reaches p < 0.05 before correction (smallest p = 0.24). A tidal positive control did not show up either, which tells us these worldwide tests can only rule out large effects. Instead of a predictor, we added an honest scorecard: a 48-hour 'quake watch' after every solar-wind spike or CME arrival covered 36.7% of the time and caught 103 of 274 M7+ mainshocks, against 100.6 expected by chance (gain 1.02, no skill). It is now also scored live from Nov 30. The timeline chart marks CME arrivals, X-flares and proton events from NASA DONKI and NOAA. Not an earthquake forecast; see the USGS for real hazard information."
+  },
+  {
+   "date": "2026-11-29",
+   "tag": "site",
+   "title": "Site cleanup: results first, fringe framing removed",
+   "text": "We tightened the site so it reads as what it is: a citizen-science notebook that tests popular ideas and publishes nulls. The quake log now credits the source of the idea it tests, cites Love & Thomas (2013), and adds an M7+ test for the largest quakes: 274 mainshocks from 2006 to 2026, no excess after solar wind spikes, storms or storm-end lulls (48-hour window after spikes: 137 vs 129 expected, p = 0.29). Navigation is shorter and wraps cleanly on phones."
+  },
+  {
+   "date": "2026-11-27",
+   "tag": "site",
+   "title": "Search listings tidied up",
+   "text": "Sky Companion now has a canonical URL and a RealAether title, and the publish step tells Bing's IndexNow when a page actually changes, without pinging on the 15-minute data snapshots."
+  },
+  {
+   "date": "2026-11-27",
+   "tag": "project",
+   "title": "Impact and solar timeline published",
+   "text": "A new Timeline page gathers dated meteor and comet impacts, airbursts, and extreme solar and CME events in one place. Each entry is marked confirmed, debated, or unverified, and each one is cited. It covers confirmed impact structures from the Earth Impact Database (via the Wikipedia compilation, because the PASSC site was down), modern events from Tunguska to Chelyabinsk, the October 2022 Taurid lunar flashes, CNEOS fireball statistics, Encke node-crossing calculations and the Younger Dryas verdict from our studies, Miyake events in the radiocarbon and beryllium-10 records, and geomagnetic storms from Carrington through the May 2024 Gannon storm and the Cycle 25 maximum. The page is interactive, with filters for impacts versus solar events and a JSON data file. Built by 3Th3R3al1 and Geebs."
+  },
+  {
+   "date": "2026-11-23",
+   "tag": "log",
+   "title": "Solar-wind lulls added to the log, and a 20-year downtick test",
+   "text": "We asked whether a drop in the solar wind, or the quiet after a geomagnetic storm, comes before more earthquakes \u2014 the way a charged sky can break into a storm when the heat lets up. Over 20 years, none of the eight pre-set tests passed the multiple-test bar: after sharp speed drops there were 12.52 declustered M4.5+ quakes in 48 hours versus 12.47 at random times (p = 0.38). The log now also records those lulls and flags when a quake cluster, an M6+, or a raised volcano alert follows in the same windows. The volcano record is still too short for a 20-year test."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "log",
+   "title": "Earthquakes added to the Solar Wind \u00d7 Volcano log",
+   "text": "The log now records every M4.5+ earthquake worldwide from the USGS catalog (M6+ highlighted) and counts quakes in the 48 hours after each solar wind spike, with aftershocks removed by the standard Gardner\u2013Knopoff method. A 20-year test on public archives (about 1,800 spikes and 155,000 quakes) found no sign that spikes come before more earthquakes: 12.35 declustered quakes per 48 hours after a spike versus 12.47 at random times (p = 0.85). Storm and magnetic-field side tests showed nothing that passes the multiple-test bar. Plain statistics."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "project",
+   "title": "New page: The Precession Clock",
+   "text": "An interactive clock of Earth's 25,770-year wobble: which star marks the north pole in any year from 13,000 BC to AD 15,000, the five great pole stars, how far the equinox has drifted, the pre-dawn equinox sky at Giza, Stonehenge and G\u00f6bekli Tepe, and Earth's magnetic field strength and day length in each era. Every number is computed from a published long-term precession model and a star catalogue."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "site",
+   "title": "Mission page became Mission & Updates",
+   "text": "The Mission page now also carries this dated updates log, the equipment and software we run, and a public record of every equipment purchase. The menu link on every page was renamed to match."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "privacy",
+   "title": "Map coordinates removed from the public site",
+   "text": "Only the town name is shown now. The location the page uses for sunrise, sunset and the ISS is rounded to whole degrees, which moves sunrise and sunset by less than a minute."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "tracker",
+   "title": "NEO close-approach tracker live (Impact Hypothesis Phase 1)",
+   "text": "Upcoming near-Earth object flybys from NASA/JPL CNEOS, with 470 close or well-observed approaches re-checked by our own N-body run. It updates daily."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "log",
+   "title": "Solar wind \u00d7 volcano log live",
+   "text": "Solar wind speed spikes and U.S. volcano alert-level changes are logged every 30 minutes against rules fixed in advance and compared with chance."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "site",
+   "title": "New site design and the Mission page",
+   "text": "A shared look across all pages (pixel grid, particle showers, solar-wind waves), new social preview images, a methods page for the log, and a Mission page explaining what we do and how we test."
+  },
+  {
+   "date": "2026-11-22",
+   "tag": "support",
+   "title": "Ko-fi support opened",
+   "text": "Donations cover hardware, electricity, internet and computing time. Every donation-funded purchase is posted below under Equipment changes. Donations are not tax-deductible."
+  },
+  {
+   "date": "2026-11-21",
+   "tag": "project",
+   "title": "Impact Hypothesis Project started",
+   "text": "Planned the phases (NEO tracker, Taurid stream, Moon and Mars, monuments and sky) and prepared the full NEO data run and the tracker page."
+  },
+  {
+   "date": "2026-11-19",
+   "when": "Nov 18\u201319",
+   "tag": "site",
+   "title": "Public site launched",
+   "text": "AetherWeather became the public front page, with read-only snapshots published every 15 minutes. Code is MIT-licensed and data is CC BY 4.0."
+  }
+ ],
+ "equipment_changes": [
+  {
+   "date": "2026-12-08",
+   "title": "Second Raspberry Pi retired from the project",
+   "text": "One of the two Raspberry Pi 5 boards was taken off the project for other use. Everything now runs on the remaining Pi. No purchase involved.",
+   "funded": "none"
+  },
+  {
+   "date": "2026-11-22",
+   "funded": "none",
+   "title": "Baseline recorded",
+   "text": "Everything listed above was already owned before the project started. No donation-funded purchases yet."
+  }
+ ]
 }
