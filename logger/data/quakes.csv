@@ -668,3 +668,4 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2027-01-01T21:47:52Z,1798840072,4.9,mb,10.0,35.458,99.462,"202 km NW of Oula Xiuma, China",us7000u9td,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9td
 2027-01-01T22:43:33Z,1798843413,5.4,mww,48.9,-10.238,161.221,"80 km WNW of Kirakira, Solomon Islands",us7000u9tn,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tn
 2027-01-01T23:45:11Z,1798847111,4.9,mb,10.0,28.992,105.086,"19 km NNE of Nanxi, China",us7000u9tz,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tz
+2027-01-02T04:35:58Z,1798864558,5.1,mb,10.0,-31.274,58.47,Southwest Indian Ridge,us7000u9uc,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9uc
