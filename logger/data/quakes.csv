@@ -675,4 +675,6 @@ time_utc,time_unix,mag,mag_type,depth_km,lat,lon,place,id,url
 2027-01-02T08:50:52Z,1798879852,4.6,mb,10.0,-31.172,58.487,Southwest Indian Ridge,us7000u9v9,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9v9
 2027-01-02T08:59:41Z,1798880381,4.9,mb,94.1,-14.195,-72.793,"13 km W of Pataypampa, Peru",us7000u9v6,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9v6
 2027-01-02T14:50:22Z,1798901422,5.7,mww,10.0,-15.482,-176.14,"243 km S of Mata-Utu, Wallis and Futuna",us7000u9w1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9w1
+2027-01-02T15:00:51Z,1798902051,5.2,mww,10.0,-15.19,-176.306,"211 km S of Mata-Utu, Wallis and Futuna",us7000u9w3,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9w3
 2027-01-02T15:15:30Z,1798902930,5.1,mb,100.8,-17.259,-174.165,"149 km SSW of Hihifo, Tonga",us7000u9w5,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9w5
+2027-01-02T18:18:39Z,1798913919,5.1,mww,11.2,-2.173,138.109,"251 km ESE of Biak, Indonesia",us7000u9wk,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9wk
